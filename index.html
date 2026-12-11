@@ -341,7 +341,7 @@ function renderPricePins(){
  if(check.checked){input.value=pricePins[name];apply(pricePins[name])}
  check.onchange=()=>{if(check.checked){if(input.value.trim()===''||!Number.isFinite(Number(input.value))||Number(input.value)<0){check.checked=false;return}pricePins[name]=Number(input.value);apply(pricePins[name])}else{delete pricePins[name];input.value='';const item=data.ingredients.find(x=>x.name===name);if(item){item.price=0;item.priceNeedsEntry=true;save()}}persist()};
  input.oninput=()=>{if(check.checked&&input.value.trim()!==''&&Number.isFinite(Number(input.value))&&Number(input.value)>=0){pricePins[name]=Number(input.value);persist();apply(pricePins[name])}};
- label.append(check,document.createTextNode('재료 단가 고정'));input.after(label);
+ label.append(check,document.createTextNode('재료 단가 고정'));const hint=document.createElement('div');hint.className='small muted';hint.textContent='고정 시 가격이 자동 저장 및 적용되며, 가격 적용 버튼을 따로 누르지 않아도 됩니다. 체크 해제 시 저장된 단가가 초기화됩니다.';label.append();const wrap=document.createElement('div');wrap.className='price-pin';label.classList.remove('price-pin');wrap.append(label,hint);input.after(wrap);
  }
 }
 function cookingSkillEffects(r){
