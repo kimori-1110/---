@@ -78,14 +78,14 @@ html.hf-cursor-chick input:not([type="checkbox"]):not([type="radio"]):not([type=
 
 /* Cozy cream visual refresh — presentation only; calculator mechanics untouched. */
 :root{
- --bg:#f5f0e7;--panel:#faf6ee;--text:#493f32;--muted:#746956;
- --line:#e2d7c6;--accent:#d8b67d;--input:#f9f5ed;
- --soft-shadow:0 6px 22px rgba(91,74,50,.035);
- --lift-shadow:0 13px 32px rgba(91,74,50,.075);
+ --bg:#faf8f1;--panel:#fffdf7;--text:#423929;--muted:#716650;
+ --line:#e9ddc8;--accent:#eccb82;--input:#fffcf6;
+ --soft-shadow:0 6px 22px rgba(108,81,40,.04);
+ --lift-shadow:0 13px 32px rgba(108,81,40,.08);
 }
 [data-theme="dark"]{
- --bg:#24211d;--panel:#2e2a24;--text:#eadfcd;--muted:#b9ab96;
- --line:#544a3c;--accent:#c9a76d;--input:#343028;
+ --bg:#25231f;--panel:#302d27;--text:#f2e9d9;--muted:#c4b59b;
+ --line:#5c5141;--accent:#e1bb77;--input:#383329;
  --soft-shadow:0 6px 22px rgba(0,0,0,.12);
  --lift-shadow:0 12px 30px rgba(0,0,0,.23);
 }
@@ -101,12 +101,12 @@ header p{color:var(--muted);line-height:1.55;margin-top:5px}
 main{margin-top:27px}
 .tabs{gap:7px;margin-bottom:20px;padding:5px;border:1px solid var(--line);border-radius:16px;background:var(--panel);width:fit-content;max-width:100%}
 .tab{border-color:transparent!important;border-radius:12px;padding:10px 16px;font-weight:650;background:transparent;transition:background .16s ease,box-shadow .16s ease}
-.tab.active{border-color:transparent!important;background:var(--accent);color:#3b2c19;box-shadow:0 3px 9px rgba(135,104,62,.09)}
+.tab.active{border-color:transparent!important;background:var(--accent);color:#3b2c19;box-shadow:0 3px 9px rgba(147,103,43,.10)}
 button:not(.tab),input,select,textarea{transition:border-color .17s ease,box-shadow .17s ease,background-color .17s ease}
 button:not(.tab){border-radius:11px}
-button:not(.tab):not(:disabled):hover{border-color:#c6a878;filter:brightness(.99)}
-button.primary{border:1px solid #c9a266;background:var(--accent);color:#382912;box-shadow:0 4px 10px rgba(119,87,44,.08);font-weight:750}
-button.primary:not(:disabled):hover{background:#e0be86}
+button:not(.tab):not(:disabled):hover{border-color:#d6b275;filter:brightness(.99)}
+button.primary{border:1px solid #d9b773;background:var(--accent);color:#382912;box-shadow:0 4px 10px rgba(119,87,44,.08);font-weight:750}
+button.primary:not(:disabled):hover{background:#f0d398}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:clamp(16px,2.5vw,23px);box-shadow:var(--soft-shadow);margin:14px 0}
 .card h2{font-size:19px;line-height:1.35;letter-spacing:-.025em;margin-bottom:16px}
 label{font-weight:650;color:var(--muted);margin-bottom:6px}
@@ -117,10 +117,10 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
  outline:2px solid #c99840;outline-offset:2px;
 }
 input:not([type="checkbox"]):not([type="radio"]):focus,select:focus,textarea:focus{
- border-color:#bd965a;box-shadow:0 0 0 3px rgba(178,144,97,.12);
+ border-color:#cba661;box-shadow:0 0 0 3px rgba(204,162,90,.12);
 }
 .recipe-input-wrap{border-radius:12px;border-color:var(--line);background:var(--input)}
-.recipe-input-wrap:focus-within{border-color:#bd965a;box-shadow:0 0 0 3px rgba(178,144,97,.12)}
+.recipe-input-wrap:focus-within{border-color:#cba661;box-shadow:0 0 0 3px rgba(204,162,90,.12)}
 .recipe-input-wrap>input{min-height:40px;border:0!important;box-shadow:none!important}
 #calc .recipe-entry-hint{border-radius:12px;background:var(--panel);border-color:var(--line);color:var(--muted)}
 .recipe-dropdown{border-radius:14px;box-shadow:var(--lift-shadow);padding:4px}
@@ -132,7 +132,7 @@ th{font-weight:700;color:var(--muted)}
 th,td{border-bottom-color:var(--line)}
 .skill-path{background:var(--bg);border-radius:17px;padding:15px}
 .skill-node{border-radius:13px;padding:11px;background:var(--panel)}
-.skill-node.chosen{border-color:var(--accent);box-shadow:0 0 0 2px rgba(178,144,97,.10)}
+.skill-node.chosen{border-color:var(--accent);box-shadow:0 0 0 2px rgba(204,162,90,.10)}
 .grade-option{border-radius:11px;transition:border-color .17s ease,background-color .17s ease}
 .grade-option.selected{background:var(--accent);border-color:var(--accent);color:#342713}
 .header-actions{gap:10px}
