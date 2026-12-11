@@ -327,7 +327,7 @@ $('confirmRecipe').onclick=()=>{const r=findRecipeByName();if(!r)return alert('�
 let selectedGrade='blank';
 $('gradeOptions').addEventListener('click',e=>{const b=e.target.closest('[data-grade]');if(!b)return;selectedGrade=b.dataset.grade;$('gradeOptions').querySelectorAll('[data-grade]').forEach(x=>{const on=x.dataset.grade===selectedGrade;x.classList.toggle('selected',on);x.setAttribute('aria-pressed',String(on))});applyGradeSalePrice()});
 
-const officialGradeValues={'라벤더 꽃잎':530,'벌꿀':530};
+const officialGradeValues={'라벤더 꽃잎':530,'벌꿀':530,'레드베리':200,'블랙베리':200,'산딸기':530};
 const pricePins=JSON.parse(localStorage.getItem('hf-price-pins')||'{}');
 function renderPricePins(){
  for(const suffix of ['','2','3']){
