@@ -47,7 +47,7 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:9px;bord
 
 /* Calculator layout: keep result summary cards in their original responsive grid. */
 #calc>.grid{grid-template-columns:repeat(auto-fit,minmax(220px,1fr));}
-#calc>.card>.grid{grid-template-columns:repeat(auto-fit,minmax(220px,1fr));}
+#calc>.card>.grid{grid-template-columns:minmax(0,1fr)!important;}
 #calc .recipe-entry-row{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);align-items:end;gap:14px;min-width:0;}
 #calc .recipe-entry-row>.recipe-picker{width:100%;max-width:100%;min-width:0;}
 #calc .recipe-entry-row .recipe-input-wrap{width:100%;min-width:0;}
