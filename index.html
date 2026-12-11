@@ -66,6 +66,24 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:9px;bord
  #calc .ingredient-entry .gather-picker,#calc .ingredient-entry>div:last-child{grid-column:1/-1;}
  #calc .ingredient-entry>div:last-child button{width:100%;}
 }
+
+/* Align gathering-material and unit-price fields in every recipe slot. */
+#calc #recipeIngredientInputs .ingredient-entry{
+ display:grid!important;
+ grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)!important;
+ align-items:start!important;
+ gap:8px 12px!important;
+}
+#calc #recipeIngredientInputs .ingredient-entry>div{min-width:0!important;width:100%;}
+#calc #recipeIngredientInputs .ingredient-entry .gather-picker{min-width:0!important;width:100%;}
+#calc #recipeIngredientInputs .ingredient-entry>div:nth-child(2){min-width:0!important;width:100%;}
+#calc #recipeIngredientInputs .ingredient-entry>div:last-child{grid-column:1/-1!important;width:100%;}
+#calc #recipeIngredientInputs .ingredient-entry>div:last-child button{display:block;width:100%;min-height:42px;}
+@media(max-width:600px){
+ #calc #recipeIngredientInputs .ingredient-entry{grid-template-columns:minmax(0,1fr)!important;gap:6px!important;}
+ #calc #recipeIngredientInputs .ingredient-entry>div,
+ #calc #recipeIngredientInputs .ingredient-entry>div:last-child{grid-column:1/-1!important;}
+}
 </style>
 </head>
 <body>
