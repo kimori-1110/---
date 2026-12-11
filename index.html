@@ -144,4 +144,4 @@ document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelect
 $('themeBtn').onclick=()=>{let dark=document.documentElement.dataset.theme!=='dark';document.documentElement.dataset.theme=dark?'dark':'light';localStorage.setItem('hf-theme',dark?'dark':'light');$('themeBtn').textContent=dark?'☀️ 라이트 모드':'🌙 다크 모드'};
 if(localStorage.getItem('hf-theme')==='dark'){$('themeBtn').click()}
 render();
-</script></body></html>
+</script><footer style="margin:28px 0 16px;text-align:center;font-size:11px;color:var(--muted,#888);"><a href="https://hyperf.kr/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:none;">출처: 하이퍼팜 공식 사이트</a></footer></body></html>
