@@ -70,7 +70,7 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:9px;bord
 /* Keep ingredient controls at their normal size and align their frames. */
 #calc #recipeIngredientInputs .ingredient-entry{
  display:grid!important;
- grid-template-columns:minmax(220px,1.5fr) minmax(160px,1fr) auto!important;
+ grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto!important;
  align-items:end!important;
  gap:8px!important;
  width:100%!important;
@@ -97,7 +97,7 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:9px;bord
 }
 @media(max-width:600px){
  #calc #recipeIngredientInputs .ingredient-entry{
-  grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)!important;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
   gap:8px!important;
  }
  #calc #recipeIngredientInputs .ingredient-entry>.gather-picker,
