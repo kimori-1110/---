@@ -139,13 +139,13 @@ const officialRecipeRows = [
 "해초 부각|튀김기 25레벨부터|1200|14|11|마른 해초:1,설탕:8|채집 추가드롭 확률 +0.5% 15분 · 채집 콤보 두 배 확률 +1% 15분"
 ];
 const npcIngredientNames = new Set(['달걀','우유 양동이','익히지 않은 닭고기','익히지 않은 돼지고기','익히지 않은 양고기','익히지 않은 소고기','설탕','빵']);
-const knownIngredientValues = {'밀':5.2,'비트':5.2,'당근':1.2,'감자':1.2,'코코아 콩':2.4,'달콤한 열매':1.3,'호박':7.4,'수박 조각':1.3,'설탕':3.5,'빵':15.8,'대나무':0.7,'켈프':1.1,'사과':3.8};
+const knownIngredientValues = {'밀':5.2,'비트':5.2,'당근':1.2,'감자':1.2,'코코아 콩':2.4,'달콤한 열매':1.3,'호박':7.4,'수박 조각':1.3,'대나무':0.7,'켈프':1.1,'사과':3.8};
 const officialRecipes = officialRecipeRows.map(line=>{
  const [name,station,sale,failure,fullness,rawItems,effect]=line.split('|');
  const items=rawItems.split(',').map(part=>{
    const [item,qty]=part.split(':');
    const npc=npcIngredientNames.has(item);
-   return {name:item,qty:Number(qty),price:npc?0:(knownIngredientValues[item]??0),type:npc?'npc':'market',priceNeedsEntry:!npc&&!Object.prototype.hasOwnProperty.call(knownIngredientValues,item)};
+   return {name:item,qty:Number(qty),price:npc?0:(knownIngredientValues[item]??0),type:npc?'npc':'market',priceNeedsEntry:!Object.prototype.hasOwnProperty.call(knownIngredientValues,item)};
  });
  return {name,sale:Number(sale),items,station,failure:Number(failure),fullness:Number(fullness),effect,source:'hyperf.kr/dex/cooking'};
 });
@@ -158,6 +158,7 @@ officialIngredientMap.forEach(seedIng=>{
  if(!existing)data.ingredients.push(seedIng);
  else if(existing.price===0&&seedIng.price>0){existing.price=seedIng.price;existing.type=seedIng.type}
 });
+officialRecipes.forEach(recipe=>recipe.items.forEach(item=>{const catalog=data.ingredients.find(x=>x.name===item.name);if(catalog){item.price=catalog.price;item.type=catalog.type;item.priceNeedsEntry=!!catalog.priceNeedsEntry}}));
 officialRecipes.forEach(seedRecipe=>{
  if(!data.recipes.some(x=>x.name===seedRecipe.name))data.recipes.push(seedRecipe);
 });
@@ -178,7 +179,7 @@ function render(){
  showRecipe();
 }
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function editIng(i){let x=data.ingredients[i],n=prompt('재료 이름',x.name);if(n===null)return;let p=prompt('개당 가격',x.price);if(p===null)return;x.name=n;x.price=Math.max(0,Number(p)||0);save()}
+function editIng(i){let x=data.ingredients[i],n=prompt('재료 이름',x.name);if(n===null)return;let p=prompt('개당 가격',x.price);if(p===null)return;x.name=n;x.price=Math.max(0,Number(p)||0);x.priceNeedsEntry=false;save()}
 function delIng(i){if(confirm('이 재료를 삭제할까요?')){data.ingredients.splice(i,1);save()}}
 function editRecipe(i){let r=data.recipes[i],n=prompt('요리 이름',r.name);if(n===null)return;let p=prompt('토찌 판매 단가',r.sale);if(p===null)return;r.name=n;r.sale=Math.max(0,Number(p)||0);save()}
 function delRecipe(i){if(confirm('레시피를 삭제할까요?')){data.recipes.splice(i,1);save()}}
@@ -188,7 +189,7 @@ function showRecipe(){let r=data.recipes[Number($('recipeSelect').value)];$('rec
 $('addIng').onclick=()=>{let name=$('ingName').value.trim(),price=Number($('ingPrice').value);if(!name||!Number.isFinite(price)||price<0)return alert('재료 이름과 올바른 가격을 입력하세요.');data.ingredients.push({name,type:$('ingType').value,price});$('ingName').value='';$('ingPrice').value='';save()};
 $('addRecipe').onclick=()=>{let name=$('recipeName').value.trim(),sale=Number($('recipeSale').value);if(!name)return alert('요리 이름을 입력하세요.');data.recipes.push({name,sale:Math.max(0,sale||0),items:[]});$('recipeName').value='';$('recipeSale').value='';save()};
 $('recipeSelect').onchange=showRecipe;
-$('calculate').onclick=()=>{let r=data.recipes[Number($('recipeSelect').value)];if(!r)return alert('레시피를 먼저 등록하세요.');let count=Math.max(1,Number($('makeCount').value)||1),missing=(r.items||[]).filter(x=>x.priceNeedsEntry||!Number.isFinite(Number(x.price))),cost=(r.items||[]).filter(x=>!x.priceNeedsEntry&&Number.isFinite(Number(x.price))).reduce((s,x)=>s+Number(x.price)*x.qty*count,0),rev=Number($('salePrice').value)*count,profit=rev-cost;$('costTotal').textContent=won(cost)+(missing.length?' + 미입력 '+missing.length+'종':'');$('revenueTotal').textContent=won(rev);$('profitTotal').textContent=missing.length?'가격 입력 후 확정':won(profit);$('roi').textContent=missing.length?'재료 가격이 입력된 항목만 합산했어요. 미입력 재료 가격을 먼저 등록해 주세요.':'투자수익률: '+(cost?((profit/cost)*100).toFixed(1)+'%':'계산할 재료비 없음')};
+$('calculate').onclick=()=>{let r=data.recipes[Number($('recipeSelect').value)];if(!r)return alert('레시피를 먼저 등록하세요.');let count=Math.max(1,Number($('makeCount').value)||1),missing=(r.items||[]).filter(x=>{const v=data.ingredients.find(i=>i.name===x.name)||x;return v.priceNeedsEntry||!Number.isFinite(Number(v.price))}),cost=(r.items||[]).filter(x=>{const v=data.ingredients.find(i=>i.name===x.name)||x;return !v.priceNeedsEntry&&Number.isFinite(Number(v.price))}).reduce((s,x)=>{const v=data.ingredients.find(i=>i.name===x.name)||x;return s+Number(v.price)*x.qty*count},0),rev=Number($('salePrice').value)*count,profit=rev-cost;$('costTotal').textContent=won(cost)+(missing.length?' + 미입력 '+missing.length+'종':'');$('revenueTotal').textContent=won(rev);$('profitTotal').textContent=missing.length?'가격 입력 후 확정':won(profit);$('roi').textContent=missing.length?'재료 가격이 입력된 항목만 합산했어요. 미입력 재료 가격을 먼저 등록해 주세요.':'투자수익률: '+(cost?((profit/cost)*100).toFixed(1)+'%':'계산할 재료비 없음')};
 
 const skillPaths=[
 {key:'a',name:'연속 조리',groups:[
