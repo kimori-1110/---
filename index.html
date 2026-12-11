@@ -171,6 +171,7 @@ const officialRecipes = officialRecipeRows.map(line=>{
 });
  // 기존 브라우저 저장 데이터에 남아 있는 자동 작물 가격도 초기화해 자동 적용을 막습니다.
 vanillaCropNames.forEach(name=>{const saved=data.ingredients.find(x=>x.name===name);if(saved){saved.price=0;saved.priceNeedsEntry=true;saved.autoPrice=false;}officialRecipes.forEach(recipe=>recipe.items.forEach(item=>{if(item.name===name){item.price=0;item.priceNeedsEntry=true;}}));});
+localStorage.setItem('hf-data',JSON.stringify(data));
 const officialIngredientMap=new Map();
 officialRecipes.forEach(recipe=>recipe.items.forEach(item=>{
  if(!officialIngredientMap.has(item.name))officialIngredientMap.set(item.name,{name:item.name,type:item.type,price:item.price,priceNeedsEntry:!!item.priceNeedsEntry,source:'hyperf.kr'});
