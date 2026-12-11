@@ -198,7 +198,7 @@ function closeRecipeDropdown(){$('recipeDropdown').hidden=true;$('recipeListTogg
 $('recipeListToggle').onclick=()=>{const opening=$('recipeDropdown').hidden;if(opening){renderRecipeDropdown();$('recipeDropdown').hidden=false;$('recipeListToggle').setAttribute('aria-expanded','true')}else closeRecipeDropdown()};
 $('recipeDropdown').addEventListener('click',e=>{const option=e.target.closest('[data-recipe-name]');if(!option)return;$('recipeNameInput').value=option.dataset.recipeName;showRecipe();closeRecipeDropdown()});
 document.addEventListener('click',e=>{if(!e.target.closest('.recipe-picker'))closeRecipeDropdown()});
-const officialGatherables=["레드베리","블랙베리","산딸기","코코넛","민트잎","체리","태양초","온천 대나무","산삼","팽이버섯","마른 해초","발광 버섯","표고버섯","도토리","붉은 선인장 열매","아가베 줄기","송로버섯","라벤더 꽃잎","벌꿀","선인장의 심장","솔방울","새알","송이버섯"];
+const officialGatherables=["갈치","태양초","설탕","고등어","코코넛","당근","꽁치","민트잎","밀","벌꿀","체리","대구","우유 양동이","도토리","익히지 않은 닭고기","익히지 않은 돼지고기","사과","달걀","레드베리","빵","블랙베리","블루길","감자","산딸기","새알","호박","솔방울","쏘가리","온천 대나무","익히지 않은 양고기","정어리","멸치","표고버섯","마른 소금 결정","코코아 콩","라벤더 꽃잎","붕어","달콤한 열매","비트","익히지 않은 소고기","만년 얼음","산삼","붉은 선인장 열매","수박 조각","잉어","팽이버섯","켈프","철갑상어","미꾸라지","대나무","틸라피아","달빛 해파리","다금바리","만새기","발광 버섯","송로버섯","송이버섯","쏠배감펭","아가베 줄기","은어","참돔","농어","황금송어","금태","마른 해초","피라미","메기","빙어","선인장의 심장","숭어","전갱이","큰입배스"];
 let gatherablesChanged=false;
 officialGatherables.forEach(name=>{let item=data.ingredients.find(i=>i.name===name);if(!item){data.ingredients.push({name,type:'gathered',price:0,priceNeedsEntry:true});gatherablesChanged=true}else if(item.type!=='gathered'){item.type='gathered';gatherablesChanged=true}});
 if(gatherablesChanged)localStorage.setItem('hf-data',JSON.stringify(data));
