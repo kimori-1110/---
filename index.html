@@ -78,14 +78,14 @@ html.hf-cursor-chick input:not([type="checkbox"]):not([type="radio"]):not([type=
 
 /* Cozy cream visual refresh — presentation only; calculator mechanics untouched. */
 :root{
- --bg:#fffcf5;--panel:#fffaf0;--text:#463923;--muted:#85755d;
- --line:#ecdfc8;--accent:#e9bd62;--input:#fffefd;
- --soft-shadow:0 6px 22px rgba(111,76,30,.055);
- --lift-shadow:0 13px 32px rgba(111,76,30,.095);
+ --bg:#f5f0e7;--panel:#faf6ee;--text:#493f32;--muted:#746956;
+ --line:#e2d7c6;--accent:#d8b67d;--input:#f9f5ed;
+ --soft-shadow:0 6px 22px rgba(91,74,50,.035);
+ --lift-shadow:0 13px 32px rgba(91,74,50,.075);
 }
 [data-theme="dark"]{
- --bg:#1c1a17;--panel:#2a261f;--text:#f3e7d2;--muted:#c0ae90;
- --line:#514633;--accent:#e1b65e;--input:#26231e;
+ --bg:#24211d;--panel:#2e2a24;--text:#eadfcd;--muted:#b9ab96;
+ --line:#544a3c;--accent:#c9a76d;--input:#343028;
  --soft-shadow:0 6px 22px rgba(0,0,0,.12);
  --lift-shadow:0 12px 30px rgba(0,0,0,.23);
 }
@@ -93,7 +93,7 @@ body{background:var(--bg);color:var(--text);line-height:1.65}
 header{
  background:var(--panel);
  border-bottom:1px solid var(--line);
- box-shadow:0 3px 18px rgba(122,90,44,.045);
+ box-shadow:0 3px 18px rgba(105,87,59,.028);
  padding-top:24px;padding-bottom:24px;
 }
 header h1{font-size:clamp(21px,2.5vw,27px);letter-spacing:-.055em;font-weight:800}
@@ -101,12 +101,12 @@ header p{color:var(--muted);line-height:1.55;margin-top:5px}
 main{margin-top:27px}
 .tabs{gap:7px;margin-bottom:20px;padding:5px;border:1px solid var(--line);border-radius:16px;background:var(--panel);width:fit-content;max-width:100%}
 .tab{border-color:transparent!important;border-radius:12px;padding:10px 16px;font-weight:650;background:transparent;transition:background .16s ease,box-shadow .16s ease}
-.tab.active{border-color:transparent!important;background:var(--accent);color:#3b2c19;box-shadow:0 3px 9px rgba(135,93,36,.14)}
+.tab.active{border-color:transparent!important;background:var(--accent);color:#3b2c19;box-shadow:0 3px 9px rgba(135,104,62,.09)}
 button:not(.tab),input,select,textarea{transition:border-color .17s ease,box-shadow .17s ease,background-color .17s ease}
 button:not(.tab){border-radius:11px}
-button:not(.tab):not(:disabled):hover{border-color:#d8b66f;filter:brightness(.99)}
-button.primary{border:1px solid #e1b455;background:var(--accent);color:#382912;box-shadow:0 4px 10px rgba(168,111,27,.12);font-weight:750}
-button.primary:not(:disabled):hover{background:#f0c978}
+button:not(.tab):not(:disabled):hover{border-color:#c6a878;filter:brightness(.99)}
+button.primary{border:1px solid #c9a266;background:var(--accent);color:#382912;box-shadow:0 4px 10px rgba(119,87,44,.08);font-weight:750}
+button.primary:not(:disabled):hover{background:#e0be86}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:clamp(16px,2.5vw,23px);box-shadow:var(--soft-shadow);margin:14px 0}
 .card h2{font-size:19px;line-height:1.35;letter-spacing:-.025em;margin-bottom:16px}
 label{font-weight:650;color:var(--muted);margin-bottom:6px}
@@ -117,10 +117,10 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
  outline:2px solid #c99840;outline-offset:2px;
 }
 input:not([type="checkbox"]):not([type="radio"]):focus,select:focus,textarea:focus{
- border-color:#d7a74b;box-shadow:0 0 0 3px rgba(233,189,98,.16);
+ border-color:#bd965a;box-shadow:0 0 0 3px rgba(178,144,97,.12);
 }
 .recipe-input-wrap{border-radius:12px;border-color:var(--line);background:var(--input)}
-.recipe-input-wrap:focus-within{border-color:#d7a74b;box-shadow:0 0 0 3px rgba(233,189,98,.15)}
+.recipe-input-wrap:focus-within{border-color:#bd965a;box-shadow:0 0 0 3px rgba(178,144,97,.12)}
 .recipe-input-wrap>input{min-height:40px;border:0!important;box-shadow:none!important}
 #calc .recipe-entry-hint{border-radius:12px;background:var(--panel);border-color:var(--line);color:var(--muted)}
 .recipe-dropdown{border-radius:14px;box-shadow:var(--lift-shadow);padding:4px}
@@ -132,7 +132,7 @@ th{font-weight:700;color:var(--muted)}
 th,td{border-bottom-color:var(--line)}
 .skill-path{background:var(--bg);border-radius:17px;padding:15px}
 .skill-node{border-radius:13px;padding:11px;background:var(--panel)}
-.skill-node.chosen{border-color:var(--accent);box-shadow:0 0 0 2px rgba(233,189,98,.12)}
+.skill-node.chosen{border-color:var(--accent);box-shadow:0 0 0 2px rgba(178,144,97,.10)}
 .grade-option{border-radius:11px;transition:border-color .17s ease,background-color .17s ease}
 .grade-option.selected{background:var(--accent);border-color:var(--accent);color:#342713}
 .header-actions{gap:10px}
