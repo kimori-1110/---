@@ -199,7 +199,8 @@ const officialRecipeRows = [
 "팽이 당근 소금튀김|튀김기 25레벨부터|1750|10|13|팽이버섯:1,당근:16,마른 소금 결정:1|채집 등급 보너스 +1% 15분 · 채집 퍼펙트 히트 가속 지속시간 +50% 15분",
 "해초 부각|튀김기 25레벨부터|1200|14|11|마른 해초:1,설탕:8|채집 추가드롭 확률 +0.5% 15분 · 채집 콤보 두 배 확률 +1% 15분"
 ];
-const npcIngredientNames = new Set(['달걀','우유 양동이','익히지 않은 닭고기','익히지 않은 돼지고기','익히지 않은 양고기','익히지 않은 소고기','설탕','빵']);
+const npcIngredientNames = new Set(['달걀','우유 양동이','익히지 않은 닭고기','익히지 않은 돼지고기','익히지 않은 양고기','익히지 않은 소고기','설탕','빵','사과']);
+const npcFixedPrices={'달걀':30,'우유 양동이':100,'익히지 않은 소고기':50,'익히지 않은 돼지고기':50,'익히지 않은 닭고기':50,'익히지 않은 양고기':50,'설탕':30,'빵':60,'사과':15};
 const knownIngredientValues = {'대나무':0.7,'켈프':1.1,'사과':3.8};
 // 바닐라 작물은 자동 단가를 넣지 않고, 사용자가 직접 시장 가격을 입력하도록 처리합니다.
 const vanillaCropNames = new Set(['밀','밀 씨앗','비트','비트 씨앗','당근','감자','호박','수박','수박 조각','사탕수수','코코아 콩','달콤한 열매']);
@@ -208,13 +209,16 @@ const officialRecipes = officialRecipeRows.map(line=>{
  const items=rawItems.split(',').map(part=>{
    const [item,qty]=part.split(':');
    const npc=npcIngredientNames.has(item);
-   return {name:item,qty:Number(qty),price:npc?0:(knownIngredientValues[item]??0),type:npc?'npc':'market',priceNeedsEntry:!Object.prototype.hasOwnProperty.call(knownIngredientValues,item)};
+   return {name:item,qty:Number(qty),price:npc?npcFixedPrices[item]:(knownIngredientValues[item]??0),type:npc?'npc':'market',priceNeedsEntry:!npc&&!Object.prototype.hasOwnProperty.call(knownIngredientValues,item)};
  });
  return {name,sale:Number(sale),items,station,failure:Number(failure),fullness:Number(fullness),effect,source:'hyperf.kr/dex/cooking'};
 });
  // 기존 브라우저 저장 데이터에 남아 있는 자동 작물 가격도 초기화해 자동 적용을 막습니다.
 vanillaCropNames.forEach(name=>{const saved=data.ingredients.find(x=>x.name===name);if(saved){saved.price=0;saved.priceNeedsEntry=true;saved.autoPrice=false;}officialRecipes.forEach(recipe=>recipe.items.forEach(item=>{if(item.name===name){item.price=0;item.priceNeedsEntry=true;}}));});
 data.recipes.forEach(recipe=>recipe.items.forEach(item=>{if(vanillaCropNames.has(item.name)){item.price=0;item.priceNeedsEntry=true;}}));
+localStorage.setItem('hf-data',JSON.stringify(data));
+Object.entries(npcFixedPrices).forEach(([name,price])=>{let saved=data.ingredients.find(x=>x.name===name);if(!saved){saved={name};data.ingredients.push(saved)}Object.assign(saved,{type:'npc',price,priceNeedsEntry:false});});
+data.recipes.forEach(recipe=>recipe.items.forEach(item=>{if(npcIngredientNames.has(item.name))Object.assign(item,{type:'npc',price:npcFixedPrices[item.name],priceNeedsEntry:false});}));
 localStorage.setItem('hf-data',JSON.stringify(data));
 const officialIngredientMap=new Map();
 officialRecipes.forEach(recipe=>recipe.items.forEach(item=>{
