@@ -286,7 +286,7 @@ function renderOptionalCosts(r){
  for(const name of names){
  const label=document.createElement('label');label.style.cssText='display:flex;align-items:center;gap:8px;color:var(--text);margin:8px 0';
  const check=document.createElement('input');check.type='checkbox';check.defaultChecked=true;check.checked=true;check.dataset.optionalNpc=name;check.style.cssText='appearance:auto;width:18px;height:18px;min-width:18px;margin:0;padding:0;accent-color:var(--accent)';
- label.append(check,document.createTextNode(name+' 재료비 포함 ('+won(npcFixedPrices[name])+' / 개)'));choices.append(label);
+ const caption=document.createTextNode('');const sync=()=>{caption.textContent=name+' 재료비 포함'+(check.checked?' ('+won(npcFixedPrices[name])+' / 개)':'');for(const suffix of ['','2','3']){if($('gatherNameInput'+suffix).value.trim()===name){const out=$('npcIngredientPriceDisplay'+suffix);out.textContent=check.checked?'토찌 구매가: '+won(npcFixedPrices[name])+' / 개':'';}}};label.append(check,caption);choices.append(label);check.addEventListener('change',sync);sync();
  }
 }
 function bindGatherPicker(suffix=''){
