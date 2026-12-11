@@ -43,11 +43,11 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:9px;bord
 #calc>.card>.grid{grid-template-columns:minmax(0,1fr)}
 #recipeIngredientInputs[hidden],#gradePicker[hidden]{display:none!important}
 #calc #recipeIngredientInputs:not([hidden]){display:grid;grid-column:1/-1;grid-template-columns:minmax(0,1fr);gap:10px;width:100%;min-width:0;margin-top:4px;box-sizing:border-box}
-#calc #recipeIngredientInputs .ingredient-entry{grid-column:1/-1;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;align-items:end;gap:8px;width:100%;min-width:0;box-sizing:border-box}
+#calc #recipeIngredientInputs .ingredient-entry{grid-column:1/-1;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 94px;align-items:end;gap:8px;width:100%;min-width:0;box-sizing:border-box}
 #calc #recipeIngredientInputs .ingredient-entry>div{min-width:0;width:100%}
 #calc #recipeIngredientInputs .ingredient-entry .gather-picker{min-width:0;width:100%}
 #calc #recipeIngredientInputs .ingredient-entry>div:last-child{grid-column:auto;width:auto}
-#calc #recipeIngredientInputs .ingredient-entry>div:last-child button:not([hidden]){display:inline-flex;width:auto;min-width:88px;height:42px;white-space:nowrap}
+#calc #recipeIngredientInputs .ingredient-entry>div:last-child button:not([hidden]){display:inline-flex;width:100%;min-width:0;height:42px;white-space:nowrap;justify-content:center}
 #recipeIngredientInputs [hidden]{display:none!important}
 #recipeIngredientInputs .ingredient-entry{align-items:start!important}
 #recipeIngredientInputs .ingredient-entry input[type="number"]:not([hidden]){display:block;height:42px;margin:0}
