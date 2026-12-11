@@ -196,6 +196,23 @@ footer{padding:32px 16px}
  .advanced-settings-state{font-size:11px;padding:6px 7px}
  .advanced-settings>div{padding:12px}
 }
+
+/* Compact accessible click-to-read help for nonessential field descriptions. */
+.hf-help-heading{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:6px 0 5px;min-width:0}
+.hf-help-heading>label{margin:0;width:auto;min-width:0}
+.hf-help-heading>label[style*="display:flex"]{display:inline-flex!important;align-items:center}
+.hf-help-control{position:relative;display:inline-flex;align-items:center;flex:0 0 auto}
+.hf-help-button{width:23px;height:23px;min-height:23px;min-width:23px;padding:0!important;
+ display:inline-grid;place-items:center;border:1px solid var(--line);border-radius:50%!important;
+ background:var(--input);color:var(--muted);font-size:13px;font-weight:800;line-height:1}
+.hf-help-button:hover,.hf-help-button[aria-expanded="true"]{border-color:var(--accent);background:var(--panel);color:var(--text)}
+.hf-help-popup{position:absolute;left:0;top:calc(100% + 9px);z-index:120;
+ width:min(300px,calc(100vw - 38px));max-width:calc(100vw - 38px);padding:12px 13px;
+ border:1px solid var(--line);border-radius:13px;background:var(--panel);color:var(--text);
+ box-shadow:var(--lift-shadow);font-size:12px;line-height:1.7;font-weight:400;white-space:normal}
+.hf-help-popup[hidden]{display:none!important}
+.hf-help-button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
 </style>
 </head>
 <body>
@@ -236,6 +253,24 @@ footer{padding:32px 16px}
 <script>
 const $=id=>document.getElementById(id), won=n=>Number(n).toLocaleString('ko-KR',{maximumFractionDigits:resultDigits})+'원';
 let resultDigits=0;try{const v=localStorage.getItem('hf-result-digits');if(['0','2','10'].includes(v))resultDigits=Number(v)}catch(e){}
+
+/* Convert ordinary field hints into accessible ? popovers without hiding warnings. */
+let hfHelpSerial=0;
+function hfMakeHelp(hint,label){
+ if(!hint||!label||!hint.isConnected||!label.isConnected)return;
+ const description=hint.textContent.trim();
+ if(!description||label.closest('.hf-help-heading'))return;
+ const heading=document.createElement('div');heading.className='hf-help-heading';
+ label.parentNode.insertBefore(heading,label);heading.append(label);
+ const control=document.createElement('span');control.className='hf-help-control';
+ const button=document.createElement('button');button.type='button';button.className='hf-help-button';button.textContent='?';button.setAttribute('aria-label',label.textContent.trim()+' 설명 보기');button.setAttribute('aria-expanded','false');
+ const popup=document.createElement('span');popup.className='hf-help-popup';popup.hidden=true;popup.id='hf-help-'+(++hfHelpSerial);popup.textContent=description;popup.setAttribute('role','note');button.setAttribute('aria-controls',popup.id);
+ control.append(button,popup);heading.append(control);hint.remove();
+ button.addEventListener('click',event=>{event.preventDefault();event.stopPropagation();const show=popup.hidden;document.querySelectorAll('.hf-help-popup:not([hidden])').forEach(other=>{other.hidden=true;other.parentElement.querySelector('.hf-help-button')?.setAttribute('aria-expanded','false')});popup.hidden=!show;button.setAttribute('aria-expanded',String(show))});
+}
+document.addEventListener('click',event=>{if(event.target.closest('.hf-help-control'))return;document.querySelectorAll('.hf-help-popup:not([hidden])').forEach(p=>{p.hidden=true;p.parentElement.querySelector('.hf-help-button')?.setAttribute('aria-expanded','false')})});
+document.addEventListener('keydown',event=>{if(event.key!=='Escape')return;document.querySelectorAll('.hf-help-popup:not([hidden])').forEach(p=>{p.hidden=true;p.parentElement.querySelector('.hf-help-button')?.setAttribute('aria-expanded','false');p.parentElement.querySelector('button')?.focus()})});
+
 // Cursor choice: off, goose or chick. Keep previous ON preference as chick.
 (function(){
  const select=document.getElementById('hfCursorSelect');
@@ -451,7 +486,7 @@ function renderOptionalCosts(r){
  const label=document.createElement('label');label.style.cssText='display:flex;align-items:center;gap:8px;color:var(--text);margin:6px 0';
  const check=document.createElement('input');check.type='checkbox';check.defaultChecked=true;check.checked=true;check.dataset.optionalNpc=name;check.style.cssText='appearance:auto;width:18px;height:18px;min-width:18px;margin:0;padding:0;accent-color:var(--accent)';
  label.append(check,document.createTextNode('재료비 포함'));options.append(label);
- const hint=document.createElement('div');hint.className='small muted';hint.textContent='직접 제작하거나 보유한 재료의 비용을 제외하려면 체크를 해제하세요.';options.append(hint);out.parentElement.append(options);
+ const hint=document.createElement('div');hint.className='small muted';hint.textContent='직접 제작하거나 보유한 재료의 비용을 제외하려면 체크를 해제하세요.';options.append(hint);out.parentElement.append(options);hfMakeHelp(hint,label);
  check.addEventListener('change',()=>{out.textContent=check.checked?'토찌 구매가: '+won(npcFixedPrices[name])+' / 개':'';});
  }
 }
@@ -491,7 +526,7 @@ function renderPricePins(){
  if(check.checked){input.value=pricePins[name];apply(pricePins[name])}
  check.onchange=()=>{if(check.checked){if(input.value.trim()===''||!Number.isFinite(Number(input.value))||Number(input.value)<0){check.checked=false;return}pricePins[name]=Number(input.value);apply(pricePins[name])}else{delete pricePins[name];input.value='';const item=data.ingredients.find(x=>x.name===name);if(item){item.price=0;item.priceNeedsEntry=true;save()}}persist()};
  input.oninput=()=>{if(check.checked&&input.value.trim()!==''&&Number.isFinite(Number(input.value))&&Number(input.value)>=0){pricePins[name]=Number(input.value);persist();apply(pricePins[name])}};
- label.append(check,document.createTextNode('재료 단가 고정'));const hint=document.createElement('div');hint.className='small muted';hint.textContent='고정 시 가격이 자동 저장 및 적용되며, 가격 적용 버튼을 따로 누르지 않아도 됩니다. 체크 해제 시 저장된 단가가 초기화됩니다.';label.append();const wrap=document.createElement('div');wrap.className='price-pin';label.classList.remove('price-pin');wrap.append(label,hint);input.after(wrap);
+ label.append(check,document.createTextNode('재료 단가 고정'));const hint=document.createElement('div');hint.className='small muted';hint.textContent='고정 시 가격이 자동 저장 및 적용되며, 가격 적용 버튼을 따로 누르지 않아도 됩니다. 체크 해제 시 저장된 단가가 초기화됩니다.';label.append();const wrap=document.createElement('div');wrap.className='price-pin';label.classList.remove('price-pin');wrap.append(label,hint);input.after(wrap);hfMakeHelp(hint,label);
  }
 }
 function externalCookBonus(kind){return ['Pet','Collection'].reduce((sum,source)=>sum+Math.max(0,Number($('cook'+source+kind)?.value)||0)/100,0)+($('cookLighthouseActive')?.checked&&['Star','Extra'].includes(kind)?.05:0)}
@@ -629,7 +664,7 @@ for(const [source,label] of [['Pet','펫 보너스'],['Collection','도감 버�
  const pin=document.createElement('input');pin.type='checkbox';pin.id='cook'+source+'Pin';pin.style.cssText='width:auto;accent-color:var(--accent)';
  pinLabel.append(pin,document.createTextNode(label+' 고정'));row.append(pinLabel);
  const hint=document.createElement('div');hint.className='small muted';hint.textContent='고정 시 입력한 수치가 자동 저장되며, 체크 해제 시 수치가 0으로 초기화됩니다.';row.append(hint);
- fields[0].parentElement.parentElement.after(row);
+ fields[0].parentElement.parentElement.after(row);hfMakeHelp(hint,pinLabel);
  const read=()=>{try{return JSON.parse(localStorage.getItem(key)||'null')}catch{return null}};
  const saved=read();pin.checked=Array.isArray(saved)&&saved.length===3;
  if(pin.checked)fields.forEach((field,i)=>field.value=String(Math.max(0,Number(saved[i])||0)));
@@ -642,7 +677,16 @@ levelPin.checked=localStorage.getItem('hf-cook-levels-pin')==='true';
 levelInput.value=levelPin.checked?String(Math.max(0,Number(localStorage.getItem('hf-cook-levels'))||0)):'0';
 levelPin.onchange=()=>{localStorage.setItem('hf-cook-levels-pin',String(levelPin.checked));if(!levelPin.checked)levelInput.value='0';localStorage.setItem('hf-cook-levels',levelInput.value)};
 levelInput.addEventListener('input',()=>{if(levelPin.checked)localStorage.setItem('hf-cook-levels',String(Math.max(0,Number(levelInput.value)||0)))});
+
 refreshSkillContext();
+[
+ [document.querySelector('.recipe-entry-hint'),document.querySelector('.recipe-picker>label')],
+ [bulkInput.querySelector('.small.muted'),bulkInput.querySelector('label[for="bulkCount"]')],
+ [digitsBox.querySelector('.small.muted'),digitsBox.querySelector('label[for="resultDigits"]')],
+ [document.querySelector('#cookStreakRow .small.muted'),document.querySelector('#cookStreakRow>label')],
+ [buffs.querySelector('.small.muted'),buffs.querySelector('summary')],
+ [lighthouse.querySelector('.small.muted'),lighthouse.querySelector('label')]
+].forEach(([hint,label])=>hfMakeHelp(hint,label));
 
 $('guideStart').onclick=()=>document.querySelector('.tab[data-tab="calc"]').click();
 // Only approved public notices are stored in this list.
