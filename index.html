@@ -321,8 +321,8 @@ const closeGatherPicker1=bindGatherPicker('');
 const closeGatherPicker2=bindGatherPicker('2');
 const closeGatherPicker3=bindGatherPicker('3');
 document.addEventListener('click',e=>{if(!e.target.closest('.gather-picker')){closeGatherPicker1();closeGatherPicker2();closeGatherPicker3()}});
-$('recipeNameInput').addEventListener('input',()=>{showRecipe();renderRecipeDropdown();$('recipeDropdown').hidden=false;$('recipeListToggle').setAttribute('aria-expanded','true')});
-$('confirmRecipe').onclick=()=>{const r=findRecipeByName();if(!r)return alert('요리 이름을 목록에 등록된 정확한 이름으로 입력해 주세요.');showRecipe();$('recipeIngredientInputs').hidden=false;$('gradePicker').hidden=true;$('gradePicker').classList.remove('is-visible');selectedGrade='blank';applyGradeSalePrice();$('recipeIngredientInputs').style.removeProperty('display');const items=(r.items||[]).slice(0,3);for(let i=0;i<3;i++){const suffix=i?String(i+1):'',item=items[i],nameId='gatherNameInput'+suffix,priceId='gatherPriceInput'+suffix,npc=!!item&&npcIngredientNames.has(item.name),label=$('gatherLabel'+suffix),priceLabel=$('gatherPriceLabel'+suffix),display=$('npcIngredientPriceDisplay'+suffix),apply=$('applyGatherPrice'+suffix);$(nameId).value=item?item.name:'';$(nameId).dataset.npc=String(npc);$(nameId).placeholder=item?item.name:'재료 없음';label.textContent=item?(npc?'요리 재료':'채집재료'):'재료 없음';priceLabel.textContent=npc?'토찌 구매가':'재료 단가';const saved=item?data.ingredients.find(v=>v.name===item.name):null;$(priceId).value=saved?(saved.priceNeedsEntry?'':(saved.price??'')):item&&!item.priceNeedsEntry?(item.price??''):'';$(priceId).hidden=npc;display.hidden=!npc;apply.hidden=npc;display.parentElement.querySelector('.optional-npc-options')?.remove();if(npc){renderNpcPrice(item.name,display)}const dropdown=$('gatherDropdown'+suffix);dropdown.hidden=true;$('gatherListToggle'+suffix).setAttribute('aria-expanded','false')}renderOptionalCosts(r);renderIngredientGrades()};
+$('recipeNameInput').addEventListener('input',()=>{confirmedSkillRecipe=null;refreshSkillContext();showRecipe();renderRecipeDropdown();$('recipeDropdown').hidden=false;$('recipeListToggle').setAttribute('aria-expanded','true')});
+$('confirmRecipe').onclick=()=>{const r=findRecipeByName();if(!r)return alert('요리 이름을 목록에 등록된 정확한 이름으로 입력해 주세요.');showRecipe();$('recipeIngredientInputs').hidden=false;$('gradePicker').hidden=true;$('gradePicker').classList.remove('is-visible');selectedGrade='blank';applyGradeSalePrice();$('recipeIngredientInputs').style.removeProperty('display');const items=(r.items||[]).slice(0,3);for(let i=0;i<3;i++){const suffix=i?String(i+1):'',item=items[i],nameId='gatherNameInput'+suffix,priceId='gatherPriceInput'+suffix,npc=!!item&&npcIngredientNames.has(item.name),label=$('gatherLabel'+suffix),priceLabel=$('gatherPriceLabel'+suffix),display=$('npcIngredientPriceDisplay'+suffix),apply=$('applyGatherPrice'+suffix);$(nameId).value=item?item.name:'';$(nameId).dataset.npc=String(npc);$(nameId).placeholder=item?item.name:'재료 없음';label.textContent=item?(npc?'요리 재료':'채집재료'):'재료 없음';priceLabel.textContent=npc?'토찌 구매가':'재료 단가';const saved=item?data.ingredients.find(v=>v.name===item.name):null;$(priceId).value=saved?(saved.priceNeedsEntry?'':(saved.price??'')):item&&!item.priceNeedsEntry?(item.price??''):'';$(priceId).hidden=npc;display.hidden=!npc;apply.hidden=npc;display.parentElement.querySelector('.optional-npc-options')?.remove();if(npc){renderNpcPrice(item.name,display)}const dropdown=$('gatherDropdown'+suffix);dropdown.hidden=true;$('gatherListToggle'+suffix).setAttribute('aria-expanded','false')}renderOptionalCosts(r);renderIngredientGrades();confirmedSkillRecipe=r.name;refreshSkillContext()};
 
 let selectedGrade='blank';
 $('gradeOptions').addEventListener('click',e=>{const b=e.target.closest('[data-grade]');if(!b)return;selectedGrade=b.dataset.grade;$('gradeOptions').querySelectorAll('[data-grade]').forEach(x=>{const on=x.dataset.grade===selectedGrade;x.classList.toggle('selected',on);x.setAttribute('aria-pressed',String(on))});applyGradeSalePrice()});
@@ -331,7 +331,7 @@ const officialGradeValues={'라벤더 꽃잎':530,'벌꿀':530};
 function cookingSkillEffects(r){
  const p=(k,c=0)=>skillTree[k]?.choice===c?Number(skillTree[k].points)||0:0;
  const streak=Math.max(1,Number($('cookStreak')?.value)||1),levels=Math.max(0,Number($('cookLevels')?.value)||0);
- const origin=$('cookOrigin')?.value||'none',special=['gather','fish','farm'].some((x,i)=>origin===x&&(p('c-5',i)||p('c-19',1)))||origin==='mixed'&&p('c-19',1);
+ const origins=recipeOrigins(r),origin=origins.length?origins[0]:'none',special=origins.some(x=>p('c-5',['gather','fish','farm'].indexOf(x))||p('c-19',1));
  const stars=(r.items||[]).reduce((s,x,i)=>s+({silver:1,gold:2,iridium:3}[$('gatherNameInput'+(i?i:''))?.closest('.gather-picker')?.querySelector('.ingredient-grade-options')?.dataset.grade]||0),0);
  return {perfect:!!p('a-19')&&streak>=10,fail:Math.min(1,p('a-5')*Math.min(.1,Math.max(0,streak-1)*.02)+p('b-6',1)*.08+(special?p('c-6',1)*.1:0)),star:p('a-11',1)*.0075+p('b-1')*.025+p('b-6')*stars*.006+(r.items.length===3?p('c-6')*.01:0)+(special?.03+p('c-11',1)*.01+p('c-16',1)*.01:0)+p('c-19')*Math.min(.04,Math.floor(levels/15)*.01),save:Math.min(.35,(p('a-1')+p('a-16'))*.0075+p('c-16')*.02),chain:p('a-10')?(p('a-20')?.06:.04):0,extra:p('a-6',1)*.0075+(p('a-15')?(p('a-20')?.06:.04):0),prep:origin==='none'?0:p('c-1')*.025,refund:!!p('a-19',1)&&r.items.length>1,upgrade:special&&p('c-20')?.02:0,energy:(p('a-6')+p('a-16',1))*.0075};
 }
@@ -403,7 +403,7 @@ function renderSkillTree(){
  let chosen=[];skillPaths.forEach(p=>p.groups.forEach(g=>{let s=skState(p,g);if(s.choice!==null&&s.points)chosen.push('<li>'+p.name+' · '+g[2][s.choice][0]+' ('+s.points+'/'+g[1]+')</li>')}));
  $('skillEffects').innerHTML=chosen.length?'<ul>'+chosen.join('')+'</ul>':'선택한 스킬이 없습니다.';
 }
-function saveSkillTree(){localStorage.setItem('hf-skill-tree',JSON.stringify(skillTree));renderSkillTree()}
+function saveSkillTree(){localStorage.setItem('hf-skill-tree',JSON.stringify(skillTree));renderSkillTree();refreshSkillContext()}
 $('skillPaths').addEventListener('click',e=>{
  const el=e.target.closest('[data-skadd],[data-sksub]');if(!el)return;
  const add=el.hasAttribute('data-skadd'),key=add?el.dataset.skadd:el.dataset.sksub,j=Number(el.dataset.choice);
@@ -418,6 +418,24 @@ document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelect
 $('themeBtn').onclick=()=>{let dark=document.documentElement.dataset.theme!=='dark';document.documentElement.dataset.theme=dark?'dark':'light';localStorage.setItem('hf-theme',dark?'dark':'light');$('themeBtn').textContent=dark?'☀️ 라이트 모드':'🌙 다크 모드'};
 if(localStorage.getItem('hf-theme')==='dark'){$('themeBtn').click()}
 render();
-const skillContext=document.createElement('div');skillContext.className='grid';skillContext.style.margin='10px 0';skillContext.innerHTML='<div><label>연속 조리 횟수 (이번 포함)</label><input id="cookStreak" type="number" min="1" value="1"></div><div><label>요리 재료 산지 (직접 선택)</label><select id="cookOrigin"><option value="none">해당 없음</option><option value="gather">채집</option><option value="fish">낚시</option><option value="farm">농사</option><option value="mixed">복합 산지</option></select></div><div><label>농사·채집·낚시·제작 레벨 합</label><input id="cookLevels" type="number" min="0" value="0"></div>';$('calculate').before(skillContext);
+let confirmedSkillRecipe=null;
+function recipeOrigins(r){
+ const effect=r?.effect||'',origins=new Set();
+ if(/채집/.test(effect))origins.add('gather');
+ if(/낚시/.test(effect))origins.add('fish');
+ if(/농사/.test(effect))origins.add('farm');
+ if(r?.items?.some(x=>vanillaCropNames.has(x.name)))origins.add('farm');
+ if(r?.items?.some(x=>['라벤더 꽃잎','벌꿀','민트잎','산삼','솔방울','도토리','산딸기','표고버섯'].includes(x.name)))origins.add('gather');
+ return [...origins];
+}
+const skillContext=document.createElement('div');skillContext.style.cssText='margin:10px 0;display:none';skillContext.innerHTML='<div id="cookStreakRow"><label>연속 조리 횟수 (이번 포함)</label><input id="cookStreak" type="number" min="1" value="1"></div><div id="cookLevelsRow"><label>농사·채집·낚시·제작 레벨 합</label><input id="cookLevels" type="number" min="0" value="0"></div><div id="cookOriginNote" class="small muted"></div>';$('calculate').before(skillContext);
+function refreshSkillContext(){
+ const r=findRecipeByName(),ready=!!r&&r.name===confirmedSkillRecipe;
+ const p=(k,c=0)=>skillTree[k]?.choice===c&&skillTree[k].points>0;
+ const streak=ready&&(p('a-5')||p('a-19')),levels=ready&&p('c-19'),origin=ready&&(p('c-1')||p('c-5',0)||p('c-5',1)||p('c-5',2)||p('c-19',1));
+ $('cookStreakRow').style.display=streak?'':'none';$('cookLevelsRow').style.display=levels?'':'none';$('cookOriginNote').style.display=origin?'':'none';
+ $('cookOriginNote').textContent='자동 산지 추정: '+(recipeOrigins(r).map(x=>({gather:'채집',fish:'낚시',farm:'농사'}[x])).join(' · ')||'확인되지 않음');
+ skillContext.style.display=streak||levels||origin?'':'none';
+}
+refreshSkillContext();
 </script></body></html>
-<!-- labels verified: gathered 1, gathered 2, cooking ingredient -->
