@@ -105,7 +105,7 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:9px;bord
 <div class="card"><table><thead><tr><th>재료</th><th>구분</th><th>가격</th><th>관리</th></tr></thead><tbody id="ingredientRows"></tbody></table></div></section>
 <section id="recipes"><div class="card"><h2>레시피 관리</h2><div class="row"><div class="recipe-picker"><label>레시피 이름</label><input id="recipeName" placeholder="요리 이름" autocomplete="off"><div id="manageRecipeDropdown" class="recipe-dropdown" hidden></div></div><div><label>토찌 판매 단가</label><input id="recipeSale" type="number" min="0" placeholder="0"></div><button class="primary" id="addRecipe">레시피 추가</button></div><p class="muted small">공식 요리 도감 80개가 기본 등록되어 있습니다. 직접 추가한 레시피도 함께 관리할 수 있습니다.</p></div><div id="recipeRows"></div></section>
 <section id="skills"><div class="card"><h2>요리 스킬트리</h2><b id="spentPoints">0 / 30 포인트</b> <button id="resetSkillTree">전체 초기화</button><p class="muted small">공식 도감 기준 3개 경로 · 각 경로 20단계. 앞 단계를 모두 채워야 다음 단계가 열리고, 선택지가 여러 개인 단계는 하나만 선택할 수 있어요.</p></div><div class="skill-paths" id="skillPaths"></div><div class="card"><h2>선택한 스킬</h2><div id="skillEffects" class="muted small"></div><p class="skill-note">선택 상태와 포인트는 이 브라우저에 저장됩니다. 스킬 효과를 수익 계산에 적용하는 기능은 실제 계산식이 필요한 항목을 별도로 연결해야 합니다.</p></div></section>
-<aside aria-label="이용 시 주의사항" style="margin:24px 0 12px;padding:16px;border:1px solid var(--line);border-radius:12px;font-size:13px;line-height:1.7"><b>⚠️ 이용 시 주의사항</b><ul style="margin:8px 0 0;padding-left:20px"><li>본 사이트는 하이퍼팜의 공식 사이트가 아닌 개인 제작 요리 수익 계산기입니다.</li><li>계산 결과는 확률에 따른 기댓값으로, 실제 요리 결과 및 수익과 차이가 발생할 수 있습니다.</li><li>재료의 시장 거래 가격은 직접 입력해야 하며, 시세 변동에 따라 수익이 달라질 수 있습니다.</li><li>일부 스킬 및 버프 효과의 계산 결과에는 오차가 있을 수 있습니다.</li><li>재료 단가, 스킬트리 등의 개인 설정은 사용 중인 브라우저에 저장되며, 브라우저 데이터 삭제 시 초기화될 수 있습니다.</li><li>게임 업데이트에 따라 실제 판매 가격 및 요리 시스템과 차이가 발생할 수 있습니다.</li><li>계산 오류나 잘못된 정보가 있다면 제작자 김오리에게 제보 부탁드립니다.</li></ul></aside></main><footer>HyperFarm 요리연구소 · 데이터는 현재 사용 중인 브라우저에 저장됩니다. · <a href="https://hyperf.kr/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;text-underline-offset:2px;">출처: 하이퍼팜 공식 사이트</a></footer>
+<aside style="margin:12px 0;padding:12px;border:1px solid var(--line);border-radius:10px;font-size:13px"><b>최신 요리 패치 임시 반영</b><div>요리 몫 690골드, 소진 조리 배율 0.21, 50골드 단위 반올림 적용. 공식 도감 갱신 전까지 일부 재료 가치 및 요리 판매가는 기존 자료를 기반으로 한 예상 수치입니다.</div></aside><aside aria-label="이용 시 주의사항" style="margin:24px 0 12px;padding:16px;border:1px solid var(--line);border-radius:12px;font-size:13px;line-height:1.7"><b>⚠️ 이용 시 주의사항</b><ul style="margin:8px 0 0;padding-left:20px"><li>본 사이트는 하이퍼팜의 공식 사이트가 아닌 개인 제작 요리 수익 계산기입니다.</li><li>계산 결과는 확률에 따른 기댓값으로, 실제 요리 결과 및 수익과 차이가 발생할 수 있습니다.</li><li>재료의 시장 거래 가격은 직접 입력해야 하며, 시세 변동에 따라 수익이 달라질 수 있습니다.</li><li>일부 스킬 및 버프 효과의 계산 결과에는 오차가 있을 수 있습니다.</li><li>재료 단가, 스킬트리 등의 개인 설정은 사용 중인 브라우저에 저장되며, 브라우저 데이터 삭제 시 초기화될 수 있습니다.</li><li>게임 업데이트에 따라 실제 판매 가격 및 요리 시스템과 차이가 발생할 수 있습니다.</li><li>계산 오류나 잘못된 정보가 있다면 제작자 김오리에게 제보 부탁드립니다.</li></ul></aside></main><footer>HyperFarm 요리연구소 · 데이터는 현재 사용 중인 브라우저에 저장됩니다. · <a href="https://hyperf.kr/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;text-underline-offset:2px;">출처: 하이퍼팜 공식 사이트</a></footer>
 <script>
 const $=id=>document.getElementById(id), won=n=>Number(n).toLocaleString('ko-KR',{maximumFractionDigits:10})+'원';
 function readStore(key,fallback){
@@ -204,6 +204,9 @@ const npcFixedPrices={'달걀':30,'우유 양동이':100,'익히지 않은 소�
 const knownIngredientValues = {'대나무':0.7,'켈프':1.1,'사과':3.8};
 // 바닐라 작물은 자동 단가를 넣지 않고, 사용자가 직접 시장 가격을 입력하도록 처리합니다.
 const vanillaCropNames = new Set(['밀','밀 씨앗','비트','비트 씨앗','당근','감자','호박','수박','수박 조각','사탕수수','코코아 콩','달콤한 열매']);
+const officialGradeValues={"밀":5.2,"비트":5.2,"당근":1.2,"감자":1.2,"호박":7.4,"수박 조각":1.3,"코코아 콩":2.4,"달콤한 열매":1.3,"대나무":0.7,"켈프":1.1,"설탕":3.5,"빵":15.8,"사과":3.8,"레드베리":200,"블랙베리":200,"태양초":490,"코코넛":530,"민트잎":530,"벌꿀":610,"체리":530,"도토리":530,"산딸기":530,"새알":530,"솔방울":530,"온천 대나무":530,"표고버섯":530,"마른 소금 결정":530,"라벤더 꽃잎":590,"만년 얼음":530,"붉은 선인장 열매":530,"팽이버섯":530,"발광 버섯":530,"아가베 줄기":530,"마른 해초":530,"산삼":1310,"송로버섯":1310,"송이버섯":1310,"선인장의 심장":1310,"붕어":420,"잉어":420,"피라미":420,"송사리":420,"은어":420,"미꾸라지":420,"메기":420,"블루길":420,"큰입배스":420,"무지개송어":420,"틸라피아":420,"제브라다니오":420,"빙어":420,"멸치":420,"정어리":420,"고등어":460,"전갱이":420,"대구":420,"농어":420,"참돔":420,"숭어":420,"꽁치":420,"참치":420,"흰동가리":420,"갈치":420,"달빛 해파리":420,"비단잉어":540,"쏘가리":540,"황금송어":540,"천사어":540,"디스커스":540,"네온테트라":540,"천국어":540,"철갑상어":540,"블루탱":540,"로열그라마":540,"황제천사어":540,"만다린피시":540,"쏠배감펭":540,"만새기":540,"금태":540,"다금바리":540,"흑운모 광석":530,"오래된 뼛조각":530,"유황":530,"은 광석":530,"이끼 낀 철광석":530,"속삭임의 돌":530,"홍철석":530,"석영 광석":530,"루비":530,"고품질 목재":530,"자수정 광석":530,"녹옥석":530,"진주석":530,"조개껍질":530,"고래뼈 화석":530,"블루베리":530,"라임":530,"뿌리 뻗은 남철석":530,"호박석":530,"땅꽃 결정":530,"운석 조각":530,"나뭇가지":170,"강단암":1310,"생명의 씨앗":1310,"별빛 가루":1310,"영원의 장미석":1310,"라플레시아":1310,"바람의 수정":1310,"별빛 꽃잎":1310,"산맥의 심장":1310,"사파이어":1310,"떠밀려온 유리병":1310,"갯벌 진흙":1310,"낡은 지도":1310,"오로라 결정":1310,"동백꽃":1310};
+function officialCookingValue(name){return ['설탕','빵'].includes(name)?npcFixedPrices[name]:(officialGradeValues[name]??npcFixedPrices[name]);}
+function patchedCookingSale(items){return Math.round((items.reduce((sum,item)=>sum+officialCookingValue(item.name)*item.qty,0)+690)/50)*50;}
 const officialRecipes = officialRecipeRows.map(line=>{
  const [name,station,sale,failure,fullness,rawItems,effect]=line.split('|');
  const items=rawItems.split(',').map(part=>{
@@ -211,7 +214,7 @@ const officialRecipes = officialRecipeRows.map(line=>{
    const npc=npcIngredientNames.has(item);
    return {name:item,qty:Number(qty),price:npc?npcFixedPrices[item]:(knownIngredientValues[item]??0),type:npc?'npc':'market',priceNeedsEntry:!npc&&!Object.prototype.hasOwnProperty.call(knownIngredientValues,item)};
  });
- return {name,sale:Number(sale),items,station,failure:Number(failure),fullness:Number(fullness),effect,source:'hyperf.kr/dex/cooking'};
+ return {name,sale:patchedCookingSale(items),items,station,failure:Number(failure),fullness:Number(fullness),effect,source:'hyperf.kr/dex/cooking'};
 });
  // 기존 브라우저 저장 데이터에 남아 있는 자동 작물 가격도 초기화해 자동 적용을 막습니다.
 vanillaCropNames.forEach(name=>{const saved=data.ingredients.find(x=>x.name===name);if(saved){saved.price=0;saved.priceNeedsEntry=true;saved.autoPrice=false;}officialRecipes.forEach(recipe=>recipe.items.forEach(item=>{if(item.name===name){item.price=0;item.priceNeedsEntry=true;}}));});
@@ -238,7 +241,9 @@ try{localStorage.setItem('hf-data',JSON.stringify(data))}catch(err){console.warn
 localStorage.setItem('hf-official-recipes-imported-v1','1');
 }
 
-for(const recipe of data.recipes){if(recipe.name==='라벤더 밀크티')recipe.sale=2000;if(recipe.name==='고등어 태양초 꼬치')recipe.sale=1650;}
+
+localStorage.setItem('hf-data',JSON.stringify(data));
+for(const recipe of data.recipes){const official=officialRecipes.find(x=>x.name===recipe.name);if(official)recipe.sale=official.sale;}
 localStorage.setItem('hf-data',JSON.stringify(data));
 let skillTree=readStore('hf-skill-tree',{});
 if(!skillTree||typeof skillTree!=='object'||Array.isArray(skillTree))skillTree={};
@@ -331,7 +336,7 @@ $('confirmRecipe').onclick=()=>{const r=findRecipeByName();if(!r)return alert('�
 let selectedGrade='blank';
 $('gradeOptions').addEventListener('click',e=>{const b=e.target.closest('[data-grade]');if(!b)return;selectedGrade=b.dataset.grade;$('gradeOptions').querySelectorAll('[data-grade]').forEach(x=>{const on=x.dataset.grade===selectedGrade;x.classList.toggle('selected',on);x.setAttribute('aria-pressed',String(on))});applyGradeSalePrice()});
 
-const officialGradeValues={"밀":5.2,"비트":5.2,"당근":1.2,"감자":1.2,"호박":7.4,"수박 조각":1.3,"코코아 콩":2.4,"달콤한 열매":1.3,"대나무":0.7,"켈프":1.1,"설탕":3.5,"빵":15.8,"사과":3.8,"레드베리":200,"블랙베리":200,"태양초":490,"코코넛":530,"민트잎":530,"벌꿀":610,"체리":530,"도토리":530,"산딸기":530,"새알":530,"솔방울":530,"온천 대나무":530,"표고버섯":530,"마른 소금 결정":530,"라벤더 꽃잎":590,"만년 얼음":530,"붉은 선인장 열매":530,"팽이버섯":530,"발광 버섯":530,"아가베 줄기":530,"마른 해초":530,"산삼":1310,"송로버섯":1310,"송이버섯":1310,"선인장의 심장":1310,"붕어":420,"잉어":420,"피라미":420,"송사리":420,"은어":420,"미꾸라지":420,"메기":420,"블루길":420,"큰입배스":420,"무지개송어":420,"틸라피아":420,"제브라다니오":420,"빙어":420,"멸치":420,"정어리":420,"고등어":460,"전갱이":420,"대구":420,"농어":420,"참돔":420,"숭어":420,"꽁치":420,"참치":420,"흰동가리":420,"갈치":420,"달빛 해파리":420,"비단잉어":540,"쏘가리":540,"황금송어":540,"천사어":540,"디스커스":540,"네온테트라":540,"천국어":540,"철갑상어":540,"블루탱":540,"로열그라마":540,"황제천사어":540,"만다린피시":540,"쏠배감펭":540,"만새기":540,"금태":540,"다금바리":540,"흑운모 광석":530,"오래된 뼛조각":530,"유황":530,"은 광석":530,"이끼 낀 철광석":530,"속삭임의 돌":530,"홍철석":530,"석영 광석":530,"루비":530,"고품질 목재":530,"자수정 광석":530,"녹옥석":530,"진주석":530,"조개껍질":530,"고래뼈 화석":530,"블루베리":530,"라임":530,"뿌리 뻗은 남철석":530,"호박석":530,"땅꽃 결정":530,"운석 조각":530,"나뭇가지":170,"강단암":1310,"생명의 씨앗":1310,"별빛 가루":1310,"영원의 장미석":1310,"라플레시아":1310,"바람의 수정":1310,"별빛 꽃잎":1310,"산맥의 심장":1310,"사파이어":1310,"떠밀려온 유리병":1310,"갯벌 진흙":1310,"낡은 지도":1310,"오로라 결정":1310,"동백꽃":1310};
+
 const pricePins=JSON.parse(localStorage.getItem('hf-price-pins')||'{}');
 function renderPricePins(){
  for(const suffix of ['','2','3']){
@@ -359,7 +364,7 @@ function cookingSkillEffects(r){
 function cookingGradeOdds(r){
  const grades=['none','blank','silver','gold','iridium'],mult=[0.3,1,2,6,40],items=r.items||[],P=Number(r.sale),base=1-Number(r.failure)/100;
  let A=0,B=0,none=0,unknown=[];
- items.forEach((x,i)=>{const suffix=i?String(i+1):'',g=$('gatherNameInput'+suffix)?.closest('.gather-picker')?.querySelector('.ingredient-grade-options')?.dataset.grade||'blank';const m=fixedBlankGrades.has(x.name)?1:(gradeMultipliers[g]??1);if(g==='none'&&!fixedBlankGrades.has(x.name))none++;const v=['설탕','빵'].includes(x.name)?npcFixedPrices[x.name]:officialGradeValues[x.name]??npcFixedPrices[x.name];if(v===undefined){if(g!=='blank')unknown.push(x.name);return}A+=v*m*x.qty;B+=v*x.qty;});
+ items.forEach((x,i)=>{const suffix=i?String(i+1):'',g=$('gatherNameInput'+suffix)?.closest('.gather-picker')?.querySelector('.ingredient-grade-options')?.dataset.grade||'blank';const m=fixedBlankGrades.has(x.name)?1:(gradeMultipliers[g]??1);if(g==='none'&&!fixedBlankGrades.has(x.name))none++;const v=officialCookingValue(x.name);if(v===undefined){if(g!=='blank')unknown.push(x.name);return}A+=v*m*x.qty;B+=v*x.qty;});
  const sk=cookingSkillEffects(r);const success=sk.perfect?1:(1-(1-base)*(1-Math.min(1,sk.fail+externalCookBonus('Fail')+Math.max(0,Number($('cookFailBuff')?.value)||0)/100)))*Math.max(0,1-.15*none/Math.max(1,items.length));
  if(unknown.length||!(P>0&&base>0))return {unknown,success};
  // Unknown blank-grade values cancel only when total base value does not exceed sale price.
