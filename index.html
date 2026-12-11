@@ -279,6 +279,19 @@ officialGatherables.forEach(name=>{const npc=npcIngredientNames.has(name);let it
 if(gatherablesChanged)localStorage.setItem('hf-data',JSON.stringify(data));
 const optionalNpcPrices=new Set(['설탕','빵','사과']);
 function renderNpcPrice(name,out){out.textContent='토찌 구매가: '+won(npcFixedPrices[name])+' / 개';}
+function renderIngredientGrades(){
+ const source=$('gradeOptions');
+ for(const suffix of ['','2','3']){
+ const input=$('gatherNameInput'+suffix),parent=input.closest('.gather-picker');
+ parent.querySelector('.ingredient-grade-options')?.remove();
+ if(!input.value.trim())continue;
+ const group=source.cloneNode(true);group.removeAttribute('id');group.classList.add('ingredient-grade-options');group.style.cssText='display:flex;width:100%;margin-top:6px';
+ group.setAttribute('aria-label',input.value+' 별 등급');
+ group.dataset.grade='blank';
+ group.querySelectorAll('[data-grade]').forEach(b=>{const on=b.dataset.grade==='blank';b.classList.toggle('selected',on);b.setAttribute('aria-pressed',String(on));b.onclick=()=>{group.dataset.grade=b.dataset.grade;group.querySelectorAll('[data-grade]').forEach(x=>{const active=x===b;x.classList.toggle('selected',active);x.setAttribute('aria-pressed',String(active))})}});
+ parent.append(group);
+ }
+}
 function renderOptionalCosts(r){
  document.querySelectorAll('.optional-npc-options').forEach(x=>x.remove());
  for(const suffix of ['','2','3']){
@@ -309,7 +322,7 @@ const closeGatherPicker2=bindGatherPicker('2');
 const closeGatherPicker3=bindGatherPicker('3');
 document.addEventListener('click',e=>{if(!e.target.closest('.gather-picker')){closeGatherPicker1();closeGatherPicker2();closeGatherPicker3()}});
 $('recipeNameInput').addEventListener('input',()=>{showRecipe();renderRecipeDropdown();$('recipeDropdown').hidden=false;$('recipeListToggle').setAttribute('aria-expanded','true')});
-$('confirmRecipe').onclick=()=>{const r=findRecipeByName();if(!r)return alert('요리 이름을 목록에 등록된 정확한 이름으로 입력해 주세요.');showRecipe();$('recipeIngredientInputs').hidden=false;$('gradePicker').hidden=true;$('gradePicker').classList.remove('is-visible');selectedGrade='blank';applyGradeSalePrice();$('recipeIngredientInputs').style.removeProperty('display');const items=(r.items||[]).slice(0,3);for(let i=0;i<3;i++){const suffix=i?String(i+1):'',item=items[i],nameId='gatherNameInput'+suffix,priceId='gatherPriceInput'+suffix,npc=!!item&&npcIngredientNames.has(item.name),label=$('gatherLabel'+suffix),priceLabel=$('gatherPriceLabel'+suffix),display=$('npcIngredientPriceDisplay'+suffix),apply=$('applyGatherPrice'+suffix);$(nameId).value=item?item.name:'';$(nameId).dataset.npc=String(npc);$(nameId).placeholder=item?item.name:'재료 없음';label.textContent=item?(npc?'요리 재료':'채집재료'):'재료 없음';priceLabel.textContent=npc?'토찌 구매가':'재료 단가';const saved=item?data.ingredients.find(v=>v.name===item.name):null;$(priceId).value=saved?(saved.priceNeedsEntry?'':(saved.price??'')):item&&!item.priceNeedsEntry?(item.price??''):'';$(priceId).hidden=npc;display.hidden=!npc;apply.hidden=npc;display.parentElement.querySelector('.optional-npc-options')?.remove();if(npc){renderNpcPrice(item.name,display)}const dropdown=$('gatherDropdown'+suffix);dropdown.hidden=true;$('gatherListToggle'+suffix).setAttribute('aria-expanded','false')}renderOptionalCosts(r)};
+$('confirmRecipe').onclick=()=>{const r=findRecipeByName();if(!r)return alert('요리 이름을 목록에 등록된 정확한 이름으로 입력해 주세요.');showRecipe();$('recipeIngredientInputs').hidden=false;$('gradePicker').hidden=true;$('gradePicker').classList.remove('is-visible');selectedGrade='blank';applyGradeSalePrice();$('recipeIngredientInputs').style.removeProperty('display');const items=(r.items||[]).slice(0,3);for(let i=0;i<3;i++){const suffix=i?String(i+1):'',item=items[i],nameId='gatherNameInput'+suffix,priceId='gatherPriceInput'+suffix,npc=!!item&&npcIngredientNames.has(item.name),label=$('gatherLabel'+suffix),priceLabel=$('gatherPriceLabel'+suffix),display=$('npcIngredientPriceDisplay'+suffix),apply=$('applyGatherPrice'+suffix);$(nameId).value=item?item.name:'';$(nameId).dataset.npc=String(npc);$(nameId).placeholder=item?item.name:'재료 없음';label.textContent=item?(npc?'요리 재료':'채집재료'):'재료 없음';priceLabel.textContent=npc?'토찌 구매가':'재료 단가';const saved=item?data.ingredients.find(v=>v.name===item.name):null;$(priceId).value=saved?(saved.priceNeedsEntry?'':(saved.price??'')):item&&!item.priceNeedsEntry?(item.price??''):'';$(priceId).hidden=npc;display.hidden=!npc;apply.hidden=npc;display.parentElement.querySelector('.optional-npc-options')?.remove();if(npc){renderNpcPrice(item.name,display)}const dropdown=$('gatherDropdown'+suffix);dropdown.hidden=true;$('gatherListToggle'+suffix).setAttribute('aria-expanded','false')}renderOptionalCosts(r);renderIngredientGrades()};
 
 let selectedGrade='blank';
 $('gradeOptions').addEventListener('click',e=>{const b=e.target.closest('[data-grade]');if(!b)return;selectedGrade=b.dataset.grade;$('gradeOptions').querySelectorAll('[data-grade]').forEach(x=>{const on=x.dataset.grade===selectedGrade;x.classList.toggle('selected',on);x.setAttribute('aria-pressed',String(on))});applyGradeSalePrice()});
