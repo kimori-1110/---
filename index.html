@@ -67,10 +67,10 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:9px;bord
  #calc .ingredient-entry>div:last-child button{width:100%;}
 }
 
-/* Compact ingredient rows: aligned fields without oversized action buttons. */
+/* Keep ingredient controls at their normal size and align their frames. */
 #calc #recipeIngredientInputs .ingredient-entry{
  display:grid!important;
- grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) auto!important;
+ grid-template-columns:minmax(220px,1.5fr) minmax(160px,1fr) auto!important;
  align-items:end!important;
  gap:8px!important;
  width:100%!important;
@@ -78,11 +78,11 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:9px;bord
 }
 #calc #recipeIngredientInputs .ingredient-entry>div{
  min-width:0!important;
- width:auto!important;
+ width:100%!important;
 }
 #calc #recipeIngredientInputs .ingredient-entry .gather-picker{
  min-width:0!important;
- width:auto!important;
+ width:100%!important;
 }
 #calc #recipeIngredientInputs .ingredient-entry>div:last-child{
  grid-column:auto!important;
@@ -97,22 +97,16 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:9px;bord
 }
 @media(max-width:600px){
  #calc #recipeIngredientInputs .ingredient-entry{
-  grid-template-columns:minmax(0,1fr) minmax(110px,.8fr)!important;
-  gap:6px 8px!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  gap:6px!important;
  }
- #calc #recipeIngredientInputs .ingredient-entry .gather-picker{
-  grid-column:1/-1!important;
- }
- #calc #recipeIngredientInputs .ingredient-entry>div:nth-child(2){
-  grid-column:1!important;
- }
+ #calc #recipeIngredientInputs .ingredient-entry>div,
  #calc #recipeIngredientInputs .ingredient-entry>div:last-child{
-  grid-column:2!important;
+  grid-column:1!important;
   width:100%!important;
  }
  #calc #recipeIngredientInputs .ingredient-entry>div:last-child button{
   width:100%;
-  min-width:0;
  }
 }
 </style>
