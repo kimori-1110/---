@@ -157,7 +157,9 @@ const officialRecipeRows = [
 "해초 부각|튀김기 25레벨부터|1200|14|11|마른 해초:1,설탕:8|채집 추가드롭 확률 +0.5% 15분 · 채집 콤보 두 배 확률 +1% 15분"
 ];
 const npcIngredientNames = new Set(['달걀','우유 양동이','익히지 않은 닭고기','익히지 않은 돼지고기','익히지 않은 양고기','익히지 않은 소고기','설탕','빵']);
-const knownIngredientValues = {'밀':5.2,'비트':5.2,'당근':1.2,'감자':1.2,'코코아 콩':2.4,'달콤한 열매':1.3,'호박':7.4,'수박 조각':1.3,'대나무':0.7,'켈프':1.1,'사과':3.8};
+const knownIngredientValues = {'코코아 콩':2.4,'달콤한 열매':1.3,'대나무':0.7,'켈프':1.1,'사과':3.8};
+// 바닐라 작물은 자동 단가를 넣지 않고, 사용자가 직접 시장 가격을 입력하도록 처리합니다.
+const vanillaCropNames = new Set(['밀','밀 씨앗','비트','비트 씨앗','당근','감자','호박','수박','수박 조각','사탕수수']);
 const officialRecipes = officialRecipeRows.map(line=>{
  const [name,station,sale,failure,fullness,rawItems,effect]=line.split('|');
  const items=rawItems.split(',').map(part=>{
@@ -167,6 +169,8 @@ const officialRecipes = officialRecipeRows.map(line=>{
  });
  return {name,sale:Number(sale),items,station,failure:Number(failure),fullness:Number(fullness),effect,source:'hyperf.kr/dex/cooking'};
 });
+ // 기존 브라우저 저장 데이터에 남아 있는 자동 작물 가격도 초기화해 자동 적용을 막습니다.
+vanillaCropNames.forEach(name=>{const saved=data.ingredients.find(x=>x.name===name);if(saved){saved.price=0;saved.priceNeedsEntry=true;saved.autoPrice=false;}officialRecipes.forEach(recipe=>recipe.items.forEach(item=>{if(item.name===name){item.price=0;item.priceNeedsEntry=true;}}));});
 const officialIngredientMap=new Map();
 officialRecipes.forEach(recipe=>recipe.items.forEach(item=>{
  if(!officialIngredientMap.has(item.name))officialIngredientMap.set(item.name,{name:item.name,type:item.type,price:item.price,priceNeedsEntry:!!item.priceNeedsEntry,source:'hyperf.kr'});
