@@ -35,8 +35,11 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:9px;bord
 @media(max-width:600px){header{align-items:flex-start;flex-direction:column}table{font-size:13px}th,td{padding:6px}}
 
 #recipeIngredientInputs[hidden]{display:none!important;}
-
-#gradePicker{display:none!important;}#gradePicker.is-visible{display:flex!important;}
+#calc #recipeIngredientInputs:not([hidden]){display:grid!important;grid-column:1/-1;grid-template-columns:minmax(0,1fr);gap:10px;width:100%;min-width:0;margin-top:4px;}
+#calc #recipeIngredientInputs .ingredient-entry{grid-column:1/-1;width:100%;min-width:0;box-sizing:border-box;}
+#gradePicker{display:none!important;}
+#gradePicker.is-visible{display:flex!important;flex-direction:column;align-items:stretch;gap:6px;grid-column:1/-1;width:100%;min-width:0;box-sizing:border-box;}
+#gradePicker .grade-options{width:100%;}
 </style>
 </head>
 <body>
