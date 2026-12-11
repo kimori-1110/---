@@ -44,7 +44,7 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:9px;bord
 <div class="card"><table><thead><tr><th>재료</th><th>구분</th><th>가격</th><th>관리</th></tr></thead><tbody id="ingredientRows"></tbody></table></div></section>
 <section id="recipes"><div class="card"><h2>레시피 관리</h2><div class="row"><div><label>요리 이름</label><input id="recipeName" placeholder="요리 이름"></div><div><label>토찌 판매 단가</label><input id="recipeSale" type="number" min="0" placeholder="0"></div><button class="primary" id="addRecipe">레시피 추가</button></div><p class="muted small">레시피를 추가한 뒤 재료 목록에서 재료와 필요 수량을 지정할 수 있습니다.</p></div><div id="recipeRows"></div></section>
 <section id="skills"><div class="card"><h2>요리 스킬트리</h2><b id="spentPoints">0 / 30 포인트</b> <button id="resetSkillTree">전체 초기화</button><p class="muted small">공식 도감 기준 3개 경로 · 각 경로 20단계. 앞 단계를 모두 채워야 다음 단계가 열리고, 선택지가 여러 개인 단계는 하나만 선택할 수 있어요.</p></div><div class="skill-paths" id="skillPaths"></div><div class="card"><h2>선택한 스킬</h2><div id="skillEffects" class="muted small"></div><p class="skill-note">선택 상태와 포인트는 이 브라우저에 저장됩니다. 스킬 효과를 수익 계산에 적용하는 기능은 실제 계산식이 필요한 항목을 별도로 연결해야 합니다.</p></div></section>
-</main><footer>HyperFarm 요리연구소 · 데이터는 현재 사용 중인 브라우저에 저장됩니다.</footer>
+</main><footer>HyperFarm 요리연구소 · 데이터는 현재 사용 중인 브라우저에 저장됩니다. · <a href="https://hyperf.kr/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;text-underline-offset:2px;">출처: 하이퍼팜 공식 사이트</a></footer>
 <script>
 const $=id=>document.getElementById(id), won=n=>Math.round(n).toLocaleString('ko-KR')+'원';
 function readStore(key,fallback){
@@ -144,4 +144,4 @@ document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelect
 $('themeBtn').onclick=()=>{let dark=document.documentElement.dataset.theme!=='dark';document.documentElement.dataset.theme=dark?'dark':'light';localStorage.setItem('hf-theme',dark?'dark':'light');$('themeBtn').textContent=dark?'☀️ 라이트 모드':'🌙 다크 모드'};
 if(localStorage.getItem('hf-theme')==='dark'){$('themeBtn').click()}
 render();
-</script><footer style="margin:28px 0 16px;text-align:center;font-size:11px;color:var(--muted,#888);"><a href="https://hyperf.kr/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:none;">출처: 하이퍼팜 공식 사이트</a></footer></body></html>
+</script></body></html>
