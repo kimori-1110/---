@@ -231,7 +231,7 @@ const closeGatherPicker1=bindGatherPicker('');
 const closeGatherPicker2=bindGatherPicker('2');
 const closeGatherPicker3=bindGatherPicker('3');
 document.addEventListener('click',e=>{if(!e.target.closest('.gather-picker')){closeGatherPicker1();closeGatherPicker2();closeGatherPicker3()}});
-$('recipeNameInput').addEventListener('input',showRecipe);
+$('recipeNameInput').addEventListener('input',()=>{showRecipe();renderRecipeDropdown();$('recipeDropdown').hidden=false;$('recipeListToggle').setAttribute('aria-expanded','true')});
 $('confirmRecipe').onclick=()=>{const r=findRecipeByName();if(!r)return alert('요리 이름을 목록에 등록된 정확한 이름으로 입력해 주세요.');showRecipe();const slots=[['gatherNameInput','gatherPriceInput'],['gatherNameInput2','gatherPriceInput2'],['gatherNameInput3','gatherPriceInput3']];slots.forEach(([nameId,priceId],i)=>{const item=(r.items||[])[i];$(nameId).value=item?item.name:'';const saved=item?data.ingredients.find(v=>v.name===item.name):null;$(priceId).value=saved&&!saved.priceNeedsEntry?(saved.price??''):item&&!item.priceNeedsEntry?(item.price??''):''});if((r.items||[]).length>3)alert('재료가 '+r.items.length+'종인 요리예요. 입력칸에는 앞의 3개 재료를 넣었어요. 나머지 재료는 아래 레시피 재료 목록에서 확인해 주세요.');else if(!(r.items||[]).length)alert('이 레시피에는 등록된 재료 정보가 없습니다.');};
 
 let selectedGrade='blank';
