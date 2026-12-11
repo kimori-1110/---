@@ -47,8 +47,20 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:9px;bord
 </main><footer>HyperFarm 요리연구소 · 데이터는 현재 사용 중인 브라우저에 저장됩니다.</footer>
 <script>
 const $=id=>document.getElementById(id), won=n=>Math.round(n).toLocaleString('ko-KR')+'원';
-let data=JSON.parse(localStorage.getItem('hf-data')||'{"ingredients":[],"recipes":[]}');
-let skillTree=JSON.parse(localStorage.getItem('hf-skill-tree')||'{}');
+function readStore(key,fallback){
+ try{const raw=localStorage.getItem(key);return raw?JSON.parse(raw):fallback}catch(err){console.warn('저장 데이터 읽기 오류:',key,err);return fallback}
+}
+let data=readStore('hf-data',{ingredients:[],recipes:[]});
+if(!data||typeof data!=='object')data={ingredients:[],recipes:[]};
+if(!Array.isArray(data.ingredients))data.ingredients=[];
+if(!Array.isArray(data.recipes))data.recipes=[];
+data.recipes=data.recipes.map(r=>({...r,items:Array.isArray(r.items)?r.items:[]}));
+let skillTree=readStore('hf-skill-tree',{});
+if(!skillTree||typeof skillTree!=='object'||Array.isArray(skillTree))skillTree={};
+Object.keys(skillTree).forEach(k=>{
+ const v=skillTree[k];
+ if(!v||typeof v!=='object'||!Number.isInteger(v.choice)||!Number.isFinite(v.points)||v.points<1||v.points>4)delete skillTree[k];
+});
 function save(){localStorage.setItem('hf-data',JSON.stringify(data));render()}
 function render(){
  $('ingredientRows').innerHTML=data.ingredients.map((x,i)=>`<tr><td>${esc(x.name)}</td><td><span class="pill">${x.type==='npc'?'NPC 구매':'플레이어/채집'}</span></td><td>${won(x.price)}</td><td class="actions"><button onclick="editIng(${i})">수정</button> <button onclick="delIng(${i})">삭제</button></td></tr>`).join('')||'<tr><td colspan="4" class="muted">등록된 재료가 없습니다.</td></tr>';
