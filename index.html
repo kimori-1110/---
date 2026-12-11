@@ -200,6 +200,8 @@ footer{padding:32px 16px}
 /* Compact accessible click-to-read help for nonessential field descriptions. */
 .hf-help-heading{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:6px 0 5px;min-width:0}
 .hf-help-heading>label{margin:0;width:auto;min-width:0}
+summary.hf-help-heading{display:flex!important;list-style:revert;align-items:center;gap:8px}
+summary.hf-help-heading::marker{color:var(--muted)}
 .hf-help-heading>label[style*="display:flex"]{display:inline-flex!important;align-items:center}
 .hf-help-control{position:relative;display:inline-flex;align-items:center;flex:0 0 auto}
 .hf-help-button{width:23px;height:23px;min-height:23px;min-width:23px;padding:0!important;
@@ -260,8 +262,9 @@ function hfMakeHelp(hint,label){
  if(!hint||!label||!hint.isConnected||!label.isConnected)return;
  const description=hint.textContent.trim();
  if(!description||label.closest('.hf-help-heading'))return;
- const heading=document.createElement('div');heading.className='hf-help-heading';
- label.parentNode.insertBefore(heading,label);heading.append(label);
+ let heading;
+ if(label.tagName==='SUMMARY'){heading=label;heading.classList.add('hf-help-heading')}
+ else{heading=document.createElement('div');heading.className='hf-help-heading';label.parentNode.insertBefore(heading,label);heading.append(label)}
  const control=document.createElement('span');control.className='hf-help-control';
  const button=document.createElement('button');button.type='button';button.className='hf-help-button';button.textContent='?';button.setAttribute('aria-label',label.textContent.trim()+' 설명 보기');button.setAttribute('aria-expanded','false');
  const popup=document.createElement('span');popup.className='hf-help-popup';popup.hidden=true;popup.id='hf-help-'+(++hfHelpSerial);popup.textContent=description;popup.setAttribute('role','note');button.setAttribute('aria-controls',popup.id);
