@@ -327,7 +327,7 @@ $('confirmRecipe').onclick=()=>{const r=findRecipeByName();if(!r)return alert('�
 let selectedGrade='blank';
 $('gradeOptions').addEventListener('click',e=>{const b=e.target.closest('[data-grade]');if(!b)return;selectedGrade=b.dataset.grade;$('gradeOptions').querySelectorAll('[data-grade]').forEach(x=>{const on=x.dataset.grade===selectedGrade;x.classList.toggle('selected',on);x.setAttribute('aria-pressed',String(on))});applyGradeSalePrice()});
 
-const officialGradeValues={'라벤더 꽃잎':530,'벌꿀':530,'레드베리':200,'블랙베리':200,'산딸기':530};
+const officialGradeValues={"밀":5.2,"비트":5.2,"당근":1.2,"감자":1.2,"호박":7.4,"수박 조각":1.3,"코코아 콩":2.4,"달콤한 열매":1.3,"대나무":0.7,"켈프":1.1,"설탕":3.5,"빵":15.8,"사과":3.8,"레드베리":200,"블랙베리":200,"태양초":530,"코코넛":530,"민트잎":530,"벌꿀":530,"체리":530,"도토리":530,"산딸기":530,"새알":530,"솔방울":530,"온천 대나무":530,"표고버섯":530,"마른 소금 결정":530,"라벤더 꽃잎":530,"만년 얼음":530,"붉은 선인장 열매":530,"팽이버섯":530,"발광 버섯":530,"아가베 줄기":530,"마른 해초":530,"산삼":1310,"송로버섯":1310,"송이버섯":1310,"선인장의 심장":1310};
 const pricePins=JSON.parse(localStorage.getItem('hf-price-pins')||'{}');
 function renderPricePins(){
  for(const suffix of ['','2','3']){
@@ -354,7 +354,7 @@ function cookingSkillEffects(r){
 function cookingGradeOdds(r){
  const grades=['none','blank','silver','gold','iridium'],mult=[0.3,1,2,6,40],items=r.items||[],P=Number(r.sale),base=1-Number(r.failure)/100;
  let A=0,B=0,none=0,unknown=[];
- items.forEach((x,i)=>{const suffix=i?String(i+1):'',g=$('gatherNameInput'+suffix)?.closest('.gather-picker')?.querySelector('.ingredient-grade-options')?.dataset.grade||'blank';const m=gradeMultipliers[g]??1;if(g==='none')none++;const v=officialGradeValues[x.name]??npcFixedPrices[x.name];if(v===undefined){if(g!=='blank')unknown.push(x.name);return}A+=Math.floor(v*m)*x.qty;B+=v*x.qty;});
+ items.forEach((x,i)=>{const suffix=i?String(i+1):'',g=$('gatherNameInput'+suffix)?.closest('.gather-picker')?.querySelector('.ingredient-grade-options')?.dataset.grade||'blank';const m=gradeMultipliers[g]??1;if(g==='none')none++;const v=officialGradeValues[x.name]??npcFixedPrices[x.name];if(v===undefined){if(g!=='blank')unknown.push(x.name);return}A+=v*m*x.qty;B+=v*x.qty;});
  const sk=cookingSkillEffects(r);const success=sk.perfect?1:(1-(1-base)*(1-sk.fail))*Math.max(0,1-.05*none);
  if(unknown.length||!(P>0&&base>0))return {unknown,success};
  // Unknown blank-grade values cancel only when total base value does not exceed sale price.
