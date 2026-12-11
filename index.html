@@ -331,7 +331,7 @@ const officialGradeValues={'라벤더 꽃잎':530,'벌꿀':530};
 function cookingSkillEffects(r){
  const p=(k,c=0)=>skillTree[k]?.choice===c?Number(skillTree[k].points)||0:0;
  const streak=Math.max(1,Number($('cookStreak')?.value)||1),levels=Math.max(0,Number($('cookLevels')?.value)||0);
- const origins=recipeOrigins(r),origin=origins.length?origins[0]:'none',special=origins.some(x=>p('c-5',['gather','fish','farm'].indexOf(x))||p('c-19',1));
+ const origins=recipeOrigins(r),origin=origins.length?origins[0]:'none',primaryOrigins=p('c-19',1)?['gather','fish','farm']:['gather','fish','farm'].filter((x,i)=>p('c-5',i)),special=origins.some(x=>primaryOrigins.includes(x));
  const stars=(r.items||[]).reduce((s,x,i)=>s+({silver:1,gold:2,iridium:3}[$('gatherNameInput'+(i?i:''))?.closest('.gather-picker')?.querySelector('.ingredient-grade-options')?.dataset.grade]||0),0);
  return {perfect:!!p('a-19')&&streak>=10,fail:Math.min(1,p('a-5')*Math.min(.1,Math.max(0,streak-1)*.02)+p('b-6',1)*.08+(special?p('c-6',1)*.1:0)),star:p('a-11',1)*.0075+p('b-1')*.025+p('b-6')*stars*.006+(r.items.length===3?p('c-6')*.01:0)+(special?.03+p('c-11',1)*.01+p('c-16',1)*.01:0)+p('c-19')*Math.min(.04,Math.floor(levels/15)*.01),save:Math.min(.35,(p('a-1')+p('a-16'))*.0075+p('c-16')*.02),chain:p('a-10')?(p('a-20')?.06:.04):0,extra:p('a-6',1)*.0075+(p('a-15')?(p('a-20')?.06:.04):0),prep:origin==='none'?0:p('c-1')*.025,refund:!!p('a-19',1)&&r.items.length>1,upgrade:special&&p('c-20')?.02:0,energy:(p('a-6')+p('a-16',1))*.0075};
 }
@@ -432,10 +432,10 @@ const skillContext=document.createElement('div');skillContext.style.cssText='mar
 function refreshSkillContext(){
  const r=findRecipeByName(),ready=!!r&&r.name===confirmedSkillRecipe;
  const p=(k,c=0)=>skillTree[k]?.choice===c&&skillTree[k].points>0;
- const streak=ready&&(p('a-5')||p('a-19')),levels=ready&&p('c-19'),origin=ready&&(p('c-1')||p('c-5',0)||p('c-5',1)||p('c-5',2)||p('c-19',1));
- $('cookStreakRow').style.display=streak?'':'none';$('cookLevelsRow').style.display=levels?'':'none';$('cookOriginNote').style.display=origin?'':'none';
+ const streak=ready&&(p('a-5')||p('a-19')),levels=ready&&p('c-19');
+ $('cookStreakRow').style.display=streak?'':'none';$('cookLevelsRow').style.display=levels?'':'none';$('cookOriginNote').style.display='none';
  $('cookOriginNote').textContent='자동 산지 추정: '+(recipeOrigins(r).map(x=>({gather:'채집',fish:'낚시',farm:'농사'}[x])).join(' · ')||'확인되지 않음');
- skillContext.style.display=streak||levels||origin?'':'none';
+ skillContext.style.display=streak||levels?'':'none';
 }
 refreshSkillContext();
 </script></body></html>
