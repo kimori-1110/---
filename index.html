@@ -158,7 +158,7 @@ const officialRecipeRows = [
 "추어 죽순탕|냄비 10레벨부터|1600|14|10|미꾸라지:1,대나무:24,민트잎:1|낚시 즉시 획득 확률 +4% 20분",
 "틸라피아 죽순찜|냄비 10레벨부터|1600|12|15|틸라피아:1,대나무:24,마른 소금 결정:1|낚시 등급 보너스 +2% 30분 · 낚시 공격력 +13% 30분",
 "해파리 수박화채|냄비 10레벨부터|1150|10|15|달빛 해파리:1,수박 조각:16,설탕:8|낚시 추가드롭 확률 +1.5% 30분 · 낚시 숙련도 경험치 +3.5% 30분",
-"고등어 태양초 꼬치|그릴 20레벨부터|1600|8|8|고등어:1,태양초:1|낚시 전설의 물고기 확률 +15% 20분",
+"고등어 태양초 꼬치|그릴 20레벨부터|1650|8|8|고등어:1,태양초:1|낚시 전설의 물고기 확률 +15% 20분",
 "다금바리 잣구이|그릴 20레벨부터|1750|12|15|다금바리:1,솔방울:1,대나무:24|낚시 등급 보너스 +2% 30분 · 낚시 공격력과 치명타 확률 +7% 30분",
 "도토리 브레드푸딩|그릴 20레벨부터|1350|12|13|도토리:1,빵:8,설탕:8|채집 추가드롭 확률 +1% 15분 · 요리 실패 확률 보정 +8% 15분",
 "만새기 민트 스테이크|그릴 20레벨부터|1850|12|15|만새기:1,민트잎:1,사과:8|낚시 추가드롭 확률 +2% 30분 · 낚시 보물 발견 확률 +18% 30분",
@@ -238,6 +238,8 @@ try{localStorage.setItem('hf-data',JSON.stringify(data))}catch(err){console.warn
 localStorage.setItem('hf-official-recipes-imported-v1','1');
 }
 
+for(const recipe of data.recipes){if(recipe.name==='라벤더 밀크티')recipe.sale=2000;if(recipe.name==='고등어 태양초 꼬치')recipe.sale=1650;}
+localStorage.setItem('hf-data',JSON.stringify(data));
 let skillTree=readStore('hf-skill-tree',{});
 if(!skillTree||typeof skillTree!=='object'||Array.isArray(skillTree))skillTree={};
 Object.keys(skillTree).forEach(k=>{
