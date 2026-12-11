@@ -32,7 +32,7 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:9px;bord
 </div>
 <section id="calc" class="active">
 <div class="card"><h2>요리 수익 계산</h2><div class="grid">
-<div><label>레시피 이름</label><input id="recipeNameInput" list="recipeSuggestions" placeholder="요리 이름을 입력하거나 목록에서 선택"><datalist id="recipeSuggestions"></datalist></div>
+<div><label>레시피 이름</label><input id="recipeNameInput" type="text" placeholder="요리 이름을 직접 입력하세요"></div>
 <div><label>제작 수량</label><input id="makeCount" type="number" min="1" value="1"></div>
 <div><label>토찌 판매 단가 (개당)</label><input id="salePrice" type="number" min="0" value="0"></div>
 </div><div id="recipeIngredients" class="muted" style="margin:12px 0">레시피를 선택하세요.</div><button class="primary" id="calculate">수익 계산하기</button></div>
@@ -177,7 +177,7 @@ function save(){localStorage.setItem('hf-data',JSON.stringify(data));render()}
 function render(){
  $('ingredientRows').innerHTML=data.ingredients.map((x,i)=>`<tr><td>${esc(x.name)}</td><td><span class="pill">${x.type==='npc'?'NPC 구매':'플레이어/채집'}</span></td><td>${x.priceNeedsEntry?'가격 입력 필요':won(x.price)}</td><td class="actions"><button onclick="editIng(${i})">수정</button> <button onclick="delIng(${i})">삭제</button></td></tr>`).join('')||'<tr><td colspan="4" class="muted">등록된 재료가 없습니다.</td></tr>';
  $('recipeRows').innerHTML=data.recipes.map((r,i)=>`<div class="card"><div class="row"><div><b>${esc(r.name)}</b><div class="muted small">토찌 판매 단가: ${won(r.sale)} · ${esc(r.station||'직접 등록')}</div><div class="muted small">실패 ${r.failure??'—'}% · 포만 ${r.fullness??'—'}분</div><div class="muted small">${esc(r.effect||'효과 정보 없음')}</div></div><button onclick="editRecipe(${i})">이름/판매가 수정</button><button onclick="delRecipe(${i})" class="danger">삭제</button></div><div class="row"><div><label>재료</label><select id="ri${i}">${data.ingredients.map((x,j)=>`<option value="${j}">${esc(x.name)} (${x.priceNeedsEntry?'가격 입력 필요':won(x.price)})</option>`).join('')}</select></div><div><label>필요 수량</label><input id="rq${i}" type="number" min="1" value="1"></div><button onclick="addToRecipe(${i})">재료 추가</button></div><ul>${(r.items||[]).map((it,k)=>{const v=data.ingredients.find(x=>x.name===it.name)||it;return `<li>${esc(it.name)} × ${it.qty} · ${v.priceNeedsEntry?'가격 입력 필요':won(v.price)} <button onclick="removeFromRecipe(${i},${k})">빼기</button></li>`}).join('')}</ul></div>`).join('')||'<div class="card muted">등록된 레시피가 없습니다.</div>';
- $('recipeSuggestions').innerHTML=data.recipes.map(r=>`<option value="${esc(r.name)}"></option>`).join('');
+ 
  renderSkillTree();
  showRecipe();
 }
@@ -193,7 +193,7 @@ function showRecipe(){let r=findRecipeByName();$('recipeIngredients').innerHTML=
 $('addIng').onclick=()=>{let name=$('ingName').value.trim(),price=Number($('ingPrice').value);if(!name||!Number.isFinite(price)||price<0)return alert('재료 이름과 올바른 가격을 입력하세요.');data.ingredients.push({name,type:$('ingType').value,price});$('ingName').value='';$('ingPrice').value='';save()};
 $('addRecipe').onclick=()=>{let name=$('recipeName').value.trim(),sale=Number($('recipeSale').value);if(!name)return alert('요리 이름을 입력하세요.');data.recipes.push({name,sale:Math.max(0,sale||0),items:[]});$('recipeName').value='';$('recipeSale').value='';save()};
 $('recipeNameInput').addEventListener('input',showRecipe);
-$('calculate').onclick=()=>{let r=findRecipeByName();if(!r)return alert('공식 레시피 이름을 정확히 입력하거나 자동완성 목록에서 선택해 주세요.');let count=Math.max(1,Number($('makeCount').value)||1),missing=(r.items||[]).filter(x=>{const v=data.ingredients.find(i=>i.name===x.name)||x;return v.priceNeedsEntry||!Number.isFinite(Number(v.price))}),cost=(r.items||[]).filter(x=>{const v=data.ingredients.find(i=>i.name===x.name)||x;return !v.priceNeedsEntry&&Number.isFinite(Number(v.price))}).reduce((s,x)=>{const v=data.ingredients.find(i=>i.name===x.name)||x;return s+Number(v.price)*x.qty*count},0),rev=Number($('salePrice').value)*count,profit=rev-cost;$('costTotal').textContent=won(cost)+(missing.length?' + 미입력 '+missing.length+'종':'');$('revenueTotal').textContent=won(rev);$('profitTotal').textContent=missing.length?'가격 입력 후 확정':won(profit);$('roi').textContent=missing.length?'재료 가격이 입력된 항목만 합산했어요. 미입력 재료 가격을 먼저 등록해 주세요.':'투자수익률: '+(cost?((profit/cost)*100).toFixed(1)+'%':'계산할 재료비 없음')};
+$('calculate').onclick=()=>{let r=findRecipeByName();if(!r)return alert('공식 등록된 레시피 이름을 정확히 입력해 주세요.');let count=Math.max(1,Number($('makeCount').value)||1),missing=(r.items||[]).filter(x=>{const v=data.ingredients.find(i=>i.name===x.name)||x;return v.priceNeedsEntry||!Number.isFinite(Number(v.price))}),cost=(r.items||[]).filter(x=>{const v=data.ingredients.find(i=>i.name===x.name)||x;return !v.priceNeedsEntry&&Number.isFinite(Number(v.price))}).reduce((s,x)=>{const v=data.ingredients.find(i=>i.name===x.name)||x;return s+Number(v.price)*x.qty*count},0),rev=Number($('salePrice').value)*count,profit=rev-cost;$('costTotal').textContent=won(cost)+(missing.length?' + 미입력 '+missing.length+'종':'');$('revenueTotal').textContent=won(rev);$('profitTotal').textContent=missing.length?'가격 입력 후 확정':won(profit);$('roi').textContent=missing.length?'재료 가격이 입력된 항목만 합산했어요. 미입력 재료 가격을 먼저 등록해 주세요.':'투자수익률: '+(cost?((profit/cost)*100).toFixed(1)+'%':'계산할 재료비 없음')};
 
 const skillPaths=[
 {key:'a',name:'연속 조리',groups:[
