@@ -462,7 +462,7 @@ function refreshSkillContext(){
  $('cookOriginNote').textContent='자동 산지 추정: '+(recipeOrigins(r).map(x=>({gather:'채집',fish:'낚시',farm:'농사'}[x])).join(' · ')||'확인되지 않음');
  skillContext.style.display=streak||levels?'':'none';
 }
-const extraContext=document.createElement('div');extraContext.innerHTML='<label><input id="cookNoEnergy" type="checkbox" style="width:auto"> 에너지 소진 상태</label><label>외부 요리 실패 확률 보정 (%)</label><input id="cookFailBuff" type="number" min="0" max="100" value="0">';$('calculate').before(extraContext);const levelPin=$('cookLevelsPin'),levelInput=$('cookLevels');
+const extraContext=document.createElement('div');extraContext.innerHTML='<label><input id="cookNoEnergy" type="checkbox" style="width:auto"> 에너지 소진 상태</label><label>외부 요리 실패 확률 보정 (%)</label><input id="cookFailBuff" type="number" min="0" max="100" value="0" style="width:100%;max-width:190px;display:block;margin-bottom:8px">';$('calculate').before(extraContext);const levelPin=$('cookLevelsPin'),levelInput=$('cookLevels');
 levelPin.checked=localStorage.getItem('hf-cook-levels-pin')==='true';
 levelInput.value=levelPin.checked?String(Math.max(0,Number(localStorage.getItem('hf-cook-levels'))||0)):'0';
 levelPin.onchange=()=>{localStorage.setItem('hf-cook-levels-pin',String(levelPin.checked));if(!levelPin.checked)levelInput.value='0';localStorage.setItem('hf-cook-levels',levelInput.value)};
