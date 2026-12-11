@@ -279,6 +279,7 @@ officialGatherables.forEach(name=>{const npc=npcIngredientNames.has(name);let it
 if(gatherablesChanged)localStorage.setItem('hf-data',JSON.stringify(data));
 const optionalNpcPrices=new Set(['설탕','빵','사과']);
 function renderNpcPrice(name,out){out.textContent='토찌 구매가: '+won(npcFixedPrices[name])+' / 개';}
+const fixedBlankGrades=new Set(["달걀","우유 양동이","사과","익히지 않은 소고기","익히지 않은 돼지고기","익히지 않은 닭고기","익히지 않은 양고기"]);
 function renderIngredientGrades(){
  const source=$('gradeOptions');
  for(const suffix of ['','2','3']){
@@ -289,6 +290,7 @@ function renderIngredientGrades(){
  group.setAttribute('aria-label',input.value+' 별 등급');
  group.dataset.grade='blank';
  group.querySelectorAll('[data-grade]').forEach(b=>{const on=b.dataset.grade==='blank';b.classList.toggle('selected',on);b.setAttribute('aria-pressed',String(on));b.onclick=()=>{group.dataset.grade=b.dataset.grade;group.querySelectorAll('[data-grade]').forEach(x=>{const active=x===b;x.classList.toggle('selected',active);x.setAttribute('aria-pressed',String(active))})}});
+ if(fixedBlankGrades.has(input.value.trim())){group.querySelectorAll("[data-grade]").forEach(b=>{if(b.dataset.grade!=="blank")b.remove();else b.disabled=true});const hint=document.createElement("span");hint.className="small muted";hint.textContent="별등급 없는 재료 · 빈별로 계산";group.append(hint);group.style.alignItems="center";group.style.gap="8px"}
  parent.append(group);
  }
 }
@@ -344,22 +346,23 @@ function renderPricePins(){
  label.append(check,document.createTextNode('재료 단가 고정'));const hint=document.createElement('div');hint.className='small muted';hint.textContent='고정 시 가격이 자동 저장 및 적용되며, 가격 적용 버튼을 따로 누르지 않아도 됩니다. 체크 해제 시 저장된 단가가 초기화됩니다.';label.append();const wrap=document.createElement('div');wrap.className='price-pin';label.classList.remove('price-pin');wrap.append(label,hint);input.after(wrap);
  }
 }
+function externalCookBonus(kind){return ['Pet','Collection','Lighthouse'].reduce((sum,source)=>sum+Math.max(0,Number($('cook'+source+kind)?.value)||0)/100,0)}
 function cookingSkillEffects(r){
  const p=(k,c=0)=>skillTree[k]?.choice===c?Number(skillTree[k].points)||0:0;
  const streak=Math.max(1,Number($('cookStreak')?.value)||1),levels=Math.max(0,Number($('cookLevels')?.value)||0);
  const origins=recipeOrigins(r),origin=origins.length?origins[0]:'none',primaryOrigins=p('c-19',1)?['gather','fish','farm']:['gather','fish','farm'].filter((x,i)=>p('c-5',i)),special=origins.some(x=>primaryOrigins.includes(x));
  const stars=(r.items||[]).reduce((s,x,i)=>s+({silver:1,gold:2,iridium:3}[$('gatherNameInput'+(i?i+1:''))?.closest('.gather-picker')?.querySelector('.ingredient-grade-options')?.dataset.grade]||0),0);
- return {perfect:!!p('a-19')&&streak>=10,fail:Math.min(1,p('a-5')*Math.min(.1,Math.max(0,streak-1)*.02)+p('b-6',1)*.08+(special?p('c-6',1)*.1:0)),star:p('a-11',1)*.0075+p('b-1')*.025+p('b-6')*stars*.006+(r.items.length===3?p('c-6')*.01:0)+(special?.03+p('c-11',1)*.01+p('c-16',1)*.01:0)+p('c-19')*Math.min(.04,Math.floor(levels/15)*.01),save:Math.min(.35,(p('a-1')+p('a-16'))*.0075+p('c-16')*.02),chain:p('a-10')?(p('a-20')?.06:.04):0,extra:p('a-11')*.0075+p('a-6',1)*.0075+(p('a-15')?(p('a-20')?.06:.04):0),prep:origin==='none'?0:p('c-1')*.025,refund:!!p('a-19',1)&&r.items.length>1,upgrade:special&&p('c-20')?.02:0,energy:(p('a-6')+p('a-16',1))*.0075};
+ return {perfect:!!p('a-19')&&streak>=10,fail:Math.min(1,p('a-5')*Math.min(.1,Math.max(0,streak-1)*.02)+p('b-6',1)*.08+(special?p('c-6',1)*.1:0)),star:externalCookBonus('Star')+p('a-11',1)*.0075+p('b-1')*.025+p('b-6')*stars*.006+(r.items.length===3?p('c-6')*.01:0)+(special?.03+p('c-11',1)*.01+p('c-16',1)*.01:0)+p('c-19')*Math.min(.04,Math.floor(levels/15)*.01),save:Math.min(.35,(p('a-1')+p('a-16'))*.0075+p('c-16')*.02),chain:p('a-10')?(p('a-20')?.06:.04):0,extra:externalCookBonus('Extra')+p('a-11')*.0075+p('a-6',1)*.0075+(p('a-15')?(p('a-20')?.06:.04):0),prep:origin==='none'?0:p('c-1')*.025,refund:!!p('a-19',1)&&r.items.length>1,upgrade:special&&p('c-20')?.02:0,energy:(p('a-6')+p('a-16',1))*.0075};
 }
 function cookingGradeOdds(r){
  const grades=['none','blank','silver','gold','iridium'],mult=[0.3,1,2,6,40],items=r.items||[],P=Number(r.sale),base=1-Number(r.failure)/100;
  let A=0,B=0,none=0,unknown=[];
- items.forEach((x,i)=>{const suffix=i?String(i+1):'',g=$('gatherNameInput'+suffix)?.closest('.gather-picker')?.querySelector('.ingredient-grade-options')?.dataset.grade||'blank';const m=gradeMultipliers[g]??1;if(g==='none')none++;const v=['설탕','빵'].includes(x.name)?npcFixedPrices[x.name]:officialGradeValues[x.name]??npcFixedPrices[x.name];if(v===undefined){if(g!=='blank')unknown.push(x.name);return}A+=v*m*x.qty;B+=v*x.qty;});
- const sk=cookingSkillEffects(r);const success=sk.perfect?1:(1-(1-base)*(1-Math.min(1,sk.fail+Math.max(0,Number($('cookFailBuff')?.value)||0)/100)))*Math.max(0,1-.15*none/Math.max(1,items.length));
+ items.forEach((x,i)=>{const suffix=i?String(i+1):'',g=$('gatherNameInput'+suffix)?.closest('.gather-picker')?.querySelector('.ingredient-grade-options')?.dataset.grade||'blank';const m=fixedBlankGrades.has(x.name)?1:(gradeMultipliers[g]??1);if(g==='none'&&!fixedBlankGrades.has(x.name))none++;const v=['설탕','빵'].includes(x.name)?npcFixedPrices[x.name]:officialGradeValues[x.name]??npcFixedPrices[x.name];if(v===undefined){if(g!=='blank')unknown.push(x.name);return}A+=v*m*x.qty;B+=v*x.qty;});
+ const sk=cookingSkillEffects(r);const success=sk.perfect?1:(1-(1-base)*(1-Math.min(1,sk.fail+externalCookBonus('Fail')+Math.max(0,Number($('cookFailBuff')?.value)||0)/100)))*Math.max(0,1-.15*none/Math.max(1,items.length));
  if(unknown.length||!(P>0&&base>0))return {unknown,success};
  // Unknown blank-grade values cancel only when total base value does not exceed sale price.
  if(items.some(x=>officialGradeValues[x.name]===undefined&&npcFixedPrices[x.name]===undefined))return {unknown:items.filter(x=>officialGradeValues[x.name]===undefined&&npcFixedPrices[x.name]===undefined).map(x=>x.name),success};
- const target=(A+(P-B)*($('cookNoEnergy')?.checked?.3:1))/P/base*(1+sk.star),probs=[0,0,0,0,0];
+ const target=(A+Math.max(0,P-B)*($('cookNoEnergy')?.checked?.3:1))/P/base*(1+sk.star),probs=[0,0,0,0,0];
  if(target<=mult[0])probs[0]=1;else if(target>=40)probs[4]=1;else{const hi=mult.findIndex(v=>v>=target);probs[hi]=(target-mult[hi-1])/(mult[hi]-mult[hi-1]);probs[hi-1]=1-probs[hi]}
  for(let i=3;i>=1;i--){const moved=probs[i]*sk.upgrade;probs[i]-=moved;probs[i+1]+=moved}if($('cookNoEnergy')?.checked){probs[3]+=probs[4];probs[4]=0}return {probs:probs.map(p=>p*success),success,sk};
 }
@@ -462,7 +465,7 @@ function refreshSkillContext(){
  $('cookOriginNote').textContent='자동 산지 추정: '+(recipeOrigins(r).map(x=>({gather:'채집',fish:'낚시',farm:'농사'}[x])).join(' · ')||'확인되지 않음');
  skillContext.style.display=streak||levels?'':'none';
 }
-const extraContext=document.createElement('div');extraContext.innerHTML='<label><input id="cookNoEnergy" type="checkbox" style="width:auto"> 에너지 소진 상태</label><label>외부 요리 실패 확률 보정 (%)</label><input id="cookFailBuff" type="number" min="0" max="100" value="0" style="width:100%;max-width:190px;display:block;margin-bottom:8px">';$('calculate').before(extraContext);const levelPin=$('cookLevelsPin'),levelInput=$('cookLevels');
+const extraContext=document.createElement('div');extraContext.innerHTML='<label><input id="cookNoEnergy" type="checkbox" style="width:auto"> 에너지 소진 상태</label><label>외부 요리 실패 확률 보정 (%)</label><input id="cookFailBuff" type="number" min="0" max="100" value="0" style="width:100%;max-width:190px;display:block;margin-bottom:8px">';const buffs=document.createElement('details');buffs.style.margin='8px 0';buffs.innerHTML='<summary>펫 / 도감 / 등대 버프 설정</summary><div class="small muted">게임에 표시된 요리 관련 보너스 수치(%)만 입력하세요. 기존 외부 실패 확률 보정과 중복 입력하지 마세요.</div>'+[['Pet','펫 보너스'],['Collection','도감 버프'],['Lighthouse','등대 버프']].map(([key,label])=>'<div style="margin:10px 0"><b>'+label+'</b><div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px">'+[['Star','별 등급 보너스'],['Extra','추가 요리 확률'],['Fail','실패 확률 보정']].map(([kind,name])=>'<label style="font-size:12px">'+name+' (%)<input type="number" min="0" step="any" value="0" id="cook'+key+kind+'" style="width:100%;min-width:0"></label>').join('')+'</div></div>').join('');extraContext.append(buffs);$('calculate').before(extraContext);const levelPin=$('cookLevelsPin'),levelInput=$('cookLevels');
 levelPin.checked=localStorage.getItem('hf-cook-levels-pin')==='true';
 levelInput.value=levelPin.checked?String(Math.max(0,Number(localStorage.getItem('hf-cook-levels'))||0)):'0';
 levelPin.onchange=()=>{localStorage.setItem('hf-cook-levels-pin',String(levelPin.checked));if(!levelPin.checked)levelInput.value='0';localStorage.setItem('hf-cook-levels',levelInput.value)};
