@@ -69,10 +69,10 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:9px;bord
  #calc #recipeIngredientInputs .ingredient-entry>div:last-child button:not([hidden]){width:100%}
  #recipeIngredientInputs .ingredient-entry>div:last-child:has(button[hidden]){display:none}
 }
-</style>
+.header-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:flex-end}.creator-discord{display:inline-flex;align-items:center;gap:8px;color:inherit;text-decoration:none;white-space:nowrap}.creator-discord img{border-radius:50%;background:#5865f2}.creator-discord span{display:flex;flex-direction:column;gap:2px}.creator-discord small{font-size:11px;opacity:.75}.creator-discord:hover b{text-decoration:underline}@media(max-width:520px){.header-actions{gap:8px}.creator-discord small{font-size:10px}}</style>
 </head>
 <body>
-<header><div><h1>🍳 하이퍼팜 요리연구소</h1><p>토찌 판매 기준 요리 재료비 · 수익 계산기</p></div><button id="themeBtn">🌙 다크 모드</button></header>
+<header><div><h1>🍳 하이퍼팜 요리연구소</h1><p>토찌 판매 기준 요리 재료비 · 수익 계산기</p></div><div class="header-actions"><a class="creator-discord" href="https://discord.com/users/343281403259256832" target="_blank" rel="noopener noreferrer" aria-label="제작자 김오리 디스코드 프로필 열기"><img src="https://cdn.discordapp.com/embed/avatars/0.png" alt="" width="32" height="32"><span><b>김오리</b><small>Discord · 제작자</small></span></a><button id="themeBtn">🌙 다크 모드</button></div></header>
 <main>
 <div class="tabs">
 <button class="tab active" data-tab="calc">수익 계산</button><button class="tab" data-tab="skills">스킬 포인트</button>
