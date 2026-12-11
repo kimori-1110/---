@@ -153,6 +153,7 @@ const officialIngredientMap=new Map();
 officialRecipes.forEach(recipe=>recipe.items.forEach(item=>{
  if(!officialIngredientMap.has(item.name))officialIngredientMap.set(item.name,{name:item.name,type:item.type,price:item.price,priceNeedsEntry:!!item.priceNeedsEntry,source:'hyperf.kr'});
 }));
+if(!localStorage.getItem('hf-official-recipes-imported-v1')){
 officialIngredientMap.forEach(seedIng=>{
  const existing=data.ingredients.find(x=>x.name===seedIng.name);
  if(!existing)data.ingredients.push(seedIng);
@@ -163,6 +164,8 @@ officialRecipes.forEach(seedRecipe=>{
  if(!data.recipes.some(x=>x.name===seedRecipe.name))data.recipes.push(seedRecipe);
 });
 try{localStorage.setItem('hf-data',JSON.stringify(data))}catch(err){console.warn('공식 레시피 초기 데이터 저장 실패',err)}
+localStorage.setItem('hf-official-recipes-imported-v1','1');
+}
 
 let skillTree=readStore('hf-skill-tree',{});
 if(!skillTree||typeof skillTree!=='object'||Array.isArray(skillTree))skillTree={};
