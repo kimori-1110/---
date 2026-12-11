@@ -282,7 +282,7 @@ function renderNpcPrice(name,out){
  out.textContent='토찌 구매가: '+won(npcFixedPrices[name])+' / 개';
  if(optionalNpcPrices.has(name)){
  const label=document.createElement('label');label.style.cssText='display:inline-flex;align-items:center;gap:5px;margin:0 0 0 8px;white-space:nowrap';
- const check=document.createElement('input');check.type='checkbox';check.style.width='auto';check.checked=true;check.dataset.optionalNpc=name;label.append(check,document.createTextNode('재료비 포함'));out.append(label);
+ const check=document.createElement('input');check.type='checkbox';check.style.width='auto';check.checked=true;check.dataset.optionalNpc=name;label.append(check,document.createTextNode('재료비 포함'));out.append(label);const hint=document.createElement('span');hint.className='muted small';hint.style.cssText='flex:1 1 100%;white-space:normal';hint.textContent='직접 제작하거나 보유한 재료의 비용을 제외하려면 체크를 해제하세요.';out.style.flexWrap='wrap';out.append(hint);
  }
 }
 function bindGatherPicker(suffix=''){
