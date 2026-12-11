@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>하이퍼팜 요리연구소</title>
+<style>
+:root{--bg:#fffdf6;--panel:#fff8df;--text:#29271f;--muted:#77715f;--line:#eadfbf;--accent:#e6bd45;--input:#fff}
+[data-theme="dark"]{--bg:#171714;--panel:#25241f;--text:#f5f0df;--muted:#b8b09a;--line:#494333;--accent:#d6b34b;--input:#1e1e1a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 system-ui,-apple-system,"Malgun Gothic",sans-serif}
+header{padding:22px max(18px,calc((100% - 1080px)/2));background:var(--panel);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px}
+h1{font-size:22px;margin:0}header p{margin:3px 0 0;color:var(--muted);font-size:13px}
+main{max-width:1080px;margin:24px auto;padding:0 16px}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+button,.tab{border:1px solid var(--line);background:var(--panel);color:var(--text);padding:9px 13px;border-radius:10px;cursor:pointer;font:inherit}
+button.primary,.tab.active{background:var(--accent);border-color:var(--accent);color:#30280f;font-weight:700}
+section{display:none}section.active{display:block}.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:17px;margin:12px 0}
+h2{font-size:18px;margin:0 0 12px}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+label{display:block;font-size:13px;color:var(--muted);margin:8px 0 4px}input,select,textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:9px;background:var(--input);color:var(--text);font:inherit}
+.row{display:flex;gap:8px;align-items:end;flex-wrap:wrap}.row>*{flex:1;min-width:120px}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:9px;border-bottom:1px solid var(--line);vertical-align:middle}th{color:var(--muted);font-size:13px}
+.stat{font-size:24px;font-weight:750}.pill{display:inline-block;background:var(--bg);border:1px solid var(--line);padding:3px 8px;border-radius:99px;font-size:12px}
+.small{font-size:12px}.danger{color:#b44}.actions{white-space:nowrap}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:30px}
+@media(max-width:600px){header{align-items:flex-start;flex-direction:column}table{font-size:13px}th,td{padding:6px}}
+</style>
+</head>
+<body>
+<header><div><h1>🍳 하이퍼팜 요리연구소</h1><p>토찌 판매 기준 요리 재료비 · 수익 계산기</p></div><button id="themeBtn">🌙 다크 모드</button></header>
+<main>
+<div class="tabs">
+<button class="tab active" data-tab="calc">수익 계산</button><button class="tab" data-tab="ingredients">재료 가격 관리</button><button class="tab" data-tab="recipes">레시피 관리</button><button class="tab" data-tab="skills">스킬 포인트</button>
+</div>
+<section id="calc" class="active">
+<div class="card"><h2>요리 수익 계산</h2><div class="grid">
+<div><label>레시피</label><select id="recipeSelect"></select></div>
+<div><label>제작 수량</label><input id="makeCount" type="number" min="1" value="1"></div>
+<div><label>토찌 판매 단가 (개당)</label><input id="salePrice" type="number" min="0" value="0"></div>
+</div><div id="recipeIngredients" class="muted" style="margin:12px 0">레시피를 선택하세요.</div><button class="primary" id="calculate">수익 계산하기</button></div>
+<div class="grid"><div class="card"><div class="muted">총 재료비</div><div class="stat" id="costTotal">0원</div></div><div class="card"><div class="muted">토찌 판매 예상액</div><div class="stat" id="revenueTotal">0원</div></div><div class="card"><div class="muted">예상 순이익</div><div class="stat" id="profitTotal">0원</div><div id="roi" class="muted small"></div></div></div>
+<p class="muted small">※ 게임 내 실제 가격과 레시피는 직접 입력해 주세요. 확인되지 않은 게임 데이터나 스킬 효과는 임의로 넣지 않았습니다.</p>
+</section>
+<section id="ingredients"><div class="card"><h2>재료 가격 관리</h2><p class="muted small">플레이어 거래 재료는 시세를 직접 입력하고, NPC 구매 재료도 가격을 추가·수정·삭제할 수 있습니다.</p>
+<div class="row"><div><label>재료 이름</label><input id="ingName" placeholder="예: 밀가루"></div><div><label>구매 유형</label><select id="ingType"><option value="player">플레이어 거래/채집</option><option value="npc">NPC 구매</option></select></div><div><label>개당 가격</label><input id="ingPrice" type="number" min="0" placeholder="0"></div><button class="primary" id="addIng">재료 추가</button></div></div>
+<div class="card"><table><thead><tr><th>재료</th><th>구분</th><th>가격</th><th>관리</th></tr></thead><tbody id="ingredientRows"></tbody></table></div></section>
+<section id="recipes"><div class="card"><h2>레시피 관리</h2><div class="row"><div><label>요리 이름</label><input id="recipeName" placeholder="요리 이름"></div><div><label>토찌 판매 단가</label><input id="recipeSale" type="number" min="0" placeholder="0"></div><button class="primary" id="addRecipe">레시피 추가</button></div><p class="muted small">레시피를 추가한 뒤 재료 목록에서 재료와 필요 수량을 지정할 수 있습니다.</p></div><div id="recipeRows"></div></section>
+<section id="skills"><div class="card"><h2>스킬 포인트 플래너</h2><div class="grid"><div><div class="muted">사용 가능 포인트</div><div class="stat">30</div></div><div><div class="muted">배분한 포인트</div><div class="stat" id="spentPoints">0 / 30</div></div></div><p class="muted">HyperFarm의 실제 스킬 이름·선행 조건·효과는 검증된 정보가 필요합니다. 임의의 스킬을 만들어 계산에 반영하지 않도록 현재는 포인트 메모 기능만 제공합니다.</p><label>스킬 이름 / 메모</label><input id="skillMemo" placeholder="확인한 스킬 정보를 기록하세요"><label>사용 포인트</label><input id="skillPoints" type="number" min="0" max="30" value="0"><button class="primary" id="saveSkill">포인트 저장</button><p id="skillStatus" class="muted"></p></div></section>
+</main><footer>HyperFarm 요리연구소 · 데이터는 현재 사용 중인 브라우저에 저장됩니다.</footer>
+<script>
+const $=id=>document.getElementById(id), won=n=>Math.round(n).toLocaleString('ko-KR')+'원';
+let data=JSON.parse(localStorage.getItem('hf-data')||'{"ingredients":[],"recipes":[]}');
+let skillUsed=Number(localStorage.getItem('hf-skill')||0);
+function save(){localStorage.setItem('hf-data',JSON.stringify(data));render()}
+function render(){
+ $('ingredientRows').innerHTML=data.ingredients.map((x,i)=>`<tr><td>${esc(x.name)}</td><td><span class="pill">${x.type==='npc'?'NPC 구매':'플레이어/채집'}</span></td><td>${won(x.price)}</td><td class="actions"><button onclick="editIng(${i})">수정</button> <button onclick="delIng(${i})">삭제</button></td></tr>`).join('')||'<tr><td colspan="4" class="muted">등록된 재료가 없습니다.</td></tr>';
+ $('recipeRows').innerHTML=data.recipes.map((r,i)=>`<div class="card"><div class="row"><div><b>${esc(r.name)}</b><div class="muted small">토찌 판매 단가: ${won(r.sale)}</div></div><button onclick="editRecipe(${i})">이름/판매가 수정</button><button onclick="delRecipe(${i})" class="danger">삭제</button></div><div class="row"><div><label>재료</label><select id="ri${i}">${data.ingredients.map((x,j)=>`<option value="${j}">${esc(x.name)} (${won(x.price)})</option>`).join('')}</select></div><div><label>필요 수량</label><input id="rq${i}" type="number" min="1" value="1"></div><button onclick="addToRecipe(${i})">재료 추가</button></div><ul>${(r.items||[]).map((it,k)=>`<li>${esc(it.name)} × ${it.qty} <button onclick="removeFromRecipe(${i},${k})">빼기</button></li>`).join('')}</ul></div>`).join('')||'<div class="card muted">등록된 레시피가 없습니다.</div>';
+ $('recipeSelect').innerHTML=data.recipes.map((r,i)=>`<option value="${i}">${esc(r.name)}</option>`).join('');
+ $('spentPoints').textContent=skillUsed+' / 30';
+ showRecipe();
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function editIng(i){let x=data.ingredients[i],n=prompt('재료 이름',x.name);if(n===null)return;let p=prompt('개당 가격',x.price);if(p===null)return;x.name=n;x.price=Math.max(0,Number(p)||0);save()}
+function delIng(i){if(confirm('이 재료를 삭제할까요?')){data.ingredients.splice(i,1);save()}}
+function editRecipe(i){let r=data.recipes[i],n=prompt('요리 이름',r.name);if(n===null)return;let p=prompt('토찌 판매 단가',r.sale);if(p===null)return;r.name=n;r.sale=Math.max(0,Number(p)||0);save()}
+function delRecipe(i){if(confirm('레시피를 삭제할까요?')){data.recipes.splice(i,1);save()}}
+function addToRecipe(i){let j=Number($('ri'+i).value),q=Math.max(1,Number($('rq'+i).value)||1);if(!data.ingredients[j])return alert('먼저 재료를 등록하세요.');data.recipes[i].items.push({name:data.ingredients[j].name,price:data.ingredients[j].price,qty:q,type:data.ingredients[j].type});save()}
+function removeFromRecipe(i,k){data.recipes[i].items.splice(k,1);save()}
+function showRecipe(){let r=data.recipes[Number($('recipeSelect').value)];$('recipeIngredients').textContent=r?(r.items||[]).map(x=>`${x.name} × ${x.qty}`).join(' · ')||'재료를 등록해 주세요.':'레시피를 먼저 추가하세요.';if(r)$('salePrice').value=r.sale}
+$('addIng').onclick=()=>{let name=$('ingName').value.trim(),price=Number($('ingPrice').value);if(!name||!Number.isFinite(price)||price<0)return alert('재료 이름과 올바른 가격을 입력하세요.');data.ingredients.push({name,type:$('ingType').value,price});$('ingName').value='';$('ingPrice').value='';save()};
+$('addRecipe').onclick=()=>{let name=$('recipeName').value.trim(),sale=Number($('recipeSale').value);if(!name)return alert('요리 이름을 입력하세요.');data.recipes.push({name,sale:Math.max(0,sale||0),items:[]});$('recipeName').value='';$('recipeSale').value='';save()};
+$('recipeSelect').onchange=showRecipe;
+$('calculate').onclick=()=>{let r=data.recipes[Number($('recipeSelect').value)];if(!r)return alert('레시피를 먼저 등록하세요.');let count=Math.max(1,Number($('makeCount').value)||1),cost=(r.items||[]).reduce((s,x)=>s+x.price*x.qty*count,0),rev=Number($('salePrice').value)*count,profit=rev-cost;$('costTotal').textContent=won(cost);$('revenueTotal').textContent=won(rev);$('profitTotal').textContent=won(profit);$('roi').textContent='투자수익률: '+(cost?((profit/cost)*100).toFixed(1)+'%':'계산할 재료비 없음')};
+$('saveSkill').onclick=()=>{let p=Number($('skillPoints').value);if(p<0||p>30||!Number.isInteger(p))return alert('0~30 사이의 정수를 입력하세요.');skillUsed=p;localStorage.setItem('hf-skill',p);$('skillStatus').textContent='저장됨: '+$('skillMemo').value+' ('+p+'포인트)' ;render()};
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));document.querySelectorAll('main section').forEach(x=>x.classList.remove('active'));b.classList.add('active');$(b.dataset.tab).classList.add('active')});
+$('themeBtn').onclick=()=>{let dark=document.documentElement.dataset.theme!=='dark';document.documentElement.dataset.theme=dark?'dark':'light';localStorage.setItem('hf-theme',dark?'dark':'light');$('themeBtn').textContent=dark?'☀️ 라이트 모드':'🌙 다크 모드'};
+if(localStorage.getItem('hf-theme')==='dark'){$('themeBtn').click()}
+render();
+</script></body></html>
