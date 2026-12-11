@@ -97,12 +97,16 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:9px;bord
 }
 @media(max-width:600px){
  #calc #recipeIngredientInputs .ingredient-entry{
-  grid-template-columns:minmax(0,1fr)!important;
-  gap:6px!important;
+  grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)!important;
+  gap:8px!important;
  }
- #calc #recipeIngredientInputs .ingredient-entry>div,
+ #calc #recipeIngredientInputs .ingredient-entry>.gather-picker,
+ #calc #recipeIngredientInputs .ingredient-entry>div:nth-child(2){
+  grid-column:auto!important;
+  width:100%!important;
+ }
  #calc #recipeIngredientInputs .ingredient-entry>div:last-child{
-  grid-column:1!important;
+  grid-column:1/-1!important;
   width:100%!important;
  }
  #calc #recipeIngredientInputs .ingredient-entry>div:last-child button{
