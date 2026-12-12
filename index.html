@@ -366,6 +366,16 @@ section:not(#calc)>.card{padding:clamp(20px,2.8vw,30px);background:var(--ui-surf
  .hf-tab-primary>.tab,.hf-tab-secondary>.tab{padding:9px 9px;font-size:12px}
 }
 
+
+/* Creator avatar: brighten the existing photo and give it a lively, warm frame. */
+.creator-discord{background:var(--ui-warm);border:1px solid var(--line);padding:6px 10px;border-radius:16px;gap:10px;transition:background .15s ease,border-color .15s ease}
+.creator-discord img{flex:0 0 34px;width:34px;height:34px;object-fit:cover;border-radius:50%;background:#fff6d9;border:2px solid #fff7e8;box-shadow:0 0 0 2px #edc975,0 3px 9px rgba(128,91,32,.13);filter:brightness(1.17) contrast(1.06) saturate(1.14)}
+.creator-discord b{color:var(--text)}
+.creator-discord:hover{background:var(--panel);border-color:var(--accent)}
+[data-theme="dark"] .creator-discord{background:var(--panel)}
+[data-theme="dark"] .creator-discord img{border-color:#4b3a28;box-shadow:0 0 0 2px #caa45f,0 3px 10px rgba(0,0,0,.24);filter:brightness(1.15) contrast(1.04)}
+@media(max-width:520px){.creator-discord{padding:5px 8px;gap:8px}.creator-discord img{width:32px;height:32px;flex-basis:32px}}
+
 </style>
 </head>
 <body>
