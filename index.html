@@ -1046,7 +1046,7 @@ function renderSkillTree(){
    node.dataset.selected=String(hfSelectedSkill.key===skKey(selectedPath,g)&&hfSelectedSkill.choice===j);
    node.setAttribute('aria-pressed',node.dataset.selected);
    node.setAttribute('aria-label',entry[0]+' '+(s.choice===j?s.points:0)+' / '+g[1]+' 포인트');
-   const emoji=document.createElement('span');emoji.className='hf-skill-emoji';emoji.replaceWith(hfSkillPixel(entry[0],selectedPath.key));
+   const emoji=hfSkillPixel(entry[0],selectedPath.key);
    const count=document.createElement('span');count.className='hf-skill-mini';count.textContent=(s.choice===j?s.points:0)+'/'+g[1];
    node.append(emoji,count);
    node.onclick=()=>{hfSelectedSkill={key:skKey(selectedPath,g),choice:j};renderSkillTree()};
