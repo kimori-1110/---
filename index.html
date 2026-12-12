@@ -75,13 +75,414 @@ html.hf-cursor-chick,html.hf-cursor-chick *{cursor:url("data:image/svg+xml,%3Csv
 html.hf-cursor-goose,html.hf-cursor-goose *{cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2036%2036%22%3E%3Cpath%20fill%3D%22%23ffa800%22%20d%3D%22M20.43%2033.26a.736.736%200%200%200-.32-.31s-.36-.08-.42-.17c-.67-1.12%201.29-5.33%201.29-5.33h-2l-1.21%204.9-1.11-.03a.773.773%200%200%200-.79.76c-.01.43.33.78.76.79l.86.02-.17.09c-.38.19-.53.66-.34%201.04s.66.53%201.04.34l2.07-1.06c.38-.19.53-.66.34-1.04Z%22%2F%3E%3Cpath%20fill%3D%22%23ffa800%22%20d%3D%22M25.12%2031.7a.743.743%200%200%200-.44-.06s-.33.15-.44.11c-1.21-.49-2.15-5.05-2.15-5.05l-1.6%201.19%201.96%204.65-.91.64c-.35.25-.43.73-.19%201.08.25.35.73.43%201.08.19l.7-.5-.09.18c-.19.38-.03.85.35%201.04s.85.03%201.04-.35l1.03-2.08a.78.78%200%200%200-.35-1.04Z%22%2F%3E%3Cpath%20fill%3D%22%23dfe7ed%22%20d%3D%22M9.23%2011.39c-1.03%201.43-1.74%203.08-1.77%204.84-.08%205.16%204.11%207.45%206.01%208.71%201.33.88%202.85%202.35%204.13%203.72%201.47%201.56%203.98%201.41%205.24-.32%201.5-2.07%203.54-4.48%205.57-5.62%202.41-1.37%203.27-3.3%203.57-4.59.16-.66-.4-1.26-1.08-1.23-3.54.17-5.43-1.96-5.43-1.96-5.02-5.02-10.04-2.38-11.55-1.38-.25.17-.6.04-.68-.25-.38-1.35-.12-3.35.77-5.42.57-1.32.76-2.79.47-4.19-.12-.61-.34-1.22-.69-1.76-1.31-2-5.31-2-6.32%201.17-1.21%203.77%201.02%202.83%201.02%202.83s3.12%202.16.75%205.45Z%22%2F%3E%3Cpath%20fill%3D%22%23fc8a00%22%20d%3D%22M4.47%204.8c.91-.22%202.04-.55%202.94-.97.31-.14.66-.02.85.27.23.35.63.73%201.34.81.42.04.52.63.17.86-1.16.74-3.06%201.42-5.44.24-.53-.26-.43-1.07.14-1.21Z%22%2F%3E%3Ccircle%20cx%3D%2210.98%22%20cy%3D%223.44%22%20r%3D%221%22%20fill%3D%22%23282f33%22%2F%3E%3Cpath%20fill%3D%22%23cad4db%22%20d%3D%22M21.43%2023.72c-1.02%200-1.99-.18-2.91-.55-4.06-1.62-5.47-6.22-5.52-6.41-.08-.26.07-.54.34-.62.27-.08.54.07.62.34.01.04%201.33%204.34%204.94%205.77%202.38.95%205.25.46%208.54-1.43a.35.35%200%200%200%20.17-.3c0-.06-.02-.22-.19-.3l-2.65-1.33a.488.488%200%200%201-.22-.67c.12-.25.42-.34.67-.22l2.65%201.33c.44.22.73.67.74%201.16.01.49-.24.95-.67%201.2-2.35%201.36-4.53%202.04-6.51%202.04Z%22%2F%3E%3C%2Fsvg%3E") 4 4,auto!important}
 html.hf-cursor-chick input:not([type="checkbox"]):not([type="radio"]):not([type="button"]):not([type="submit"]),html.hf-cursor-chick textarea,html.hf-cursor-chick [contenteditable="true"],html.hf-cursor-goose input:not([type="checkbox"]):not([type="radio"]):not([type="button"]):not([type="submit"]),html.hf-cursor-goose textarea,html.hf-cursor-goose [contenteditable="true"]{cursor:text!important}
 #hfCursorSelect{border:1px solid var(--line);border-radius:9px;padding:7px 10px;font-size:15px;font-weight:700;background:var(--panel);color:var(--text);max-width:85px}
+
+/* Cozy cream visual refresh — presentation only; calculator mechanics untouched. */
+:root{
+ --bg:#faf8f1;--panel:#fffdf7;--text:#423929;--muted:#716650;
+ --line:#e9ddc8;--accent:#eccb82;--input:#fffcf6;
+ --soft-shadow:0 6px 22px rgba(108,81,40,.04);
+ --lift-shadow:0 13px 32px rgba(108,81,40,.08);
+}
+[data-theme="dark"]{
+ --bg:#25231f;--panel:#302d27;--text:#f2e9d9;--muted:#c4b59b;
+ --line:#5c5141;--accent:#e1bb77;--input:#383329;
+ --soft-shadow:0 6px 22px rgba(0,0,0,.12);
+ --lift-shadow:0 12px 30px rgba(0,0,0,.23);
+}
+body{background:var(--bg);color:var(--text);line-height:1.65}
+header{
+ background:var(--panel);
+ border-bottom:1px solid var(--line);
+ box-shadow:0 3px 18px rgba(105,87,59,.028);
+ padding-top:24px;padding-bottom:24px;
+}
+header h1{font-size:clamp(21px,2.5vw,27px);letter-spacing:-.055em;font-weight:800}
+header p{color:var(--muted);line-height:1.55;margin-top:5px}
+main{margin-top:27px}
+.tabs{gap:7px;margin-bottom:20px;padding:5px;border:1px solid var(--line);border-radius:16px;background:var(--panel);width:fit-content;max-width:100%}
+.tab{border-color:transparent!important;border-radius:12px;padding:10px 16px;font-weight:650;background:transparent;transition:background .16s ease,box-shadow .16s ease}
+.tab.active{border-color:transparent!important;background:var(--accent);color:#3b2c19;box-shadow:0 3px 9px rgba(147,103,43,.10)}
+button:not(.tab),input,select,textarea{transition:border-color .17s ease,box-shadow .17s ease,background-color .17s ease}
+button:not(.tab){border-radius:11px}
+button:not(.tab):not(:disabled):hover{border-color:#d6b275;filter:brightness(.99)}
+button.primary{border:1px solid #d9b773;background:var(--accent);color:#382912;box-shadow:0 4px 10px rgba(119,87,44,.08);font-weight:750}
+button.primary:not(:disabled):hover{background:#f0d398}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:clamp(16px,2.5vw,23px);box-shadow:var(--soft-shadow);margin:14px 0}
+.card h2{font-size:19px;line-height:1.35;letter-spacing:-.025em;margin-bottom:16px}
+label{font-weight:650;color:var(--muted);margin-bottom:6px}
+input:not([type="checkbox"]):not([type="radio"]),select,textarea{
+ background:var(--input);border:1px solid var(--line);border-radius:11px;min-height:42px;
+}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,summary:focus-visible{
+ outline:2px solid #c99840;outline-offset:2px;
+}
+input:not([type="checkbox"]):not([type="radio"]):focus,select:focus,textarea:focus{
+ border-color:#cba661;box-shadow:0 0 0 3px rgba(204,162,90,.12);
+}
+.recipe-input-wrap{border-radius:12px;border-color:var(--line);background:var(--input)}
+.recipe-input-wrap:focus-within{border-color:#cba661;box-shadow:0 0 0 3px rgba(204,162,90,.12)}
+.recipe-input-wrap>input{min-height:40px;border:0!important;box-shadow:none!important}
+#calc .recipe-entry-hint{border-radius:12px;background:var(--panel);border-color:var(--line);color:var(--muted)}
+.recipe-dropdown{border-radius:14px;box-shadow:var(--lift-shadow);padding:4px}
+.recipe-option{border-radius:8px}
+.recipe-option:hover{background:var(--panel)}
+.pill{border-radius:999px;padding:4px 10px;background:var(--input)}
+.stat{font-weight:800;letter-spacing:-.025em;font-variant-numeric:tabular-nums}
+th{font-weight:700;color:var(--muted)}
+th,td{border-bottom-color:var(--line)}
+.skill-path{background:var(--bg);border-radius:17px;padding:15px}
+.skill-node{border-radius:13px;padding:11px;background:var(--panel)}
+.skill-node.chosen{border-color:var(--accent);box-shadow:0 0 0 2px rgba(204,162,90,.10)}
+.grade-option{border-radius:11px;transition:border-color .17s ease,background-color .17s ease}
+.grade-option.selected{background:var(--accent);border-color:var(--accent);color:#342713}
+.header-actions{gap:10px}
+.creator-discord{padding:5px 8px;border:1px solid transparent;border-radius:12px}
+.creator-discord:hover{background:var(--bg);border-color:var(--line)}
+#hfCursorSelect{border-radius:11px;background:var(--input)}
+footer{padding:32px 16px}
+@media(max-width:600px){
+ header{padding-top:19px;padding-bottom:19px}
+ main{margin-top:17px}
+ .tabs{gap:4px;padding:4px;width:100%;justify-content:flex-start}
+ .tab{padding:9px 11px;font-size:13px}
+ .card{border-radius:17px;padding:15px}
+ .header-actions{gap:8px}
+}
+@media(prefers-reduced-motion:reduce){
+ button:not(.tab),input,select,textarea,.tab,.grade-option{transition:none}
+}
+
+
+/* Calm layout: optional controls grouped behind a clearly labeled large disclosure. */
+#calc>.card:first-of-type{padding-bottom:24px}
+#calc #bulkCount,#calc #resultDigits{max-width:100%}
+#calc #bulkCount{font-variant-numeric:tabular-nums}
+.advanced-settings{
+ margin:22px 0 19px;
+ border:1px solid var(--line);
+ border-radius:16px;
+ background:var(--bg);
+ overflow:hidden;
+}
+.advanced-settings>summary{
+ list-style:none;display:flex;align-items:center;gap:12px;
+ padding:16px 17px;cursor:pointer;min-height:77px;
+ background:var(--panel);color:var(--text);
+}
+.advanced-settings>summary::-webkit-details-marker{display:none}
+.advanced-settings>summary:hover{background:var(--input)}
+.advanced-settings-icon{
+ width:38px;height:38px;flex:0 0 38px;display:grid;place-items:center;
+ border-radius:11px;background:var(--bg);border:1px solid var(--line);font-size:20px;
+}
+.advanced-settings-label{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
+.advanced-settings-label strong{font-size:15px;line-height:1.4}
+.advanced-settings-label small{font-size:12px;color:var(--muted);line-height:1.5;font-weight:400}
+.advanced-settings-state{font-size:12px;font-weight:700;white-space:nowrap;color:var(--text);
+ border:1px solid var(--line);padding:7px 10px;border-radius:999px;background:var(--bg)}
+.advanced-settings-chevron{display:inline-block;margin-left:3px;font-size:17px;line-height:0}
+.advanced-settings[open] .advanced-settings-chevron{transform:rotate(180deg)}
+.advanced-settings[open]>summary{border-bottom:1px solid var(--line)}
+.advanced-settings>div{padding:15px 18px 19px}
+.advanced-settings>div>label{margin-top:13px}
+.advanced-settings>div>details{padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.advanced-settings>div>details>summary{font-weight:700;cursor:pointer;padding:4px 0}
+#calc .recipe-entry-row{row-gap:12px}
+#calc #recipeIngredientInputs:not([hidden]){row-gap:15px}
+#calc>.card:first-of-type>button#calculate{margin-top:4px;min-height:46px;padding:11px 20px}
+@media(max-width:600px){
+ .advanced-settings>summary{padding:13px;gap:9px}
+ .advanced-settings-label small{font-size:11px}
+ .advanced-settings-state{font-size:11px;padding:6px 7px}
+ .advanced-settings>div{padding:12px}
+}
+
+/* Compact accessible click-to-read help for nonessential field descriptions. */
+.hf-help-heading{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:6px 0 5px;min-width:0}
+.hf-help-heading>label{margin:0;width:auto;min-width:0}
+summary.hf-help-heading{display:flex!important;list-style:revert;align-items:center;gap:8px}
+summary.hf-help-heading::marker{color:var(--muted)}
+.hf-help-heading>label[style*="display:flex"]{display:inline-flex!important;align-items:center}
+.hf-help-control{position:relative;display:inline-flex;align-items:center;flex:0 0 auto}
+.hf-help-button{width:23px;height:23px;min-height:23px;min-width:23px;padding:0!important;
+ display:inline-grid;place-items:center;border:1px solid var(--line);border-radius:50%!important;
+ background:var(--input);color:var(--muted);font-size:13px;font-weight:800;line-height:1}
+.hf-help-button:hover,.hf-help-button[aria-expanded="true"]{border-color:var(--accent);background:var(--panel);color:var(--text)}
+.hf-help-popup{position:absolute;left:0;top:calc(100% + 9px);z-index:120;
+ width:min(300px,calc(100vw - 38px));max-width:calc(100vw - 38px);padding:12px 13px;
+ border:1px solid var(--line);border-radius:13px;background:var(--panel);color:var(--text);
+ box-shadow:var(--lift-shadow);font-size:12px;line-height:1.7;font-weight:400;white-space:normal}
+.hf-help-popup[hidden]{display:none!important}
+.hf-help-button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+
+/* New update indicator: warm butter-yellow dot instead of dark text glyph. */
+.hf-update-unread-dot{display:inline-block;vertical-align:middle;width:9px;height:9px;margin-left:3px;border-radius:50%;background:#e8ad31;box-shadow:0 0 0 2px rgba(232,173,49,.16)}
+.hf-update-unread-dot.is-urgent{background:#df4e47;box-shadow:0 0 0 2px rgba(223,78,71,.16)}
+[data-theme="dark"] .hf-update-unread-dot.is-urgent{background:#ff7167;box-shadow:0 0 0 2px rgba(255,113,103,.20)}
+[data-theme="dark"] .hf-update-unread-dot{background:#ffce64;box-shadow:0 0 0 2px rgba(255,206,100,.20)}
+
+/* UI refinement v2: calm editorial hierarchy rather than stacked rectangular forms. */
+:root{--ui-surface:#ffffff;--ui-warm:#fff8e9;--ui-shadow:0 8px 30px rgba(91,67,31,.055)}
+[data-theme="dark"]{--ui-surface:#302d27;--ui-warm:#393228;--ui-shadow:0 8px 30px rgba(0,0,0,.13)}
+main{max-width:1040px;margin-top:32px}
+header{background:linear-gradient(120deg,var(--panel),var(--bg));border-bottom-color:var(--line)}
+header h1{font-weight:800;letter-spacing:-.045em}
+#calc>.card:first-of-type{padding:clamp(22px,3.4vw,34px);background:var(--ui-surface);box-shadow:var(--ui-shadow)}
+#calc>.card:first-of-type>h2{font-size:clamp(21px,2.5vw,25px);font-weight:800;margin-bottom:25px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+#calc>.card:first-of-type>h2::before{content:"";display:inline-block;width:7px;height:21px;vertical-align:-3px;margin-right:11px;border-radius:10px;background:var(--accent)}
+.tabs{width:100%;gap:7px;background:transparent;border:0;padding:0;margin-bottom:24px;border-radius:0}
+.tab{border:1px solid transparent!important;background:transparent;border-radius:13px;padding:11px 17px;font-size:14px;font-weight:650;color:var(--muted)}
+.tab:hover{color:var(--text);background:var(--panel)}
+.tab.active{background:var(--ui-warm);color:var(--text);border-color:var(--line)!important;box-shadow:none;position:relative}
+.tab.active::after{content:"";position:absolute;bottom:0;left:18px;right:18px;height:3px;background:var(--accent);border-radius:6px 6px 0 0}
+#calc .recipe-entry-row{display:block;max-width:510px}
+#calc .recipe-entry-row>.recipe-picker{max-width:510px}
+#calc .recipe-entry-row .recipe-input-wrap{height:50px;border-radius:14px}
+#calc .recipe-entry-row .recipe-input-wrap>input{height:48px;min-height:48px;padding-inline:15px}
+#calc .recipe-entry-row #confirmRecipe{width:128px!important;max-width:100%;min-height:42px;margin-top:12px!important}
+.recipe-list-toggle{height:48px;min-height:48px}
+#calc .recipe-entry-row .recipe-list-toggle{height:48px!important;min-height:48px!important}
+#calc>.card:first-of-type>.grid{row-gap:18px}
+#calc .hf-help-heading{margin-top:9px}
+#calc .recipe-picker>label,#calc .hf-help-heading>label{font-size:13px;letter-spacing:.006em}
+#calc #recipeIngredientInputs:not([hidden]){margin-top:17px;gap:13px}
+#calc #recipeIngredientInputs .ingredient-entry{padding:13px 14px 15px;border:1px solid var(--line);border-radius:15px;background:var(--panel)}
+#calc #recipeIngredientInputs .ingredient-entry label{margin-top:0}
+#calc #gradePicker:not([hidden]){margin-top:10px;padding:14px 15px;border:1px solid var(--line);border-radius:15px;background:var(--panel)}
+#calc #gradePicker .grade-options{gap:8px}
+#calc #gradePicker .grade-option{border-radius:12px;min-height:60px}
+#calc #recipeIngredients{line-height:1.75}
+#calc #bulkCount,#calc #resultDigits{max-width:510px;height:49px;border-radius:14px;padding-inline:14px}
+#calc .advanced-settings{max-width:680px;margin:27px 0 26px;border:1px solid var(--line);border-radius:17px;box-shadow:none;background:var(--panel)}
+#calc .advanced-settings>summary{background:var(--ui-warm);padding:18px 19px}
+#calc .advanced-settings-icon{background:var(--ui-surface);border:0;border-radius:13px;width:42px;height:42px;flex-basis:42px}
+#calc .advanced-settings-state{background:var(--ui-surface);border-color:var(--line);font-size:12px}
+#calc>.card:first-of-type>button#calculate{min-height:52px;min-width:230px;border-radius:14px;margin-top:6px;padding:13px 25px;font-size:15px;background:var(--accent);box-shadow:0 6px 17px rgba(159,110,37,.11);border-color:transparent}
+#calc>.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
+#calc>.grid>.card{min-width:0;margin:0;padding:21px 20px;background:var(--ui-surface);border-radius:18px;box-shadow:var(--ui-shadow)}
+#calc>.grid>.card>.muted:first-child{font-size:12px;font-weight:700;margin-bottom:9px}
+#calc>.grid>.card .stat{font-size:clamp(21px,2.4vw,29px);font-weight:800;letter-spacing:-.05em;overflow-wrap:anywhere}
+#calc>.grid>.card:nth-child(3){background:var(--ui-warm);border-color:var(--accent)}
+#calc>.grid>.card:nth-child(3) .stat{color:var(--text)}
+#calc>.grid>.card:nth-child(3) .muted.small{font-size:11px;line-height:1.6}
+#calc>.grid>.card:nth-child(3) .stat::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--accent);margin-right:8px;vertical-align:4px}
+#bulkResult{border-radius:19px}
+#calc .hf-help-button{box-shadow:none}
+section:not(#calc)>.card{padding:clamp(20px,2.8vw,30px);background:var(--ui-surface)}
+@media(max-width:760px){
+ #calc>.grid{grid-template-columns:1fr 1fr}
+ #calc>.grid>.card:last-child{grid-column:1/-1}
+}
+@media(max-width:600px){
+ main{margin-top:19px}
+ .tabs{gap:5px;margin-bottom:16px}
+ .tab{padding:9px 11px;font-size:12px}
+ #calc>.card:first-of-type{padding:19px 16px}
+ #calc>.card:first-of-type>h2{margin-bottom:21px}
+ #calc .recipe-entry-row #confirmRecipe{width:100%!important}
+ #calc .recipe-entry-row{max-width:100%}
+ #calc .recipe-entry-row>.recipe-picker{max-width:100%}
+ #calc #recipeIngredientInputs .ingredient-entry{padding:11px}
+ #calc #gradePicker .grade-options{gap:4px}
+ #calc>.grid{gap:10px}
+ #calc>.grid>.card{padding:15px 13px}
+ #calc>.grid>.card .stat{font-size:21px}
+ #calc>.card:first-of-type>button#calculate{width:100%;min-width:0}
+ #calc .advanced-settings>summary{padding:14px 12px}
+}
+
+
+/* Calculation history: lightweight cards with readable expandable snapshots. */
+.hf-history-panel{max-width:100%;background:var(--ui-surface)}
+.hf-history-header{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;margin-bottom:19px}
+.hf-history-header h2{margin:0 0 6px;font-size:22px}
+.hf-history-header p{margin:0;max-width:650px;line-height:1.7}
+#hfHistoryClear{flex:0 0 auto;background:transparent;border-color:var(--line);font-size:12px;color:var(--muted);white-space:nowrap}
+.hf-history-list{display:grid;gap:12px}
+.hf-history-item{padding:17px 19px;border-radius:17px;border:1px solid var(--line);background:var(--panel)}
+.hf-history-top{display:flex;justify-content:space-between;align-items:flex-start;gap:15px}
+.hf-history-recipe{font-size:16px;font-weight:800;line-height:1.45;color:var(--text)}
+.hf-history-date{color:var(--muted);font-size:12px;margin-top:3px}
+.hf-history-profit{font-size:20px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums;text-align:right;overflow-wrap:anywhere}
+.hf-history-profit-label{font-size:11px;color:var(--muted);font-weight:600;text-align:right}
+.hf-history-meta{color:var(--muted);font-size:12px;margin-top:10px}
+.hf-history-actions{display:flex;gap:9px;align-items:center;margin-top:13px}
+.hf-history-detail{flex:1;min-width:0}
+.hf-history-detail summary{display:inline-flex;gap:6px;align-items:center;cursor:pointer;padding:7px 11px;border-radius:10px;background:var(--input);border:1px solid var(--line);font-size:12px;font-weight:700}
+.hf-history-detail[open] summary{background:var(--ui-warm)}
+.hf-history-detail-content{display:grid;gap:9px;margin-top:14px;padding:13px 14px;border-radius:12px;background:var(--ui-surface);border:1px solid var(--line)}
+.hf-history-detail-row{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;font-size:12px}
+.hf-history-detail-row>span:first-child{color:var(--muted);flex:0 0 110px}
+.hf-history-detail-row>span:last-child{text-align:right;overflow-wrap:anywhere;white-space:pre-wrap}
+.hf-history-delete{font-size:12px;padding:8px 12px;background:transparent;color:var(--muted);border-color:var(--line)}
+.hf-history-empty{text-align:center;padding:38px 18px;border:1px dashed var(--line);border-radius:16px;color:var(--muted)}
+@media(max-width:600px){.hf-history-header{gap:10px}.hf-history-item{padding:14px}.hf-history-profit{font-size:17px}.hf-history-detail-row>span:first-child{flex-basis:90px}.hf-history-header h2{font-size:20px}}
+
+
+/* Recipe comparison: clear two/three-column cards sourced only from saved calculations. */
+.hf-compare-panel{background:var(--ui-surface)}
+.hf-compare-heading{display:flex;align-items:start;justify-content:space-between;gap:14px;margin-bottom:20px}
+.hf-compare-heading h2{font-size:22px;margin:0 0 7px}
+.hf-compare-heading p{margin:0;max-width:650px}
+#hfCompareClear{white-space:nowrap;font-size:12px;background:transparent;color:var(--muted)}
+.hf-compare-choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.hf-compare-slot{min-width:0}
+.hf-compare-slot label{font-weight:700;margin:0 0 7px}
+.hf-compare-slot select{min-width:0;max-width:100%;height:48px;border-radius:13px}
+.hf-compare-selection{min-height:34px;font-size:12px;color:var(--muted);margin:13px 0 4px}
+.hf-compare-results{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin-top:14px}
+.hf-compare-card{min-width:0;border:1px solid var(--line);background:var(--panel);border-radius:18px;padding:18px;overflow-wrap:anywhere}
+.hf-compare-card.hf-compare-best{border-color:var(--accent);background:var(--ui-warm);box-shadow:0 4px 16px rgba(152,107,40,.055)}
+.hf-compare-rank{font-size:11px;font-weight:800;color:var(--muted);margin-bottom:9px}
+.hf-compare-best .hf-compare-rank{color:var(--text)}
+.hf-compare-name{font-size:17px;font-weight:800;line-height:1.4}
+.hf-compare-datetime{font-size:11px;color:var(--muted);margin-top:4px}
+.hf-compare-key{font-size:12px;color:var(--muted);margin:16px 0 4px}
+.hf-compare-value{font-size:clamp(20px,2.8vw,26px);font-weight:800;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.hf-compare-extra{padding-top:12px;margin-top:13px;border-top:1px solid var(--line);font-size:12px;line-height:1.8}
+.hf-compare-extra>div{display:flex;justify-content:space-between;gap:9px}
+.hf-compare-extra span:first-child{color:var(--muted)}
+.hf-compare-extra span:last-child{text-align:right;overflow-wrap:anywhere}
+.hf-compare-empty{grid-column:1/-1;padding:30px 18px;border:1px dashed var(--line);border-radius:15px;background:var(--panel);text-align:center;color:var(--muted);font-size:13px}
+.hf-compare-footnote{margin:19px 0 0;line-height:1.8}
+@media(max-width:780px){.hf-compare-results{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:540px){.hf-compare-heading h2{font-size:20px}.hf-compare-results{grid-template-columns:1fr}.hf-compare-heading{flex-wrap:wrap}.hf-compare-card{padding:16px}}
+
+
+/* Separate core tools (left) from two individual information tabs (right). */
+.tabs{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.hf-tab-primary,.hf-tab-secondary{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.hf-tab-primary{min-width:0}
+.hf-tab-secondary{margin-left:auto;justify-content:flex-end;min-width:0}
+.hf-tab-secondary>.tab{white-space:nowrap}
+@media(max-width:780px){
+ .tabs{column-gap:12px;row-gap:10px}
+ .hf-tab-primary{flex:1 1 100%}
+ .hf-tab-secondary{margin-left:auto;flex:0 1 auto}
+}
+@media(max-width:420px){
+ .hf-tab-primary,.hf-tab-secondary{gap:3px}
+ .hf-tab-primary>.tab,.hf-tab-secondary>.tab{padding:9px 9px;font-size:12px}
+}
+
+
+/* Creator avatar: brighten the existing photo and give it a lively, warm frame. */
+.creator-discord{background:var(--ui-warm);border:1px solid var(--line);padding:6px 10px;border-radius:16px;gap:10px;transition:background .15s ease,border-color .15s ease}
+.creator-discord img{flex:0 0 34px;width:34px;height:34px;object-fit:cover;border-radius:50%;background:#fff6d9;border:2px solid #fff7e8;box-shadow:0 0 0 2px #edc975,0 3px 9px rgba(128,91,32,.13);filter:brightness(1.17) contrast(1.06) saturate(1.14)}
+.creator-discord b{color:var(--text)}
+.creator-discord:hover{background:var(--panel);border-color:var(--accent)}
+[data-theme="dark"] .creator-discord{background:var(--panel)}
+[data-theme="dark"] .creator-discord img{border-color:#4b3a28;box-shadow:0 0 0 2px #caa45f,0 3px 10px rgba(0,0,0,.24);filter:brightness(1.15) contrast(1.04)}
+@media(max-width:520px){.creator-discord{padding:5px 8px;gap:8px}.creator-discord img{width:32px;height:32px;flex-basis:32px}}
+
+
+/* In-game inspired cooking skill map; existing point and prerequisite rules unchanged. */
+.hf-skill-switch{display:flex;gap:8px;margin:18px 0 13px;flex-wrap:wrap}
+.hf-skill-switch button{flex:1;min-width:125px;border-radius:13px;padding:11px 12px;background:var(--panel);font-weight:700}
+.hf-skill-switch button[data-current="true"]{background:var(--ui-warm);border-color:var(--accent);box-shadow:inset 0 -3px 0 var(--accent)}
+.hf-skill-layout{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:18px;align-items:start}
+.hf-skill-map{background:var(--ui-surface);border:1px solid var(--line);border-radius:22px;padding:22px 13px 25px;min-height:620px;box-shadow:var(--soft-shadow)}
+.hf-skill-track{--path:#d6a954;display:flex;flex-direction:column;align-items:center;gap:0}
+.hf-skill-track[data-path="b"]{--path:#72a8d5}
+.hf-skill-track[data-path="c"]{--path:#84b769}
+.hf-skill-stage{width:100%;display:grid;grid-template-columns:37px minmax(0,1fr);align-items:center;gap:6px}
+.hf-skill-level{font-size:14px;font-weight:800;color:var(--muted);text-align:center}
+.hf-skill-stage-nodes{display:flex;align-items:center;justify-content:center;gap:27px;min-height:62px}
+.hf-skill-node{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:68px;height:67px;padding:6px 3px;border:2px solid var(--line);border-radius:14px;background:#e9e6df;color:#79766e;filter:grayscale(.95);box-shadow:none;transition:transform .15s ease,box-shadow .15s ease}
+.hf-skill-node:hover{transform:translateY(-2px)}
+.hf-skill-node[data-state="learned"]{background:var(--ui-warm);border-color:var(--path);filter:none;color:var(--text);box-shadow:0 0 0 2px color-mix(in srgb,var(--path),transparent 72%)}
+.hf-skill-node[data-state="available"]{background:var(--panel);filter:grayscale(.55);color:var(--text)}
+.hf-skill-node[data-selected="true"]{outline:3px solid var(--text);outline-offset:3px}
+.hf-skill-node .hf-skill-emoji{font-size:25px;line-height:1.1}
+.hf-skill-node .hf-skill-mini{font-size:10px;font-weight:800;line-height:1}
+.hf-skill-stage-connector{height:25px;display:flex;justify-content:center;align-items:center;margin-left:37px;position:relative}
+.hf-skill-stage-connector::after{content:"";height:100%;width:3px;background:var(--line);border-radius:9px}
+.hf-skill-stage-connector[data-linked="true"]::after{background:var(--path)}
+.hf-skill-stage-connector[data-split="true"]::before{content:"";position:absolute;top:0;left:calc(50% - 27px);right:calc(50% - 27px);height:3px;background:var(--line)}
+.hf-skill-stage-connector[data-linked="true"][data-split="true"]::before{background:var(--path)}
+.hf-skill-detail{position:sticky;top:14px;margin:0!important;min-height:340px;background:var(--ui-surface)!important}
+.hf-skill-detail h3{font-size:19px;margin:6px 0}
+.hf-skill-detail-icon{font-size:35px;display:grid;place-items:center;width:65px;height:65px;border:2px solid var(--accent);border-radius:15px;background:var(--ui-warm)}
+.hf-skill-detail-top{display:flex;gap:14px;align-items:center;margin-bottom:18px}
+.hf-skill-detail-path{font-size:12px;color:var(--muted)}
+.hf-skill-detail-description{padding:16px 0;border-block:1px solid var(--line);line-height:1.8}
+.hf-skill-detail-state{margin:15px 0;font-size:13px;color:var(--muted)}
+.hf-skill-detail-actions{display:flex;align-items:center;justify-content:center;gap:20px;padding:12px;background:var(--panel);border-radius:13px}
+.hf-skill-detail-actions button{height:41px;width:45px;font-size:22px;font-weight:700}
+.hf-skill-detail-actions strong{font-size:18px;min-width:52px;text-align:center}
+.hf-skill-node-label{text-align:center;font-size:10px;line-height:1.3;max-width:100px;overflow-wrap:anywhere}
+.hf-skill-stage-cell{display:flex;align-items:center;flex-direction:column;gap:3px;width:96px}
+@media(max-width:780px){.hf-skill-layout{grid-template-columns:1fr}.hf-skill-detail{position:static}.hf-skill-map{min-height:0}}
+@media(max-width:440px){.hf-skill-map{padding:16px 7px}.hf-skill-stage-nodes{gap:12px}.hf-skill-stage-cell{width:88px}.hf-skill-switch button{min-width:90px;font-size:12px;padding:9px 6px}}
+@media(prefers-reduced-motion:reduce){.hf-skill-node{transition:none}}
+
+
+/* Pixel icons cropped from the player's own in-game screenshots (24×24 source). */
+.hf-skill-icon-pixel{display:inline-block;flex:0 0 auto;width:40px;height:40px;background-image:url("data:image/webp;base64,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");background-repeat:no-repeat;background-size:320px 240px;border-radius:8px;image-rendering:pixelated}
+.hf-skill-detail-icon .hf-skill-icon-pixel{width:40px;height:40px}
+.hf-skill-node[data-state="learned"] .hf-skill-icon-pixel{filter:none}
+.hf-skill-node:not([data-state="learned"]) .hf-skill-icon-pixel{filter:grayscale(1) saturate(.3)}
+
+/* Current skill effects: calm, easy-to-scan benefit summaries. */
+.hf-skill-summary>h2{margin-bottom:9px}
+.hf-skill-summary>.muted{line-height:1.75;margin:0 0 17px}
+#skillEffects{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.hf-skill-effect-group{padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:var(--panel)}
+.hf-skill-effect-group h3{font-size:14px;margin:0 0 9px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.hf-skill-effect-row{display:flex;gap:11px;align-items:flex-start;padding:11px 0}
+.hf-skill-effect-row+.hf-skill-effect-row{border-top:1px solid var(--line)}
+.hf-skill-effect-marker{display:grid;place-items:center;border-radius:50%;background:var(--accent);color:#43351d;width:22px;height:22px;flex:0 0 22px;font-size:12px;font-weight:800}
+.hf-skill-effect-body{flex:1;min-width:0}
+.hf-skill-effect-top{display:flex;justify-content:space-between;align-items:center;gap:9px}
+.hf-skill-effect-top strong{font-size:13px}
+.hf-skill-effect-points{font-size:11px;color:var(--muted);white-space:nowrap}
+.hf-skill-effect-body p{font-size:13px;margin:5px 0 0;line-height:1.7;color:var(--text)}
+.hf-skill-effects-empty{grid-column:1/-1;text-align:center;background:var(--panel);padding:25px 14px;border:1px dashed var(--line);border-radius:15px;color:var(--muted);font-size:13px}
+
+
+/* Make prerequisite steps discoverable instead of silently disabling a skill. */
+.hf-skill-prereq-jump{display:block;margin:12px auto 0;width:100%;padding:10px 14px;background:var(--ui-warm);border:1px solid var(--accent);color:var(--text);border-radius:11px;font-size:13px;font-weight:700}
+.hf-skill-detail-state{line-height:1.7}
+.hf-skill-detail-actions button[disabled]{opacity:.4;cursor:not-allowed}
+
+/* Total overview sits immediately above the three detailed path columns. */
+.hf-total-summary{background:var(--ui-warm);border:1px solid var(--line);border-radius:18px;padding:18px 19px;margin:15px 0 19px}
+.hf-total-summary-header{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:13px}
+.hf-total-summary-header strong{font-size:16px}
+.hf-total-summary-header>span{font-weight:750;font-size:12px;padding:6px 10px;background:var(--ui-surface);border-radius:999px;border:1px solid var(--line);font-variant-numeric:tabular-nums}
+.hf-total-summary-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.hf-total-summary-path{min-width:0;padding:12px 13px;border:1px solid var(--line);border-radius:13px;background:var(--ui-surface)}
+.hf-total-summary-path-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.hf-total-summary-path-head strong{font-size:13px;white-space:nowrap}
+.hf-total-summary-path-head span{font-size:11px;color:var(--muted);white-space:nowrap}
+.hf-total-summary-effects{margin-top:10px;display:grid;gap:7px}
+.hf-total-summary-effects p{font-size:12px;line-height:1.65;margin:0;overflow-wrap:anywhere}
+.hf-total-summary-effects .hf-total-summary-more,.hf-total-summary-empty{font-size:11px;color:var(--muted);line-height:1.6;margin:9px 0 0}
+.hf-total-summary-note{font-size:11px;color:var(--muted);margin:13px 0 0;line-height:1.7}
+@media(max-width:800px){.hf-total-summary-grid{grid-template-columns:1fr}.hf-total-summary{padding:14px}.hf-total-summary-path{padding:12px}}
+
+
+/* Combined skill bonus dashboard, rather than a repeated list of selected skills. */
+.hf-total-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.hf-total-metric{min-width:0;background:var(--ui-surface);border:1px solid var(--line);border-radius:14px;padding:13px 14px;display:flex;flex-direction:column;gap:5px}
+.hf-total-metric-name{font-size:12px;font-weight:750;color:var(--muted)}
+.hf-total-metric-value{font-size:clamp(21px,2.4vw,27px);line-height:1.25;letter-spacing:-.045em;font-variant-numeric:tabular-nums;color:var(--text)}
+.hf-total-metric-note{font-size:11px;line-height:1.6;color:var(--muted)}
+.hf-total-conditional{margin-top:12px;background:var(--ui-surface);border:1px solid var(--line);border-radius:13px;padding:13px 15px}
+.hf-total-conditional>strong{font-size:13px}
+.hf-total-conditional ul{margin:9px 0 0;padding-left:20px;display:grid;gap:5px}
+.hf-total-conditional li{font-size:12px;line-height:1.65;color:var(--text)}
+@media(max-width:650px){.hf-total-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:380px){.hf-total-metrics{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <header><div><h1>🍳 하이퍼팜 요리연구소</h1><p>토찌 판매 기준 요리 재료비 · 수익 계산기</p></div><div class="header-actions"><details id="hfPraiseDetails" style="position:relative;display:inline-block"><summary aria-label="김오리에게 칭찬하기" style="list-style:none;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:5px;border:1px solid #b6a15d;border-radius:9px;padding:7px 10px;font-size:12px;font-weight:700;color:var(--text);white-space:nowrap">💛 칭찬하기</summary><div style="position:absolute;right:0;top:calc(100% + 10px);width:min(350px,90vw);height:370px;z-index:100;background:#292823;border:1px solid #84734c;border-radius:12px;box-shadow:0 10px 28px #0005;overflow:hidden"><iframe id="hfPraiseFrame" onload="if(!window.hfPraiseCloseBound){window.hfPraiseCloseBound=true;window.addEventListener('message',function(e){const f=document.getElementById('hfPraiseFrame');if(e.origin==='https://hyperfarm-praise-relay.vercel.app'&&f&&e.source===f.contentWindow&&e.data==='hf-praise-sent'){document.getElementById('hfPraiseDetails').open=false;f.src=f.src}})}" title="김오리에게 칭찬 보내기" src="https://hyperfarm-praise-relay.vercel.app/api/praise" loading="lazy" referrerpolicy="no-referrer" style="width:100%;height:100%;border:0" ></iframe></div></details><label for="hfCursorSelect" style="font-size:12px;font-weight:700;white-space:nowrap">커서</label><select id="hfCursorSelect" aria-label="마우스 커서 선택" title="마우스 커서 선택"><option value="off">OFF</option><option value="goose">🪿</option><option value="chick">🐤</option></select><a class="creator-discord" href="https://discord.com/users/343281403259256832" target="_blank" rel="noopener noreferrer" aria-label="제작자 김오리 디스코드 프로필 열기"><img src="data:image/webp;base64,UklGRi4DAABXRUJQVlA4ICIDAADQDwCdASowADAAPqlGmUmmI6IhKq1QwBUJaQDSs38/2LwX8SvqaOn2e4E74PvXyQf4DfDOLf1niP0lONz0Ts8L077BX6377c3E38QxdUDVv85QghFp7kqG++6kZ33FEoHK6xxpZvnmrXESLEVVu7D8MRBynhUKXy02n6s8XwuOjflVtQ/JaxAA/v6Htkd4mj6VwNJ/n29i4gURZv4Bf8iGsqx9Ee7UJffxuPsn5XpZ7b30OX+RAbRyjG0ei9d9XHJ78FKO//n3CNojeJB92FT1qOXnT7dK8VjfOI6tb7fQPwKn8+vzdUEt8hPlsy1Tb86dWCT2yoAYpiGXy8n8I5LM/iXwJyTcPFrN7Ez3V0zamsb45az5ZZ6j8H3tMizrq7ABWOtqu9hK2xSz2KlO3DxKoC5v00Y2rhi/Cz5hA+apFLYi1Z4uftQ3Oud0yNcwmupX+JMog6ur8Wl+VZu1uU1aK7SFz8lQdxJtDuxUhtn4In/IX2xrBphbrEieT7ZS5msaHgLE2HZtlK9nT0tyyxC2FVomEejAgeO2AONtdUgqMXluXkl4f3lUjoHdrxoceCaggdExi+QI4KSwgGICRZkMYszuV0/4LTdS27vRtW6vB0Ij7O0pfNyUjEO4AHqdw+LDuT/xpa9ejls+igunCNP+HkYjrHSbq0Q6ml/tQA9mH+IwKJeJllzca6WzRcc2TUYKlq9z5C3Z80i/IuFnHjbh+hlihViB1u5vKhHAs8plOT5aTu8E+GY+fq1uaEWnQq1k7rDTQ74LB5hqxxSYLW1nntJA+1Vow5rcnLtrVZVs7R6EEHEQtIiPUkURG2Fr9Fxu4Kid+1w6OG2QibPgfLAWrp73D12mcK4/nR/FjgTM6a1c9kDbAwuNcEbkAi53KNqSe5dqJbkOkeplPaQDj1yjsZH4QBtplsi38zTAXeXeSumFtGsmoavK55HuDIL37bkIY6+X6E77/I/9k6JVXEWrkarK6crXH6PubtCFbWTjgZKWIhxXeZSWUBYHncdaDvFQwXtITl68fZvejFXe4VerCaq3HaQgNAgrjzWAli4AAAAA" alt="" width="32" height="32"><span><b>김오리</b><small>Discord · 제작자</small></span></a><button id="themeBtn">🌙 다크 모드</button></div></header>
 <main>
 <div class="tabs">
-<button class="tab active" data-tab="calc">수익 계산</button><button class="tab" data-tab="skills">스킬 포인트</button><button class="tab" data-tab="updates" id="updatesTab">업데이트 내용</button><button class="tab" data-tab="guide">이용 방법</button>
+<div class="hf-tab-primary"><button class="tab active" data-tab="calc">🍳 수익 계산</button><button class="tab" data-tab="skills">🌱 스킬 포인트</button><button class="tab" data-tab="history">🕘 계산 기록</button><button class="tab" data-tab="compare">⚖️ 요리 비교</button></div>
+<div class="hf-tab-secondary"><button class="tab" data-tab="updates" id="updatesTab">🔔 업데이트 내용</button><button class="tab" data-tab="guide">📖 이용 방법</button></div>
 </div>
 <section id="calc" class="active">
 <div class="card"><h2>요리 수익 계산</h2><div class="grid">
@@ -106,15 +507,52 @@ html.hf-cursor-chick input:not([type="checkbox"]):not([type="radio"]):not([type=
 <div class="grid"><div class="card"><div class="muted">총 재료비</div><div class="stat" id="costTotal">0원</div></div><div class="card"><div class="muted">토찌 판매 예상액</div><div class="stat" id="revenueTotal">0원</div></div><div class="card"><div class="muted">예상 순이익</div><div class="stat" id="profitTotal">0원</div><div id="roi" class="muted small"></div><div class="muted small" style="margin-top:8px">※ 예상 순이익은 스킬 효과와 재료 절약 확률 등을 반영한 기댓값으로, 소수점이 포함될 수 있습니다.</div></div></div>
 <div class="card" id="bulkResult" hidden style="margin-top:12px"><h2>대량 조리 예상 결과</h2><div id="bulkDetails"></div><p class="muted small">※ 동일한 요리를 연속 조리하며 입력한 별등급·버프·기력 상태가 유지된다고 가정한 기댓값입니다. 실제 소모량과 생산량은 달라질 수 있습니다.</p></div><p class="muted small">※ 공식 요리 도감의 레시피 80개를 불러왔습니다. 가격이 확인되지 않은 재료는 가격 입력 필요로 표시되며, 가격 입력 전에는 순이익을 확정하지 않습니다.</p>
 </section>
+<section id="history">
+ <div class="card hf-history-panel">
+  <div class="hf-history-header"><div><h2>🕘 계산 기록</h2><p class="muted small">직접 계산한 결과를 이 브라우저에 최대 30개까지 보관해요. 기록은 다른 기기와 동기화되지 않습니다.</p></div><button id="hfHistoryClear" type="button">전체 삭제</button></div>
+  <div id="hfHistoryList" class="hf-history-list" aria-live="polite"></div>
+ </div>
+</section>
+<section id="compare">
+ <div class="card hf-compare-panel">
+  <div class="hf-compare-heading">
+   <div><h2>⚖️ 요리 비교</h2><p class="muted small">저장된 계산 기록에서 2~3개를 선택해 비교해요. 조리 횟수가 다를 수 있으므로 1회당 예상 순이익을 기준으로 순위를 표시합니다.</p></div>
+   <button type="button" id="hfCompareClear">선택 초기화</button>
+  </div>
+  <div id="hfCompareChoices" class="hf-compare-choices"></div>
+  <div id="hfCompareSelection" class="hf-compare-selection" aria-live="polite"></div>
+  <div id="hfCompareResults" class="hf-compare-results" aria-live="polite"></div>
+  <p class="muted small hf-compare-footnote">※ 저장 당시의 재료 가격·등급·스킬·버프를 사용한 계산 결과입니다. 이 메뉴에서 다시 계산하지 않으며, 다른 조건으로 계산한 기록은 직접 비교할 때 주의하세요. 전체 순이익은 각 기록의 실제 조리 횟수를 기준으로 표시합니다.</p>
+ </div>
+</section>
 <section id="ingredients"><div class="card"><h2>재료 가격 관리</h2><p class="muted small">플레이어 거래 재료는 시세를 직접 입력하고, NPC 구매 재료도 가격을 추가·수정·삭제할 수 있습니다.</p>
 <div class="row"><div><label>재료 이름</label><input id="ingName" placeholder="예: 밀가루"></div><div><label>구매 유형</label><select id="ingType"><option value="player">플레이어 거래/채집</option><option value="npc">NPC 구매</option></select></div><div><label>개당 가격</label><input id="ingPrice" type="number" min="0" placeholder="0"></div><button class="primary" id="addIng">재료 추가</button></div></div>
 <div class="card"><table><thead><tr><th>재료</th><th>구분</th><th>가격</th><th>관리</th></tr></thead><tbody id="ingredientRows"></tbody></table></div></section>
 <section id="recipes"><div class="card"><h2>레시피 관리</h2><div class="row"><div class="recipe-picker"><label>레시피 이름</label><input id="recipeName" placeholder="요리 이름" autocomplete="off"><div id="manageRecipeDropdown" class="recipe-dropdown" hidden></div></div><div><label>토찌 판매 단가</label><input id="recipeSale" type="number" min="0" placeholder="0"></div><button class="primary" id="addRecipe">레시피 추가</button></div><p class="muted small">공식 요리 도감 80개가 기본 등록되어 있습니다. 직접 추가한 레시피도 함께 관리할 수 있습니다.</p></div><div id="recipeRows"></div></section>
-<section id="skills"><div class="card"><h2>요리 스킬트리</h2><b id="spentPoints">0 / 30 포인트</b> <button id="resetSkillTree">전체 초기화</button><p class="muted small">공식 도감 기준 3개 경로 · 각 경로 20단계. 앞 단계를 모두 채워야 다음 단계가 열리고, 선택지가 여러 개인 단계는 하나만 선택할 수 있어요.</p></div><div class="skill-paths" id="skillPaths"></div><div class="card"><h2>선택한 스킬</h2><div id="skillEffects" class="muted small"></div><p class="skill-note">선택 상태와 포인트는 이 브라우저에 저장됩니다. 스킬 효과를 수익 계산에 적용하는 기능은 실제 계산식이 필요한 항목을 별도로 연결해야 합니다.</p></div></section>
+<section id="skills"><div class="card"><h2>요리 스킬트리</h2><b id="spentPoints">0 / 30 포인트</b> <button id="resetSkillTree">전체 초기화</button><p class="muted small">공식 도감 기준 3개 경로 · 각 경로 20단계. 앞 단계를 모두 채워야 다음 단계가 열리고, 선택지가 여러 개인 단계는 하나만 선택할 수 있어요.</p></div><div class="hf-skill-switch" id="hfSkillSwitch" role="group" aria-label="요리 스킬트리 경로"></div><div class="hf-skill-layout"><div class="hf-skill-map" id="skillPaths"></div><aside class="hf-skill-detail card" id="hfSkillDetail" aria-live="polite"></aside></div><div class="card hf-skill-summary"><h2>✨ 적용 중인 스킬 효과</h2><p class="muted small">찍은 스킬의 현재 포인트 기준 효과를 경로별로 정리했어요. 스킬에 따라 적용 조건이 다르며, 버프 지속시간 등 일부 효과는 수익 계산 결과에 직접 표시되지 않을 수 있어요.</p><div class="hf-total-summary" id="hfTotalSkillSummary" aria-live="polite"></div><div id="skillEffects" aria-live="polite"></div><p class="skill-note">선택한 스킬과 포인트는 이 브라우저에 저장됩니다. 게임 내 확률과 실제 결과는 다를 수 있습니다.</p></div></section>
 <section id="guide"><div class="card"><h2>처음 이용하시나요?</h2><p>아래 순서대로 입력하면 요리 한 번당 예상 수익을 확인할 수 있습니다.</p><ol style="padding-left:24px;line-height:1.8"><li><b>스킬 포인트 설정</b><p>스킬 포인트 탭에서 게임 내 자신의 요리 스킬트리와 동일하게 설정한 뒤 수익 계산 탭으로 돌아오세요.</p></li><li><b>버프 및 조리 상태 설정</b><p>적용 중인 펫·도감 버프를 입력하고, 등대의 축복이나 기력 소진 상태에 해당하는 경우에만 체크하세요. 해당하는 스킬의 추가 입력 항목도 실제 상태에 맞게 설정하세요.</p></li><li><b>요리 선택</b><p>수익 계산 탭에서 요리 이름을 입력하거나 목록에서 선택한 뒤 확인 버튼을 누르세요.</p></li><li><b>재료 가격과 별등급 입력</b><p>재료 한 개당 실제 거래 가격과 사용할 재료의 별등급을 선택하세요. 가격 적용 버튼을 누르면 계산에 반영됩니다. 고정에 체크하면 단가가 자동 저장 및 적용됩니다. NPC 고정 가격 재료는 자동으로 표시됩니다.</p></li><li><b>수익 계산 및 결과 확인</b><p>수익 계산하기 버튼을 눌러 예상 재료비, 판매 수익, 순수익, 별등급별 확률을 확인하세요. 실제 결과는 확률에 따라 달라질 수 있습니다.</p></li></ol><button type="button" class="primary" id="guideStart">수익 계산 시작하기</button></div><div class="card"><h2>자주 묻는 질문</h2><p><b>다른 요리는 어떻게 계산하나요?</b><br>요리 목록을 다시 열어 다른 요리를 선택하고 확인을 누르세요.</p><p><b>가격은 매번 입력해야 하나요?</b><br>재료 가격 고정 기능을 이용하면 같은 브라우저에서 다시 사용할 수 있습니다.</p><p><b>오류나 불편한 점이 있나요?</b><br>제작자 김오리에게 디스코드로 제보해 주세요.</p></div></section><section id="updates"><div class="card"><h2>업데이트 내용</h2><div id="publishedUpdates" class="muted">등록된 업데이트 공지가 없습니다.</div></div></section><aside style="margin:12px 0;padding:12px;border:1px solid var(--line);border-radius:10px;font-size:13px"><b>최신 요리 패치 임시 반영</b><div>요리 몫 690골드, 소진 조리 배율 0.21, 50골드 단위 반올림 적용. 공식 도감 갱신 전까지 일부 재료 가치 및 요리 판매가는 기존 자료를 기반으로 한 예상 수치입니다.</div></aside><aside aria-label="이용 시 주의사항" style="margin:24px 0 12px;padding:16px;border:1px solid var(--line);border-radius:12px;font-size:13px;line-height:1.7"><b>⚠️ 이용 시 주의사항</b><ul style="margin:8px 0 0;padding-left:20px"><li>본 사이트는 하이퍼팜의 공식 사이트가 아닌 개인 제작 요리 수익 계산기입니다.</li><li>계산 결과는 확률에 따른 기댓값으로, 실제 요리 결과 및 수익과 차이가 발생할 수 있습니다.</li><li>재료의 시장 거래 가격은 직접 입력해야 하며, 시세 변동에 따라 수익이 달라질 수 있습니다.</li><li>일부 스킬 및 버프 효과의 계산 결과에는 오차가 있을 수 있습니다.</li><li>재료 단가, 스킬트리 등의 개인 설정은 사용 중인 브라우저에 저장되며, 브라우저 데이터 삭제 시 초기화될 수 있습니다.</li><li>게임 업데이트에 따라 실제 판매 가격 및 요리 시스템과 차이가 발생할 수 있습니다.</li><li>계산 오류나 잘못된 정보가 있다면 제작자 김오리에게 제보 부탁드립니다.</li></ul></aside></main><footer>HyperFarm 요리연구소 · 데이터는 현재 사용 중인 브라우저에 저장됩니다. · <a href="https://hyperf.kr/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;text-underline-offset:2px;">출처: 하이퍼팜 공식 사이트</a></footer>
 <script>
 const $=id=>document.getElementById(id), won=n=>Number(n).toLocaleString('ko-KR',{maximumFractionDigits:resultDigits})+'원';
 let resultDigits=0;try{const v=localStorage.getItem('hf-result-digits');if(['0','2','10'].includes(v))resultDigits=Number(v)}catch(e){}
+
+/* Convert ordinary field hints into accessible ? popovers without hiding warnings. */
+let hfHelpSerial=0;
+function hfMakeHelp(hint,label){
+ if(!hint||!label||!hint.isConnected||!label.isConnected)return;
+ const description=hint.textContent.trim();
+ if(!description||label.closest('.hf-help-heading'))return;
+ let heading;
+ if(label.tagName==='SUMMARY'){heading=label;heading.classList.add('hf-help-heading')}
+ else{heading=document.createElement('div');heading.className='hf-help-heading';label.parentNode.insertBefore(heading,label);heading.append(label)}
+ const control=document.createElement('span');control.className='hf-help-control';
+ const button=document.createElement('button');button.type='button';button.className='hf-help-button';button.textContent='?';button.setAttribute('aria-label',label.textContent.trim()+' 설명 보기');button.setAttribute('aria-expanded','false');
+ const popup=document.createElement('span');popup.className='hf-help-popup';popup.hidden=true;popup.id='hf-help-'+(++hfHelpSerial);popup.textContent=description;popup.setAttribute('role','note');button.setAttribute('aria-controls',popup.id);
+ control.append(button,popup);heading.append(control);hint.remove();
+ button.addEventListener('click',event=>{event.preventDefault();event.stopPropagation();const show=popup.hidden;document.querySelectorAll('.hf-help-popup:not([hidden])').forEach(other=>{other.hidden=true;other.parentElement.querySelector('.hf-help-button')?.setAttribute('aria-expanded','false')});popup.hidden=!show;button.setAttribute('aria-expanded',String(show))});
+}
+document.addEventListener('click',event=>{if(event.target.closest('.hf-help-control'))return;document.querySelectorAll('.hf-help-popup:not([hidden])').forEach(p=>{p.hidden=true;p.parentElement.querySelector('.hf-help-button')?.setAttribute('aria-expanded','false')})});
+document.addEventListener('keydown',event=>{if(event.key!=='Escape')return;document.querySelectorAll('.hf-help-popup:not([hidden])').forEach(p=>{p.hidden=true;p.parentElement.querySelector('.hf-help-button')?.setAttribute('aria-expanded','false');p.parentElement.querySelector('button')?.focus()})});
+
 // Cursor choice: off, goose or chick. Keep previous ON preference as chick.
 (function(){
  const select=document.getElementById('hfCursorSelect');
@@ -330,7 +768,7 @@ function renderOptionalCosts(r){
  const label=document.createElement('label');label.style.cssText='display:flex;align-items:center;gap:8px;color:var(--text);margin:6px 0';
  const check=document.createElement('input');check.type='checkbox';check.defaultChecked=true;check.checked=true;check.dataset.optionalNpc=name;check.style.cssText='appearance:auto;width:18px;height:18px;min-width:18px;margin:0;padding:0;accent-color:var(--accent)';
  label.append(check,document.createTextNode('재료비 포함'));options.append(label);
- const hint=document.createElement('div');hint.className='small muted';hint.textContent='직접 제작하거나 보유한 재료의 비용을 제외하려면 체크를 해제하세요.';options.append(hint);out.parentElement.append(options);
+ const hint=document.createElement('div');hint.className='small muted';hint.textContent='직접 제작하거나 보유한 재료의 비용을 제외하려면 체크를 해제하세요.';options.append(hint);out.parentElement.append(options);hfMakeHelp(hint,label);
  check.addEventListener('change',()=>{out.textContent=check.checked?'토찌 구매가: '+won(npcFixedPrices[name])+' / 개':'';});
  }
 }
@@ -370,7 +808,7 @@ function renderPricePins(){
  if(check.checked){input.value=pricePins[name];apply(pricePins[name])}
  check.onchange=()=>{if(check.checked){if(input.value.trim()===''||!Number.isFinite(Number(input.value))||Number(input.value)<0){check.checked=false;return}pricePins[name]=Number(input.value);apply(pricePins[name])}else{delete pricePins[name];input.value='';const item=data.ingredients.find(x=>x.name===name);if(item){item.price=0;item.priceNeedsEntry=true;save()}}persist()};
  input.oninput=()=>{if(check.checked&&input.value.trim()!==''&&Number.isFinite(Number(input.value))&&Number(input.value)>=0){pricePins[name]=Number(input.value);persist();apply(pricePins[name])}};
- label.append(check,document.createTextNode('재료 단가 고정'));const hint=document.createElement('div');hint.className='small muted';hint.textContent='고정 시 가격이 자동 저장 및 적용되며, 가격 적용 버튼을 따로 누르지 않아도 됩니다. 체크 해제 시 저장된 단가가 초기화됩니다.';label.append();const wrap=document.createElement('div');wrap.className='price-pin';label.classList.remove('price-pin');wrap.append(label,hint);input.after(wrap);
+ label.append(check,document.createTextNode('재료 단가 고정'));const hint=document.createElement('div');hint.className='small muted';hint.textContent='고정 시 가격이 자동 저장 및 적용되며, 가격 적용 버튼을 따로 누르지 않아도 됩니다. 체크 해제 시 저장된 단가가 초기화됩니다.';label.append();const wrap=document.createElement('div');wrap.className='price-pin';label.classList.remove('price-pin');wrap.append(label,hint);input.after(wrap);hfMakeHelp(hint,label);
  }
 }
 function externalCookBonus(kind){return ['Pet','Collection'].reduce((sum,source)=>sum+Math.max(0,Number($('cook'+source+kind)?.value)||0)/100,0)+($('cookLighthouseActive')?.checked&&['Star','Extra'].includes(kind)?.05:0)}
@@ -420,6 +858,154 @@ const bulkInput=document.createElement('div');bulkInput.style.margin='12px 0';bu
 const digitsBox=document.createElement('div');digitsBox.style.margin='10px 0';digitsBox.innerHTML='<label for="resultDigits">수익 계산 소수점 표시</label><select id="resultDigits"><option value="0">소수점 없이 표시</option><option value="2">소수점 최대 두 자리</option><option value="10">기존 정밀 표시</option></select><div class="small muted">표시만 반올림하며 실제 계산값은 유지됩니다. 확률 및 투자수익률은 기존 표시 방식을 유지합니다.</div>';$('calculate').before(digitsBox);$('resultDigits').value=String(resultDigits);$('resultDigits').onchange=()=>{resultDigits=Number($('resultDigits').value);try{localStorage.setItem('hf-result-digits',String(resultDigits))}catch(e){}if(confirmedSkillRecipe&&findRecipeByName()?.name===confirmedSkillRecipe)$('calculate').click()};
 $('calculate').onclick=()=>{let r=findRecipeByName();if(!r)return alert('공식 등록된 레시피 이름을 정확히 입력해 주세요.');if(confirmedSkillRecipe!==r.name)return alert('요리 이름 옆 확인 버튼을 먼저 눌러 주세요.');const n=Number($('bulkCount').value);$('bulkResult').hidden=true;if(!Number.isSafeInteger(n)||n<1||n>1000000)return alert('총 조리 횟수를 1~1,000,000 사이의 정수로 입력해 주세요.');showCookingGradeOdds(r);const excluded=new Set(Array.from(document.querySelectorAll('#recipeIngredientInputs input[data-optional-npc]:not(:checked)')).filter(x=>!x.closest('[hidden]')).map(x=>x.dataset.optionalNpc));const chargedItems=(r.items||[]).filter(x=>!excluded.has(x.name.trim()));let missing=chargedItems.filter(x=>{const v=data.ingredients.find(i=>i.name===x.name)||x;return v.priceNeedsEntry||!Number.isFinite(Number(v.price))}),cost=chargedItems.filter(x=>{const v=data.ingredients.find(i=>i.name===x.name)||x;return !v.priceNeedsEntry&&Number.isFinite(Number(v.price))}).reduce((sum,x)=>{const v=data.ingredients.find(i=>i.name===x.name)||x;return sum+Number(v.price)*x.qty},0),odds=cookingGradeOdds(r),sk=cookingSkillEffects(r),avgItem=cost/Math.max(1,r.items.length),eligible=(r.items||[]).filter(x=>ingredientOrigin(x.name)),prepCost=eligible.reduce((s,x)=>s+(excluded.has(x.name)?0:Number((data.ingredients.find(i=>i.name===x.name)||x).price)||0)*x.qty,0)/Math.max(1,eligible.length),successCost=(cost-prepCost*sk.prep)*(1-sk.save)*(1-sk.chain),failureCost=cost-(sk.refund?avgItem:0),expectedCost=odds.success*successCost+(1-odds.success)*failureCost,rev=odds.probs?odds.probs.reduce((sum,p,i)=>sum+p*Number(r.sale)*[0.3,1,2,6,40][i]*(1+sk.extra),0)+(1-odds.success)*50:null,profit=rev===null?null:rev-expectedCost;$('costTotal').textContent=won(cost)+(missing.length?' + 미입력 '+missing.length+'종':'');$('revenueTotal').textContent=rev===null?'공식 재료 가치 확인 필요':'';if(odds.probs){const names=['무별','빈별','은별','금별','이리듐'];odds.probs.forEach((p,i)=>{if(p<=0)return;const line=document.createElement('div');line.style.cssText='font-size:18px;margin:4px 0';line.textContent=names[i]+' '+won(Number(r.sale)*[0.3,1,2,6,40][i]*(1+sk.extra));$('revenueTotal').append(line)})}$('profitTotal').textContent=rev===null?'등급 확률 확인 필요':missing.length?'가격 입력 후 확정':'';if(odds.probs&&!missing.length){const names=['무별','빈별','은별','금별','이리듐'];odds.probs.forEach((p,i)=>{if(p<=0)return;const line=document.createElement('div');line.style.cssText='font-size:18px;margin:4px 0';line.textContent=names[i]+' '+won(Number(r.sale)*[0.3,1,2,6,40][i]*(1+sk.extra)-successCost);$('profitTotal').append(line)})}$('roi').textContent=rev===null?'공식 재료 가치가 확인되면 예상 수익을 계산합니다.':missing.length?'재료 가격이 입력된 항목만 합산했어요. 미입력 재료 가격을 먼저 등록해 주세요.':'확률 가중 평균 순수익: '+won(profit)+' · 평균 재료비: '+won(expectedCost)+' · 투자수익률: '+(cost?((profit/expectedCost)*100).toFixed(1)+'%':'계산할 재료비 없음');if(n>1){const out=$('bulkDetails');out.textContent='';const line=(label,value)=>{const row=document.createElement('div');row.style.cssText='display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid var(--line)';const a=document.createElement('span'),b=document.createElement('b');a.textContent=label;b.textContent=value;row.append(a,b);out.append(row)};const fmt=v=>v.toLocaleString('ko-KR',{maximumFractionDigits:resultDigits});line('총 조리 시도',fmt(n)+'회');const consumed=r.items.map(()=>0);let totalCost=0,totalRevenue=0,totalSuccess=0,totalOutput=0,known=true;const first=Math.max(1,Math.floor(Number($('cookStreak')?.value)||1));for(let j=0;j<n;){const streak=first+j,weight=streak>=10?n-j:1;const o=cookingGradeOdds(r,streak),s=cookingSkillEffects(r,streak);if(!o.probs)known=false;else totalRevenue+=weight*(o.probs.reduce((sum,p,i)=>sum+p*Number(r.sale)*[.3,1,2,6,40][i]*(1+s.extra),0)+(1-o.success)*50);totalSuccess+=weight*o.success;totalOutput+=weight*o.success*(1+s.extra);totalCost+=weight*(o.success*(cost-prepCost*s.prep)*(1-s.save)*(1-s.chain)+(1-o.success)*(cost-(s.refund?avgItem:0)));r.items.forEach((x,i)=>{const prep=ingredientOrigin(x.name)?s.prep/Math.max(1,eligible.length):0;consumed[i]+=weight*x.qty*(o.success*(1-prep)*(1-s.save)*(1-s.chain)+(1-o.success)*(1-(s.refund?1/r.items.length:0)))});j+=weight}r.items.forEach((x,i)=>line(x.name+' · 필요 / 예상 소모',fmt(x.qty*n)+' / '+fmt(consumed[i])+'개'));line('예상 성공 횟수',fmt(totalSuccess)+'회');line('예상 완성 요리 수량',fmt(totalOutput)+'개');line('예상 실패 요리 수량',fmt(n-totalSuccess)+'개');line('예상 총 재료비',missing.length?'가격 입력 필요':won(totalCost));line('예상 총 판매액',known?won(totalRevenue):'공식 재료 가치 확인 필요');line('예상 총 순이익',known&&!missing.length?won(totalRevenue-totalCost):'계산 정보 확인 필요');$('bulkResult').hidden=false}};
 
+
+/* History is observational: the original calculator and its formulas run unchanged. */
+const hfHistoryKey='hf-calc-history-v1',hfHistoryLimit=30;
+let hfHistoryRecords=[];
+try{const parsed=JSON.parse(localStorage.getItem(hfHistoryKey)||'[]');if(Array.isArray(parsed))hfHistoryRecords=parsed.filter(x=>x&&typeof x==='object'&&typeof x.id==='string').slice(0,hfHistoryLimit)}catch(e){}
+function hfHistoryPersist(){try{localStorage.setItem(hfHistoryKey,JSON.stringify(hfHistoryRecords))}catch(e){}}
+function hfHistoryRow(label,value){
+ const row=document.createElement('div');row.className='hf-history-detail-row';
+ const key=document.createElement('span'),val=document.createElement('span');
+ key.textContent=label;val.textContent=value||'—';row.append(key,val);return row;
+}
+
+/* Compare stored snapshots only. Never invoke the original calculator or reprice recipes. */
+const hfCompareSelected=[null,null,null];
+const hfCompareReadMoney=value=>{
+ const match=String(value??'').replace(/,/g,'').match(/-?\d+(?:\.\d+)?/);
+ return match?Number(match[0]):NaN;
+};
+function hfCompareMoney(value){
+ return Number(value).toLocaleString('ko-KR',{maximumFractionDigits:2})+'원';
+}
+function hfCompareEligible(){
+ return hfHistoryRecords.filter(x=>x&&typeof x.recipe==='string'&&Number.isFinite(hfCompareReadMoney(x.avgProfit))&&x.avgProfit.includes('원')&&Number.isSafeInteger(Number(x.count))&&Number(x.count)>0);
+}
+function hfCompareRender(){
+ const eligible=hfCompareEligible(),byId=new Map(eligible.map(x=>[x.id,x]));
+ for(let i=0;i<hfCompareSelected.length;i++)if(!byId.has(hfCompareSelected[i]))hfCompareSelected[i]=null;
+ const area=$('hfCompareChoices');area.replaceChildren();
+ for(let i=0;i<3;i++){
+  const slot=document.createElement('div');slot.className='hf-compare-slot';
+  const label=document.createElement('label');label.textContent='비교 '+(i+1)+(i===2?' (선택)':'');label.htmlFor='hfCompareSlot'+i;
+  const select=document.createElement('select');select.id=label.htmlFor;
+  const empty=document.createElement('option');empty.value='';empty.textContent='계산 기록 선택';select.append(empty);
+  for(const record of eligible){
+   const option=document.createElement('option');option.value=record.id;
+   option.textContent=record.recipe+' · '+Number(record.count).toLocaleString('ko-KR')+'회 · '+new Date(record.time).toLocaleString('ko-KR');
+   if(hfCompareSelected.some((v,j)=>i!==j&&v===record.id))option.disabled=true;
+   select.append(option);
+  }
+  select.value=hfCompareSelected[i]||'';
+  select.onchange=()=>{
+   hfCompareSelected[i]=select.value||null;
+   hfCompareRender();
+  };
+  slot.append(label,select);area.append(slot);
+ }
+ const chosen=hfCompareSelected.filter(Boolean).map(id=>byId.get(id)).filter(Boolean);
+ const info=$('hfCompareSelection'),out=$('hfCompareResults');out.replaceChildren();
+ $('hfCompareClear').disabled=!chosen.length;
+ if(eligible.length<2){info.textContent='비교하려면 수익 계산을 두 번 이상 실행해 계산 기록을 저장해 주세요.';const empty=document.createElement('div');empty.className='hf-compare-empty';empty.textContent='아직 비교할 계산 기록이 부족해요. 수익 계산 탭에서 요리를 계산해 보세요.';out.append(empty);return}
+ if(chosen.length<2){info.textContent='계산 기록 '+chosen.length+'개 선택됨 · 비교하려면 2개 이상 선택하세요.';const empty=document.createElement('div');empty.className='hf-compare-empty';empty.textContent='비교할 요리 2~3개를 위에서 선택해 주세요.';out.append(empty);return}
+ info.textContent='비교 '+chosen.length+'개 · 1회당 예상 순이익 높은 순';
+ const sorted=chosen.slice().sort((a,b)=>hfCompareReadMoney(b.avgProfit)-hfCompareReadMoney(a.avgProfit));
+ for(let i=0;i<sorted.length;i++){
+  const record=sorted[i],card=document.createElement('article');card.className='hf-compare-card'+(i===0?' hf-compare-best':'');
+  const rank=document.createElement('div');rank.className='hf-compare-rank';rank.textContent=i===0?'🏆 1회당 수익 1위':(i+1)+'위';
+  const name=document.createElement('div');name.className='hf-compare-name';name.textContent=record.recipe;
+  const date=document.createElement('div');date.className='hf-compare-datetime';date.textContent=new Date(record.time).toLocaleString('ko-KR');
+  const key=document.createElement('div');key.className='hf-compare-key';key.textContent='1회당 예상 순이익';
+  const value=document.createElement('div');value.className='hf-compare-value';value.textContent=record.avgProfit;
+  const extras=document.createElement('div');extras.className='hf-compare-extra';
+  const add=(title,val)=>{const line=document.createElement('div'),a=document.createElement('span'),b=document.createElement('span');a.textContent=title;b.textContent=val;line.append(a,b);extras.append(line)};
+  const total=Number(record.count)>1?record.profit:record.avgProfit;
+  add('총 조리 횟수',Number(record.count).toLocaleString('ko-KR')+'회');
+  add('예상 총 순이익',total);
+  add('기본 재료비',record.cost);
+  add('요리 등급',record.grade||'—');
+  const delta=hfCompareReadMoney(sorted[0].avgProfit)-hfCompareReadMoney(record.avgProfit);
+  if(i>0)add('1위와 차이',hfCompareMoney(delta)+'/회');
+  card.append(rank,name,date,key,value,extras);out.append(card);
+ }
+}
+$('hfCompareClear').onclick=()=>{hfCompareSelected.fill(null);hfCompareRender()};
+
+function hfHistoryRender(){
+ const host=$('hfHistoryList');host.replaceChildren();
+ hfCompareRender();
+ $('hfHistoryClear').disabled=!hfHistoryRecords.length;
+ if(!hfHistoryRecords.length){const empty=document.createElement('div');empty.className='hf-history-empty';empty.textContent='아직 계산 기록이 없어요. 수익 계산 탭에서 계산하면 여기에 저장됩니다.';host.append(empty);return}
+ for(const record of hfHistoryRecords){
+  const item=document.createElement('article');item.className='hf-history-item';
+  const top=document.createElement('div');top.className='hf-history-top';
+  const left=document.createElement('div'),right=document.createElement('div');
+  const recipe=document.createElement('div');recipe.className='hf-history-recipe';recipe.textContent=record.recipe;
+  const date=document.createElement('div');date.className='hf-history-date';date.textContent=new Date(record.time).toLocaleString('ko-KR');
+  left.append(recipe,date);
+  const profitLabel=document.createElement('div');profitLabel.className='hf-history-profit-label';profitLabel.textContent=record.count>1?'예상 총 순이익':'예상 평균 순이익';
+  const profit=document.createElement('div');profit.className='hf-history-profit';profit.textContent=record.profit;
+  right.append(profitLabel,profit);top.append(left,right);
+  const meta=document.createElement('div');meta.className='hf-history-meta';meta.textContent='조리 '+Number(record.count).toLocaleString('ko-KR')+'회 · 요리 등급 '+record.grade;
+  const actions=document.createElement('div');actions.className='hf-history-actions';
+  const details=document.createElement('details');details.className='hf-history-detail';
+  const summary=document.createElement('summary');summary.textContent='계산 조건과 결과 보기';
+  const content=document.createElement('div');content.className='hf-history-detail-content';
+  content.append(
+   hfHistoryRow('조리 횟수',Number(record.count).toLocaleString('ko-KR')+'회'),
+   hfHistoryRow('요리 등급',record.grade),
+   hfHistoryRow('소수점 표시',record.digits),
+   hfHistoryRow('기본 재료비',record.cost),
+   hfHistoryRow('평균 순이익',record.avgProfit),
+   hfHistoryRow('판매액 (등급별)',record.revenue),
+   hfHistoryRow('재료 단가',record.ingredients),
+   hfHistoryRow('추가 조건',record.conditions),
+   hfHistoryRow('스킬 설정',record.skills),
+   hfHistoryRow('결과 안내',record.roi)
+  );
+  if(record.count>1)content.append(hfHistoryRow('대량 조리 결과',record.bulk));
+  details.append(summary,content);
+  const del=document.createElement('button');del.type='button';del.className='hf-history-delete';del.textContent='삭제';del.setAttribute('aria-label',record.recipe+' 계산 기록 삭제');
+  del.onclick=()=>{hfHistoryRecords=hfHistoryRecords.filter(x=>x.id!==record.id);hfHistoryPersist();hfHistoryRender()};
+  actions.append(details,del);item.append(top,meta,actions);host.append(item);
+ }
+}
+$('hfHistoryClear').onclick=()=>{if(!hfHistoryRecords.length)return;if(!confirm('저장된 계산 기록을 모두 삭제할까요?'))return;hfHistoryRecords=[];hfHistoryPersist();hfHistoryRender()};
+hfHistoryRender();
+const hfOriginalCalculate=$('calculate').onclick;
+$('calculate').onclick=function(event){
+ const recipe=findRecipeByName(),count=Number($('bulkCount').value);
+ const eligible=!!recipe&&confirmedSkillRecipe===recipe.name&&Number.isSafeInteger(count)&&count>=1&&count<=1000000;
+ hfOriginalCalculate.call(this,event);
+ if(!eligible||!event?.isTrusted)return;
+ const roi=$('roi').textContent;
+ if(!roi.startsWith('확률 가중 평균 순수익: ')||!$('profitTotal').textContent.trim())return;
+ const bulkRows=count>1?Array.from($('bulkDetails').children).map(row=>row.textContent.trim()):[];
+ const bulkProfit=count>1?bulkRows.find(s=>s.startsWith('예상 총 순이익')):null;
+ const avgProfit=roi.split(' · ')[0].replace('확률 가중 평균 순수익: ','');
+ const totalProfit=bulkProfit?bulkProfit.replace(/^예상 총 순이익/,'').trim():null;
+ if(count>1&&(!totalProfit||totalProfit==='계산 정보 확인 필요'))return;
+ const ingredientDetails=(recipe.items||[]).map(x=>{
+  const input=data.ingredients.find(v=>v.name===x.name)||x;
+  const excluded=Array.from(document.querySelectorAll('#recipeIngredientInputs input[data-optional-npc]:not(:checked)')).some(c=>!c.closest('[hidden]')&&c.dataset.optionalNpc===x.name);
+  return x.name+' '+x.qty+'개 · '+(excluded?'재료비 제외':won(Number(input.price)||0)+'/개');
+ }).join(' / ');
+ const skillDetails=Object.entries(skillTree).filter(([k,v])=>v?.points>0).map(([k,v])=>k+' '+v.points+'P').join(', ')||'선택 없음';
+ const extras=['cookNoEnergy','cookLighthouseActive'].filter(id=>$(id)?.checked).map(id=>id==='cookNoEnergy'?'에너지 소진':'등대의 축복');
+ ['cookFailBuff','cookStreak','cookLevels','cookPetStar','cookPetExtra','cookPetFail','cookCollectionStar','cookCollectionExtra','cookCollectionFail'].forEach(id=>{
+  const field=$(id);if(!field||field.closest('[hidden]')||field.closest('[style*="display: none"]'))return;
+  const v=Number(field.value);if(Number.isFinite(v)&&v>0)extras.push(({'cookFailBuff':'실패 보정','cookStreak':'연속 조리','cookLevels':'레벨 합','cookPetStar':'펫 별','cookPetExtra':'펫 추가','cookPetFail':'펫 실패','cookCollectionStar':'도감 별','cookCollectionExtra':'도감 추가','cookCollectionFail':'도감 실패'}[id]||id)+': '+field.value);
+ });
+ const record={id:Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,9),time:Date.now(),recipe:recipe.name,count,
+  grade:document.querySelector('#gradePicker .grade-option.selected')?.textContent.replace('✓','').trim()||'빈별',
+  digits:$('resultDigits')?.selectedOptions?.[0]?.textContent||'소수점 없이 표시',
+  cost:$('costTotal').textContent,avgProfit,profit:count>1?totalProfit:avgProfit,
+  revenue:$('revenueTotal').textContent,roi,bulk:bulkRows.join('\n'),
+  ingredients:ingredientDetails,skills:skillDetails,conditions:extras.join(', ')||'추가 조건 없음'};
+ hfHistoryRecords.unshift(record);hfHistoryRecords=hfHistoryRecords.slice(0,hfHistoryLimit);hfHistoryPersist();hfHistoryRender();
+};
+
 const skillPaths=[
 {key:'a',name:'연속 조리',groups:[
 [1,4,[['재료 세이버','요리를 마칠 때 포인트당 0.75% 확률로 재료를 쓰지 않아요. 실패 요리에는 발동하지 않으며 재료 절약 확률 합산 최대 35%.']]],
@@ -458,21 +1044,212 @@ function skKey(p,g){return p.key+'-'+g[0]}
 function skState(p,g){return skillTree[skKey(p,g)]||{choice:null,points:0}}
 function skTotal(){return Object.values(skillTree).reduce((s,x)=>s+x.points,0)}
 function skDone(p,g){let s=skState(p,g);return s.choice!==null&&s.points>=g[1]}
+let hfActiveSkillPath='a',hfSelectedSkill={key:'a-1',choice:0};
+const hfSkillIcons={
+ '재료 세이버':'🥕','콤보 쿠킹':'🍳','에너지 세이버':'🍲','보너스 디쉬':'🥘','체인 쿠킹 코어':'🍛','럭키 쿠킹':'🍀','프리미엄 쿠킹':'⭐','빅 팟':'🥣','리커버리':'💧','재료 마스터':'🧺','에너지 마스터':'⚡','퍼펙트 쿠킹':'✨','럭키 실패작':'🎲','마스터 리듬 코어':'👨‍🍳',
+ '프리미엄 터치':'🌟','롱 버프':'⏳','스트롱 버프':'💪','스타 인퓨전':'💜','세이프 쿠킹':'🛡️','쉐어 테이블 코어':'🍽️','슬로우 쿠킹':'🍵','리치 플레이버':'🫕','이리듐 셰프':'💎','풀 코스':'🍱','쉐어 부스트':'🎁','와이드 쉐어':'🌐','애프터테이스트':'☕','딥 플레이버':'🍯','시크릿 소스 코어':'🧪',
+ '프렙 마스터':'🌿','채집 스페셜':'🍄','낚시 스페셜':'🐟','농사 스페셜':'🌾','믹스 플레이트':'🥗','제철 스페셜':'🍎','스페셜 디쉬 코어':'🍲','롱 스페셜':'🕰️','프리미엄 스페셜':'🌠','그랜드 디쉬':'🏆','제로 웨이스트':'♻️','스페셜 프라이드':'🥬','올라운더':'🧭','올 스페셜':'🌍','스타 업그레이드 코어':'🌟'
+};
+const hfSkillSpriteOrder=["재료 세이버","콤보 쿠킹","에너지 세이버","보너스 디쉬","체인 쿠킹 코어","럭키 쿠킹","프리미엄 쿠킹","빅 팟","리커버리","재료 마스터","에너지 마스터","퍼펙트 쿠킹","럭키 실패작","마스터 리듬 코어","프리미엄 터치","롱 버프","스트롱 버프","스타 인퓨전","세이프 쿠킹","쉐어 테이블 코어","슬로우 쿠킹","리치 플레이버","이리듐 셰프","풀 코스","쉐어 부스트","와이드 쉐어","애프터테이스트","딥 플레이버","시크릿 소스 코어","프렙 마스터","채집 스페셜","낚시 스페셜","농사 스페셜","믹스 플레이트","제철 스페셜","스페셜 디쉬 코어","롱 스페셜","프리미엄 스페셜","그랜드 디쉬","풀 코스(c)","제로 웨이스트","스페셜 프라이드","올라운더","올 스페셜","스타 업그레이드 코어"];
+function hfSkillPixel(name,path){const id=hfSkillSpriteOrder.indexOf(path==='c'&&name==='풀 코스'?'풀 코스(c)':name);const span=document.createElement('span');span.setAttribute('aria-hidden','true');if(id<0){span.className='hf-skill-emoji';span.textContent='◇';return span}span.className='hf-skill-icon-pixel';span.style.backgroundPosition=(-id%8*40)+'px '+(-Math.floor(id/8)*40)+'px';return span}
+function hfSkillAvailable(p,g,j){
+ const i=p.groups.indexOf(g),s=skState(p,g);
+ return(!i||skDone(p,p.groups[i-1]))&&(s.choice===null||s.choice===j);
+}
+function hfSkillDetailRender(){
+ const p=skillPaths.find(x=>x.key===hfActiveSkillPath),g=p.groups.find(x=>skKey(p,x)===hfSelectedSkill.key)||p.groups[0],key=skKey(p,g);
+ const j=Math.min(Math.max(hfSelectedSkill.choice||0,0),g[2].length-1),entry=g[2][j],state=skState(p,g);
+ const learned=state.choice===j&&state.points>0,available=hfSkillAvailable(p,g,j);
+ const panel=$('hfSkillDetail');panel.replaceChildren();
+ const top=document.createElement('div');top.className='hf-skill-detail-top';
+ const ico=document.createElement('div');ico.className='hf-skill-detail-icon';ico.append(hfSkillPixel(entry[0],p.key));
+ const header=document.createElement('div');const title=document.createElement('h3');title.textContent=entry[0];
+ const stage=document.createElement('div');stage.className='hf-skill-detail-path';stage.textContent=p.name+' · '+g[0]+'단계'+(g[2].length>1?' · '+g[2].length+'개 중 하나 선택':'');
+ header.append(title,stage);top.append(ico,header);
+ const description=document.createElement('div');description.className='hf-skill-detail-description';description.textContent=entry[1];
+ const info=document.createElement('p');info.className='hf-skill-detail-state';
+ const index=p.groups.indexOf(g),prev=index>0?p.groups[index-1]:null,prevState=prev?skState(p,prev):null;
+ const prerequisiteMissing=prev&&!skDone(p,prev),otherChoice=state.choice!==null&&state.choice!==j,capReached=skTotal()>=30;
+ info.textContent=prerequisiteMissing?'🔒 앞 단계 '+prev[0]+'의 포인트를 '+prev[1]+'/'+prev[1]+'까지 먼저 채워 주세요. (현재 '+(prevState.points||0)+'/'+prev[1]+')':otherChoice?'🔒 같은 단계에서 이미 다른 스킬을 선택했어요.':learned?'배운 스킬 · 현재 '+state.points+' / '+g[1]+' 포인트':capReached?'포인트를 모두 사용했어요. (30/30)':available?'선택 가능한 스킬 · 최대 '+g[1]+' 포인트':'앞 단계를 먼저 채워 주세요.';
+ const controls=document.createElement('div');controls.className='hf-skill-detail-actions';
+ const minus=document.createElement('button');minus.type='button';minus.textContent='−';minus.dataset.sksub=key;minus.dataset.choice=String(j);minus.disabled=!learned;
+ const amount=document.createElement('strong');amount.textContent=(learned?state.points:0)+' / '+g[1];
+ const plus=document.createElement('button');plus.type='button';plus.textContent='+';plus.dataset.skadd=key;plus.dataset.choice=String(j);
+ plus.disabled=state.points>=g[1]||capReached;
+ if(prerequisiteMissing||otherChoice){plus.title=prerequisiteMissing?'앞 단계를 먼저 완료해야 합니다.':'이미 다른 선택지를 배웠습니다.';plus.setAttribute('aria-label',plus.title)}
+ controls.append(minus,amount,plus);panel.append(top,description,info,controls);
+ if(prerequisiteMissing){
+  const jump=document.createElement('button');jump.type='button';jump.className='hf-skill-prereq-jump';
+  jump.textContent='← '+prev[0]+'단계로 이동 · '+(prevState.points||0)+'/'+prev[1]+'P';
+  jump.onclick=()=>{hfSelectedSkill={key:skKey(p,prev),choice:prevState.choice===null?0:prevState.choice};renderSkillTree()};
+  panel.append(jump);
+ }
+}
+/* Summarize unlocked skill benefits without touching any cooking calculation. */
+function hfSkillEffectText(name,description,points){
+ const fixed={
+  '재료 세이버':()=> '요리 완료 시 재료 미소모 확률 +'+(points*.75).toFixed(2).replace(/\.?0+$/,'')+'% (합산 상한 35%, 실패 시 미발동)',
+  '에너지 세이버':()=> '요리 시작 시 에너지 미소모 확률 +'+(points*.75).toFixed(2).replace(/\.?0+$/,'')+'% (에너지 절약 시 경험치 없음)',
+  '보너스 디쉬':()=> '요리 완료 시 추가 요리 확률 +'+(points*.75).toFixed(2).replace(/\.?0+$/,'')+'%',
+  '럭키 쿠킹':()=> '추가 드롭 확률 +'+(points*.75).toFixed(2).replace(/\.?0+$/,'')+'%',
+  '프리미엄 쿠킹':()=> '요리 별 등급 보너스 +'+(points*.75).toFixed(2).replace(/\.?0+$/,'')+'%',
+  '재료 마스터':()=> '요리 완료 시 재료 절약 확률 +'+(points*.75).toFixed(2).replace(/\.?0+$/,'')+'%',
+  '에너지 마스터':()=> '요리 시작 시 에너지 절약 확률 +'+(points*.75).toFixed(2).replace(/\.?0+$/,'')+'%',
+  '프리미엄 터치':()=> '요리 별 등급 보너스 +'+(points*2.5).toFixed(1).replace(/\.?0+$/,'')+'%',
+  '스타 인퓨전':()=> '재료 별등급 점수당 요리 별 보너스 +'+(points*.6).toFixed(1).replace(/\.?0+$/,'')+'% (은 1·금 2·이리듐 3점)',
+  '세이프 쿠킹':()=> '요리 성공 확률 보정 +'+(points*8)+'%',
+  '슬로우 쿠킹':()=> '내 요리 버프 지속시간 +'+(points*5)+'%',
+  '리치 플레이버':()=> '내 요리 버프 수치 +'+(points*5)+'%',
+  '쉐어 부스트':()=> '나눔 버프 세기 +'+(points*5)+'%',
+  '와이드 쉐어':()=> '나눔 반경 +'+(points*8)+'블록',
+  '프렙 마스터':()=> '채집·낚시·농사 재료 조리 시 재료 한 종류 미소모 확률 +'+(points*2.5)+'%',
+  '믹스 플레이트':()=> '재료 3종류 요리 시 별 보너스 +'+points+'%',
+  '제철 스페셜':()=> '주력 산지 요리 성공 확률 보정 +'+(points*10)+'%',
+  '롱 스페셜':()=> '내 요리 활동 버프 지속시간 +'+(points*10)+'%',
+  '프리미엄 스페셜':()=> '주력 산지 요리 별 보너스 +'+points+'%',
+  '제로 웨이스트':()=> '요리 완료 시 재료 절약 확률 +'+(points*2)+'% (실패 시 미발동)',
+  '스페셜 프라이드':()=> '주력 산지 요리 별 보너스 +'+points+'%'
+ };
+ return fixed[name]?fixed[name]():description;
+}
+/* Compact total overview above the three detailed skill paths.
+   Keep conditional probabilities separate; never suggest they can simply be added. */
+function hfRenderTotalSkillSummary(){
+ const target=$('hfTotalSkillSummary');target.replaceChildren();
+ const p=(key,choice=0)=>skillTree[key]?.choice===choice?Math.max(0,Number(skillTree[key].points)||0):0;
+ const fmt=v=>Number(v.toFixed(2)).toLocaleString('ko-KR',{maximumFractionDigits:2})+'%';
+ const total=skTotal(),count=skillPaths.reduce((sum,path)=>sum+path.groups.filter(g=>skState(path,g).points>0).length,0);
+ const header=document.createElement('div');header.className='hf-total-summary-header';
+ const label=document.createElement('strong');label.textContent='📊 내 스킬 최종 보너스';
+ const meta=document.createElement('span');meta.textContent=total+' / 30P · '+count+'개 스킬';
+ header.append(label,meta);target.append(header);
+ if(!total){const empty=document.createElement('p');empty.className='hf-total-summary-empty';empty.textContent='스킬 포인트를 찍으면 전체 합산 보너스가 나타나요.';target.append(empty);return}
+ const measures=[
+ ['⭐','별등급 보너스',p('a-11',1)*.75+p('b-1')*2.5,'조건 없는 스킬 보너스'],
+ ['🛡️','성공 확률 보정',p('b-6',1)*8,'조건 없는 스킬 보너스'],
+ ['🥕','재료 절약 확률',Math.min(35,(p('a-1')+p('a-16'))*.75+p('c-16')*2),'요리 완료 시 · 상한 35%'],
+ ['🍲','추가 요리 확률',p('a-11')*.75+p('a-6',1)*.75+(p('a-15')?(p('a-20')?6:4):0),'선택한 스킬로 얻는 추가 요리 확률'],
+ ['⚡','에너지 절약 확률',(p('a-6')+p('a-16',1))*.75,'요리 시작 시']
+ ];
+ if(p('a-10'))measures.push(['🔗','체인 재료 절약',p('a-20')?6:4,'별도 발동 · 다른 절약 확률과 합산하지 않음']);
+ const cards=document.createElement('div');cards.className='hf-total-metrics';
+ for(const [icon,title,value,description]of measures){
+  const card=document.createElement('div');card.className='hf-total-metric';
+  const name=document.createElement('div');name.className='hf-total-metric-name';name.textContent=icon+' '+title;
+  const number=document.createElement('strong');number.className='hf-total-metric-value';number.textContent=fmt(value);
+  const note=document.createElement('div');note.className='hf-total-metric-note';note.textContent=description;
+  card.append(name,number,note);cards.append(card);
+ }
+ target.append(cards);
+ const conditions=[];
+ if(p('b-6'))conditions.push('재료 별 등급 점수당 별등급 보너스 +'+fmt(p('b-6')*.6));
+ if(p('c-6'))conditions.push('재료 3종 요리 별등급 보너스 +'+fmt(p('c-6')));
+ const preferred=p('c-19',1)||[0,1,2].some(i=>p('c-5',i));
+ if(preferred){
+  const specialStar=3*(p('c-5',0)+p('c-5',1)+p('c-5',2))+p('c-11',1)+p('c-16',1);
+  if(specialStar)conditions.push('주력 산지 요리 별등급 보너스 +'+fmt(specialStar));
+  if(p('c-6',1))conditions.push('주력 산지 요리 성공 보정 +'+fmt(p('c-6',1)*10));
+ }
+ if(p('c-19'))conditions.push('활동 레벨 합 15당 별등급 보너스 +1% (최대 +4%)');
+ if(p('a-5'))conditions.push('연속 조리 횟수당 성공 보정 +2% (최대 +10%)');
+ if(p('a-19'))conditions.push('연속 10회째부터 실패 방지 (퍼펙트 쿠킹)');
+ if(p('c-1'))conditions.push('채집·낚시·농사 재료 미소모 확률 +'+fmt(p('c-1')*2.5));
+ if(p('c-20'))conditions.push('주력 산지 요리 별 한 단계 상승 확률 +2%');
+ if(p('a-19',1))conditions.push('실패 시 재료 한 종류 반환 (재료 2종 이상)');
+ const extras=[
+ [p('b-5'),'요리 버프 지속시간 +10%'],[p('b-5',1),'요리 버프 수치 +10%'],
+ [p('b-11'),'요리 버프 지속시간 +'+p('b-11')*5+'%'],
+ [p('b-11',1),'요리 버프 수치 +'+p('b-11',1)*5+'%'],
+ [p('c-11'),'활동 버프 지속시간 +'+p('c-11')*10+'%'],
+ [p('b-15'),'이리듐 요리 버프 배율 2.5배'],
+ [p('c-15'),'스페셜 디쉬 버프 지속시간 배율 2.5배'],
+ [p('b-16'),'나눔 버프 세기 +'+p('b-16')*5+'%'],
+ [p('b-16',1),'나눔 반경 +'+p('b-16',1)*8+'블록'],
+ [p('b-19'),'요리 버프 지속시간 +25%'],
+ [p('b-19',1),'요리 버프 수치 +15%']
+ ];
+ for(const [active,description]of extras)if(active)conditions.push(description);
+ if(conditions.length){
+  const group=document.createElement('div');group.className='hf-total-conditional';
+  const heading=document.createElement('strong');heading.textContent='✨ 조건부·기타 보너스';
+  const list=document.createElement('ul');
+  for(const benefit of conditions){const item=document.createElement('li');item.textContent=benefit;list.append(item)}
+  group.append(heading,list);target.append(group);
+ }
+ const note=document.createElement('p');note.className='hf-total-summary-note';
+ note.textContent='※ 스킬 포인트 보너스만 표시합니다. 펫·도감·등대 버프는 제외했고, 조건부 효과·별도 발동 확률은 기본 보너스에 합산하지 않았어요. 실제 계산값은 레시피와 재료 조건에 따라 달라집니다.';
+ target.append(note);
+}
+function hfRenderSkillEffects(){
+ hfRenderTotalSkillSummary();
+ const host=$('skillEffects');host.replaceChildren();
+ let total=0;
+ for(const path of skillPaths){
+  const active=path.groups.map(group=>{
+   const state=skState(path,group);
+   return state.choice!==null&&state.points>0&&group[2][state.choice]?{group,state,entry:group[2][state.choice]}:null;
+  }).filter(Boolean);
+  if(!active.length)continue;
+  total+=active.length;
+  const section=document.createElement('section');section.className='hf-skill-effect-group';
+  section.style.display='block';
+  const heading=document.createElement('h3');heading.textContent=path.name;section.append(heading);
+  for(const {group,state,entry} of active){
+   const row=document.createElement('div');row.className='hf-skill-effect-row';
+   const dot=document.createElement('span');dot.className='hf-skill-effect-marker';dot.setAttribute('aria-hidden','true');dot.textContent='✓';
+   const body=document.createElement('div');body.className='hf-skill-effect-body';
+   const line=document.createElement('div');line.className='hf-skill-effect-top';
+   const label=document.createElement('strong');label.textContent=entry[0];
+   const count=document.createElement('span');count.className='hf-skill-effect-points';count.textContent=state.points+'/'+group[1]+'P';
+   line.append(label,count);
+   const effect=document.createElement('p');effect.textContent=hfSkillEffectText(entry[0],entry[1],state.points);
+   body.append(line,effect);row.append(dot,body);section.append(row);
+  }
+  host.append(section);
+ }
+ if(!total){const empty=document.createElement('div');empty.className='hf-skill-effects-empty';empty.textContent='아직 선택한 스킬이 없어요. 위 스킬트리에서 스킬을 찍으면 효과가 여기에 정리됩니다.';host.append(empty)}
+}
 function renderSkillTree(){
  $('spentPoints').textContent=skTotal()+' / 30 포인트';
- $('skillPaths').innerHTML=skillPaths.map(p=>'<div class="skill-path"><h3>'+p.name+'</h3>'+p.groups.map((g,i)=>{
- const s=skState(p,g),locked=i>0&&!skDone(p,p.groups[i-1]);
- return '<div class="skill-node '+(locked?'locked ':'')+(s.choice!==null?'chosen':'')+'"><small>'+g[0]+'단계 · '+g[1]+'포인트'+(g[2].length>1?' · 하나 선택':'')+'</small>'+g[2].map((o,j)=>'<div><div class="skill-actions"><b>'+o[0]+'</b><button data-sksub="'+skKey(p,g)+'" data-choice="'+j+'" '+(s.choice!==j||!s.points?'disabled':'')+'>−</button><span class="skill-count">'+(s.choice===j?s.points:0)+'/'+g[1]+'</span><button data-skadd="'+skKey(p,g)+'" data-choice="'+j+'" '+(locked||skTotal()>=30&&s.choice!==j||s.choice!==null&&s.choice!==j||s.points>=g[1]?'disabled':'')+'>+</button></div><p>'+o[1]+'</p></div>').join('')+'</div>'+(i<8?'<div class="skill-arrow">↓</div>':'');
- }).join('')+'</div>').join('');
- let chosen=[];skillPaths.forEach(p=>p.groups.forEach(g=>{let s=skState(p,g);if(s.choice!==null&&s.points)chosen.push('<li>'+p.name+' · '+g[2][s.choice][0]+' ('+s.points+'/'+g[1]+')</li>')}));
- $('skillEffects').innerHTML=chosen.length?'<ul>'+chosen.join('')+'</ul>':'선택한 스킬이 없습니다.';
+ const switcher=$('hfSkillSwitch');switcher.replaceChildren();
+ for(const p of skillPaths){const button=document.createElement('button');button.type='button';button.textContent=({'a':'🥕','b':'🍲','c':'🌿'}[p.key]||'🍳')+' '+p.name;
+  button.dataset.current=String(p.key===hfActiveSkillPath);
+  button.onclick=()=>{hfActiveSkillPath=p.key;hfSelectedSkill={key:skKey(p,p.groups[0]),choice:0};renderSkillTree()};
+  switcher.append(button)}
+ const selectedPath=skillPaths.find(p=>p.key===hfActiveSkillPath)||skillPaths[0];
+ const map=$('skillPaths');map.replaceChildren();
+ const track=document.createElement('div');track.className='hf-skill-track';track.dataset.path=selectedPath.key;
+ selectedPath.groups.forEach((g,i)=>{
+  const s=skState(selectedPath,g),locked=i>0&&!skDone(selectedPath,selectedPath.groups[i-1]);
+  const row=document.createElement('div');row.className='hf-skill-stage';
+  const level=document.createElement('div');level.className='hf-skill-level';level.textContent=g[0]===20?'★':g[0];
+  const nodes=document.createElement('div');nodes.className='hf-skill-stage-nodes';
+  g[2].forEach((entry,j)=>{
+   const cell=document.createElement('div');cell.className='hf-skill-stage-cell';
+   const node=document.createElement('button');node.type='button';node.className='hf-skill-node';
+   node.dataset.state=s.choice===j&&s.points>0?'learned':locked||s.choice!==null&&s.choice!==j?'locked':'available';
+   node.dataset.selected=String(hfSelectedSkill.key===skKey(selectedPath,g)&&hfSelectedSkill.choice===j);
+   node.setAttribute('aria-pressed',node.dataset.selected);
+   node.setAttribute('aria-label',entry[0]+' '+(s.choice===j?s.points:0)+' / '+g[1]+' 포인트');
+   const emoji=hfSkillPixel(entry[0],selectedPath.key);
+   const count=document.createElement('span');count.className='hf-skill-mini';count.textContent=(s.choice===j?s.points:0)+'/'+g[1];
+   node.append(emoji,count);
+   node.onclick=()=>{hfSelectedSkill={key:skKey(selectedPath,g),choice:j};renderSkillTree()};
+   const name=document.createElement('span');name.className='hf-skill-node-label';name.textContent=entry[0];
+   cell.append(node,name);nodes.append(cell);
+  });
+  row.append(level,nodes);track.append(row);
+  if(i<selectedPath.groups.length-1){const connector=document.createElement('div');connector.className='hf-skill-stage-connector';connector.dataset.linked=String(skDone(selectedPath,g));connector.dataset.split=String(g[2].length>1||selectedPath.groups[i+1][2].length>1);track.append(connector)}
+ });
+ map.append(track);hfSkillDetailRender();
+ hfRenderSkillEffects();
 }
 function saveSkillTree(){localStorage.setItem('hf-skill-tree',JSON.stringify(skillTree));renderSkillTree();refreshSkillContext()}
-$('skillPaths').addEventListener('click',e=>{
+$('hfSkillDetail').addEventListener('click',e=>{
  const el=e.target.closest('[data-skadd],[data-sksub]');if(!el)return;
  const add=el.hasAttribute('data-skadd'),key=add?el.dataset.skadd:el.dataset.sksub,j=Number(el.dataset.choice);
  const p=skillPaths.find(x=>x.groups.some(g=>skKey(x,g)===key)),g=p.groups.find(x=>skKey(p,x)===key),s=skState(p,g),idx=p.groups.indexOf(g);
- if(add){if(idx&& !skDone(p,p.groups[idx-1]))return;if(skTotal()>=30)return alert('최대 30포인트까지 배분할 수 있어요.');if(s.choice!==null&&s.choice!==j)return alert('이 단계는 하나만 선택할 수 있어요.');if(s.points>=g[1])return;skillTree[key]={choice:j,points:s.points+1}}
+ if(add){if(idx&& !skDone(p,p.groups[idx-1])){const prev=p.groups[idx-1];const have=skState(p,prev).points||0;alert(prev[0]+'단계를 먼저 '+prev[1]+'/'+prev[1]+'포인트까지 찍어야 합니다. 현재 '+have+'/'+prev[1]+'포인트예요.');return}if(skTotal()>=30)return alert('최대 30포인트까지 배분할 수 있어요.');if(s.choice!==null&&s.choice!==j)return alert('이 단계는 하나만 선택할 수 있어요.');if(s.points>=g[1])return;skillTree[key]={choice:j,points:s.points+1}}
  else{if(idx<p.groups.length-1&&p.groups.slice(idx+1).some(x=>skState(p,x).points>0))return alert('뒤 단계 스킬을 먼저 되돌려 주세요.');if(s.points===1)delete skillTree[key];else if(s.points>1)skillTree[key]={choice:j,points:s.points-1}}
  saveSkillTree();
 });
@@ -494,7 +1271,13 @@ function refreshSkillContext(){
  $('cookOriginNote').textContent='자동 산지 추정: '+(recipeOrigins(r).map(x=>({gather:'채집',fish:'낚시',farm:'농사'}[x])).join(' · ')||'확인되지 않음');
  skillContext.style.display=streak||levels?'':'none';
 }
-const extraContext=document.createElement('div');extraContext.innerHTML='<label><input id="cookNoEnergy" type="checkbox" style="width:auto"> 에너지 소진 상태</label><label>외부 요리 실패 확률 보정 (%)</label><input id="cookFailBuff" type="number" min="0" max="100" value="0" style="width:100%;max-width:190px;display:block;margin-bottom:8px">';const buffs=document.createElement('details');buffs.style.margin='8px 0';buffs.innerHTML='<summary>펫 / 도감 / 등대 버프 설정</summary><div class="small muted">게임에 표시된 요리 관련 보너스 수치(%)만 입력하세요. 기존 외부 실패 확률 보정과 중복 입력하지 마세요.</div>'+[['Pet','펫 보너스'],['Collection','도감 버프']].map(([key,label])=>'<div style="margin:10px 0"><b>'+label+'</b><div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px">'+[['Star','별 등급 보너스'],['Extra','추가 요리 확률'],['Fail','실패 확률 보정']].map(([kind,name])=>'<label style="font-size:12px">'+name+' (%)<input type="number" min="0" step="any" value="0" id="cook'+key+kind+'" style="width:100%;min-width:0"></label>').join('')+'</div></div>').join('');const lighthouse=document.createElement('div');lighthouse.style.margin='10px 0';lighthouse.innerHTML='<label style="display:flex;align-items:center;gap:8px"><input type="checkbox" id="cookLighthouseActive" style="width:auto"> 등대의 축복 적용</label><div class="small muted">서버 공통 이벤트에서 획득하는 30분 버프입니다. 현재 버프가 적용 중인 경우에만 체크하세요. 추가 드롭 확률 +5%, 별 등급 확률 +5%가 자동 반영됩니다.</div>';buffs.append(lighthouse);extraContext.append(buffs);$('calculate').before(extraContext);for(const [source,label] of [['Pet','펫 보너스'],['Collection','도감 버프']]){
+const extraContext=document.createElement('div');extraContext.innerHTML='<label><input id="cookNoEnergy" type="checkbox" style="width:auto"> 에너지 소진 상태</label><label>외부 요리 실패 확률 보정 (%)</label><input id="cookFailBuff" type="number" min="0" max="100" value="0" style="width:100%;max-width:190px;display:block;margin-bottom:8px">';const buffs=document.createElement('details');buffs.style.margin='8px 0';buffs.innerHTML='<summary>펫 / 도감 / 등대 버프 설정</summary><div class="small muted">게임에 표시된 요리 관련 보너스 수치(%)만 입력하세요. 기존 외부 실패 확률 보정과 중복 입력하지 마세요.</div>'+[['Pet','펫 보너스'],['Collection','도감 버프']].map(([key,label])=>'<div style="margin:10px 0"><b>'+label+'</b><div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px">'+[['Star','별 등급 보너스'],['Extra','추가 요리 확률'],['Fail','실패 확률 보정']].map(([kind,name])=>'<label style="font-size:12px">'+name+' (%)<input type="number" min="0" step="any" value="0" id="cook'+key+kind+'" style="width:100%;min-width:0"></label>').join('')+'</div></div>').join('');const lighthouse=document.createElement('div');lighthouse.style.margin='10px 0';lighthouse.innerHTML='<label style="display:flex;align-items:center;gap:8px"><input type="checkbox" id="cookLighthouseActive" style="width:auto"> 등대의 축복 적용</label><div class="small muted">서버 공통 이벤트에서 획득하는 30분 버프입니다. 현재 버프가 적용 중인 경우에만 체크하세요. 추가 드롭 확률 +5%, 별 등급 확률 +5%가 자동 반영됩니다.</div>';buffs.append(lighthouse);extraContext.append(buffs);
+const advancedSettings=document.createElement('details');
+advancedSettings.className='advanced-settings';
+advancedSettings.innerHTML='<summary><span class="advanced-settings-icon" aria-hidden="true">⚙️</span><span class="advanced-settings-label"><strong>고급 설정</strong><small>에너지 소진 · 실패 확률 · 펫 / 도감 / 등대 버프</small></span><span class="advanced-settings-state" aria-hidden="true">설정 보기 <span class="advanced-settings-chevron">⌄</span></span></summary>';
+advancedSettings.append(extraContext);
+$('calculate').before(advancedSettings);
+for(const [source,label] of [['Pet','펫 보너스'],['Collection','도감 버프']]){
  const fields=['Star','Extra','Fail'].map(kind=>$('cook'+source+kind));
  const key='hf-cook-buff-pin-'+source;
  const row=document.createElement('div');row.style.margin='6px 0';
@@ -502,7 +1285,7 @@ const extraContext=document.createElement('div');extraContext.innerHTML='<label>
  const pin=document.createElement('input');pin.type='checkbox';pin.id='cook'+source+'Pin';pin.style.cssText='width:auto;accent-color:var(--accent)';
  pinLabel.append(pin,document.createTextNode(label+' 고정'));row.append(pinLabel);
  const hint=document.createElement('div');hint.className='small muted';hint.textContent='고정 시 입력한 수치가 자동 저장되며, 체크 해제 시 수치가 0으로 초기화됩니다.';row.append(hint);
- fields[0].parentElement.parentElement.after(row);
+ fields[0].parentElement.parentElement.after(row);hfMakeHelp(hint,pinLabel);
  const read=()=>{try{return JSON.parse(localStorage.getItem(key)||'null')}catch{return null}};
  const saved=read();pin.checked=Array.isArray(saved)&&saved.length===3;
  if(pin.checked)fields.forEach((field,i)=>field.value=String(Math.max(0,Number(saved[i])||0)));
@@ -515,20 +1298,33 @@ levelPin.checked=localStorage.getItem('hf-cook-levels-pin')==='true';
 levelInput.value=levelPin.checked?String(Math.max(0,Number(localStorage.getItem('hf-cook-levels'))||0)):'0';
 levelPin.onchange=()=>{localStorage.setItem('hf-cook-levels-pin',String(levelPin.checked));if(!levelPin.checked)levelInput.value='0';localStorage.setItem('hf-cook-levels',levelInput.value)};
 levelInput.addEventListener('input',()=>{if(levelPin.checked)localStorage.setItem('hf-cook-levels',String(Math.max(0,Number(levelInput.value)||0)))});
+
 refreshSkillContext();
+[
+ [document.querySelector('.recipe-entry-hint'),document.querySelector('.recipe-picker>label')],
+ [bulkInput.querySelector('.small.muted'),bulkInput.querySelector('label[for="bulkCount"]')],
+ [digitsBox.querySelector('.small.muted'),digitsBox.querySelector('label[for="resultDigits"]')],
+ [document.querySelector('#cookStreakRow .small.muted'),document.querySelector('#cookStreakRow>label')],
+ [buffs.querySelector('.small.muted'),buffs.querySelector('summary')],
+ [lighthouse.querySelector('.small.muted'),lighthouse.querySelector('label')]
+].forEach(([hint,label])=>hfMakeHelp(hint,label));
 
 $('guideStart').onclick=()=>document.querySelector('.tab[data-tab="calc"]').click();
 // Only approved public notices are stored in this list.
-const publishedUpdateNotices=[{"id":"2026-12-11-10","date":"2026.12.11","title":"🪿🐤 마우스 커서 선택 기능 추가","body":"• 홈페이지 상단 칭찬하기 버튼 옆에 커서 선택 기능을 추가했습니다.\n• 기본 커서(OFF), 🪿 거위, 🐤 병아리 중 원하는 모양을 선택할 수 있습니다.\n• 선택한 커서는 홈페이지 내에서 적용됩니다.\n• 선택한 설정은 자동 저장되어 다음 방문에도 유지됩니다.\n• 모바일 환경에서는 마우스 커서가 표시되지 않습니다.\n• 기존 수익 계산 기능은 변경되지 않았습니다.\n\n홈페이지를 조금 더 재미있게 이용하실 수 있도록 작은 기능을 추가했습니다.\n\n앞으로도 더욱 편리한 요리연구소를 만들겠습니다. 감사합니다! 🪿"},{"id":"2026-12-11-09","date":"2026.12.11","title":"수익 계산 소수점 표시 설정 추가","body":"• 소수점 없이 표시, 소수점 최대 두 자리, 기존 정밀 표시 중 원하는 방식을 선택할 수 있습니다.\n• 일반 조리 및 대량 조리 계산 결과에 모두 적용됩니다.\n• 기본값은 소수점 없이 표시하는 방식입니다.\n• 선택한 설정은 자동 저장됩니다.\n• 실제 계산값은 변경되지 않으며, 화면에 표시되는 수치만 반올림됩니다.\n\n테스터분들의 의견을 반영하여 계산 결과의 가독성을 개선했습니다. 소중한 제보 감사합니다! 🦆"},{"id":"2026-12-11-08","date":"2026.12.11","title":"긴급 오류 수정 및 새로고침 안내","body":"대량 조리 기능의 UI 배치 수정 과정에서 일부 기능이 정상적으로 표시되지 않는 오류가 발생하여 긴급 수정했습니다.\n\n현재 사이트를 이용 중이신 분들은 Ctrl + F5를 눌러 새로고침해 주세요.\n\n모바일에서는 페이지를 새로고침해 주세요.\n\n이용에 불편을 드려 죄송합니다. 앞으로 업데이트 전 검증을 더욱 철저히 진행하겠습니다. 감사합니다. 🦆"},{"id":"2026-12-11-07","date":"2026.12.11","title":"대량 조리 수익 계산 기능 추가","body":"• 총 조리 횟수 입력 기능을 추가했습니다.\n• 재료별 총 필요 수량과 예상 소모량을 확인할 수 있습니다.\n• 스킬 및 버프 효과를 반영한 예상 생산량, 총 재료비, 총 판매액, 총 순이익을 확인할 수 있습니다.\n• 기존 1회 조리 수익 계산 기능은 유지됩니다.\n\n테스터분들의 소중한 의견을 반영했습니다. 앞으로도 더욱 편리한 계산기를 만들도록 노력하겠습니다. 감사합니다! 🦆"},{"id":"2026-12-11-06","date":"2026.12.11","title":"업데이트 알림 방식 개선","body":"• 기능 업데이트와 공지 알림을 분리했습니다.\n• 공지만 등록되는 경우 새로고침 없이 업데이트 내용을 확인할 수 있습니다.\n• 공지 확인 시 기존 입력값이 유지됩니다.\n\n더 편리하게 이용하실 수 있도록 개선했습니다. 감사합니다! 🦆"},{"id":"2026-12-11-05","date":"2026.12.11","title":"연속 조리 횟수 안내 추가","body":"• 연속 조리 횟수에 따른 스킬 효과 상한 안내를 추가했습니다.\n• 최대 효과에 도달하면 다른 조건이 동일할 경우 횟수를 늘려도 계산 결과가 달라지지 않습니다.\n• 기존 계산식과 스킬 효과는 변경되지 않았습니다.\n\n혼동을 줄이기 위해 안내 문구를 추가했습니다. 제보 감사합니다! 🦆"},{"id":"2026-12-11-04","date":"2026.12.11","title":"예상 순이익 안내 추가","body":"• 예상 순이익에 소수점이 포함되는 이유를 안내하는 문구를 추가했습니다.\n• 스킬 효과와 재료 절약 확률 등을 반영한 기댓값이므로 소수점이 발생할 수 있습니다.\n• 기존 계산식과 소수점 표시 방식은 유지됩니다."},{"id":"2026-12-11-03","date":"2026.12.11","title":"이용 방법 안내 추가","body":"• 처음 이용하시는 분들을 위한 이용 방법 탭 추가\n• 요리 선택부터 재료 가격, 별등급, 스킬 및 버프 설정, 수익 계산까지 단계별 안내 제공\n• 자주 묻는 질문 및 수익 계산 시작하기 버튼 추가\n\n테스터분들의 피드백을 반영했습니다. 이용 중 불편한 점이 있다면 편하게 제보해 주세요. 🦆"},{"id":"2026-12-11-02","date":"2026.12.11","title":"2026.12.11 추가 업데이트","body":"• 요리 확인 후 다른 요리로 변경할 수 없던 오류 수정\n\n사이트를 제작한 지 얼마 되지 않아 당분간 수시로 업데이트가 진행될 예정입니다. 잦은 업데이트로 불편을 드려 죄송합니다.\n\n더욱 편리하고 정확한 계산기를 만들도록 노력하겠습니다. 감사합니다. 🦆"},{"id":"2026-12-11-01","date":"2026.12.11","title":"2026.12.11 업데이트","body":"• 최신 요리 패치 계산식 반영\n• 펫·도감 버프 입력 및 고정 기능 추가\n• 등대의 축복 자동 계산 추가\n• 별등급 없는 재료 빈별 고정\n• 새 버전 자동 감지 기능 추가\n• 공식 도감 갱신 전까지 일부 가격은 예상 수치로 제공"}];
+const publishedUpdateNotices=[{"id":"2026-12-12-01","date":"2026.12.12","title":"🎉 요리연구소 대규모 UI 및 기능 업데이트","body":"🎨 홈페이지 디자인 개선\n• 크림색 테마로 화면 전면 개편\n• 메뉴, 입력창, 계산 결과, 모바일·다크 모드 디자인 개선\n• 고급 설정 및 ? 도움말 추가\n\n🌳 요리 스킬트리 개편\n• 인게임 스타일의 스킬트리와 스킬 아이콘 적용\n• 경로별 스킬 선택과 포인트 조절, 선행 단계 안내 개선\n• 선택한 스킬의 상세 효과 및 별등급·성공 확률·재료 절약 등 최종 보너스 요약 추가\n\n🕘 계산 기록 기능 추가\n• 최근 계산 결과 최대 30개 자동 저장\n• 이전 계산 조건과 예상 수익 확인, 개별·전체 삭제 지원\n\n⚖️ 요리 비교 기능 추가\n• 저장된 계산 기록에서 최대 3개 요리 비교\n• 1회당 예상 순이익·재료비·조리 횟수·예상 총 순이익 확인\n\n🔔 편의 기능 개선\n• 업데이트 내용·새 버전 알림 감지 주기 통일(15초)\n• 일반/긴급 공지 구분 표시, 커서 선택 및 프로필 디자인 개선\n\n※ 계산 기록과 스킬 설정은 현재 브라우저에 저장됩니다.\n※ 계산 결과는 예상값이며 게임 내 실제 결과와 차이가 있을 수 있습니다.\n\n더욱 편리한 요리연구소를 만들겠습니다. 감사합니다! 🪿"},{"id":"2026-12-11-10","date":"2026.12.11","title":"🪿🐤 마우스 커서 선택 기능 추가","body":"• 홈페이지 상단 칭찬하기 버튼 옆에 커서 선택 기능을 추가했습니다.\n• 기본 커서(OFF), 🪿 거위, 🐤 병아리 중 원하는 모양을 선택할 수 있습니다.\n• 선택한 커서는 홈페이지 내에서 적용됩니다.\n• 선택한 설정은 자동 저장되어 다음 방문에도 유지됩니다.\n• 모바일 환경에서는 마우스 커서가 표시되지 않습니다.\n• 기존 수익 계산 기능은 변경되지 않았습니다.\n\n홈페이지를 조금 더 재미있게 이용하실 수 있도록 작은 기능을 추가했습니다.\n\n앞으로도 더욱 편리한 요리연구소를 만들겠습니다. 감사합니다! 🪿"},{"id":"2026-12-11-09","date":"2026.12.11","title":"수익 계산 소수점 표시 설정 추가","body":"• 소수점 없이 표시, 소수점 최대 두 자리, 기존 정밀 표시 중 원하는 방식을 선택할 수 있습니다.\n• 일반 조리 및 대량 조리 계산 결과에 모두 적용됩니다.\n• 기본값은 소수점 없이 표시하는 방식입니다.\n• 선택한 설정은 자동 저장됩니다.\n• 실제 계산값은 변경되지 않으며, 화면에 표시되는 수치만 반올림됩니다.\n\n테스터분들의 의견을 반영하여 계산 결과의 가독성을 개선했습니다. 소중한 제보 감사합니다! 🦆"},{"id":"2026-12-11-08","date":"2026.12.11","title":"긴급 오류 수정 및 새로고침 안내","body":"대량 조리 기능의 UI 배치 수정 과정에서 일부 기능이 정상적으로 표시되지 않는 오류가 발생하여 긴급 수정했습니다.\n\n현재 사이트를 이용 중이신 분들은 Ctrl + F5를 눌러 새로고침해 주세요.\n\n모바일에서는 페이지를 새로고침해 주세요.\n\n이용에 불편을 드려 죄송합니다. 앞으로 업데이트 전 검증을 더욱 철저히 진행하겠습니다. 감사합니다. 🦆"},{"id":"2026-12-11-07","date":"2026.12.11","title":"대량 조리 수익 계산 기능 추가","body":"• 총 조리 횟수 입력 기능을 추가했습니다.\n• 재료별 총 필요 수량과 예상 소모량을 확인할 수 있습니다.\n• 스킬 및 버프 효과를 반영한 예상 생산량, 총 재료비, 총 판매액, 총 순이익을 확인할 수 있습니다.\n• 기존 1회 조리 수익 계산 기능은 유지됩니다.\n\n테스터분들의 소중한 의견을 반영했습니다. 앞으로도 더욱 편리한 계산기를 만들도록 노력하겠습니다. 감사합니다! 🦆"},{"id":"2026-12-11-06","date":"2026.12.11","title":"업데이트 알림 방식 개선","body":"• 기능 업데이트와 공지 알림을 분리했습니다.\n• 공지만 등록되는 경우 새로고침 없이 업데이트 내용을 확인할 수 있습니다.\n• 공지 확인 시 기존 입력값이 유지됩니다.\n\n더 편리하게 이용하실 수 있도록 개선했습니다. 감사합니다! 🦆"},{"id":"2026-12-11-05","date":"2026.12.11","title":"연속 조리 횟수 안내 추가","body":"• 연속 조리 횟수에 따른 스킬 효과 상한 안내를 추가했습니다.\n• 최대 효과에 도달하면 다른 조건이 동일할 경우 횟수를 늘려도 계산 결과가 달라지지 않습니다.\n• 기존 계산식과 스킬 효과는 변경되지 않았습니다.\n\n혼동을 줄이기 위해 안내 문구를 추가했습니다. 제보 감사합니다! 🦆"},{"id":"2026-12-11-04","date":"2026.12.11","title":"예상 순이익 안내 추가","body":"• 예상 순이익에 소수점이 포함되는 이유를 안내하는 문구를 추가했습니다.\n• 스킬 효과와 재료 절약 확률 등을 반영한 기댓값이므로 소수점이 발생할 수 있습니다.\n• 기존 계산식과 소수점 표시 방식은 유지됩니다."},{"id":"2026-12-11-03","date":"2026.12.11","title":"이용 방법 안내 추가","body":"• 처음 이용하시는 분들을 위한 이용 방법 탭 추가\n• 요리 선택부터 재료 가격, 별등급, 스킬 및 버프 설정, 수익 계산까지 단계별 안내 제공\n• 자주 묻는 질문 및 수익 계산 시작하기 버튼 추가\n\n테스터분들의 피드백을 반영했습니다. 이용 중 불편한 점이 있다면 편하게 제보해 주세요. 🦆"},{"id":"2026-12-11-02","date":"2026.12.11","title":"2026.12.11 추가 업데이트","body":"• 요리 확인 후 다른 요리로 변경할 수 없던 오류 수정\n\n사이트를 제작한 지 얼마 되지 않아 당분간 수시로 업데이트가 진행될 예정입니다. 잦은 업데이트로 불편을 드려 죄송합니다.\n\n더욱 편리하고 정확한 계산기를 만들도록 노력하겠습니다. 감사합니다. 🦆"},{"id":"2026-12-11-01","date":"2026.12.11","title":"2026.12.11 업데이트","body":"• 최신 요리 패치 계산식 반영\n• 펫·도감 버프 입력 및 고정 기능 추가\n• 등대의 축복 자동 계산 추가\n• 별등급 없는 재료 빈별 고정\n• 새 버전 자동 감지 기능 추가\n• 공식 도감 갱신 전까지 일부 가격은 예상 수치로 제공"}];
 (()=>{let busy=false,notified=false,notices=publishedUpdateNotices,banner=null;const list=$('publishedUpdates'),tab=$('updatesTab'),key='hf-update-notice-seen';
-const render=()=>{list.textContent='';for(const notice of notices){const article=document.createElement('article');article.style.cssText='padding:12px 0;border-bottom:1px solid var(--line)';const heading=document.createElement('b');heading.textContent=notice.title;const date=document.createElement('div');date.className='small muted';date.textContent=notice.date;const body=document.createElement('div');body.style.whiteSpace='pre-wrap';body.textContent=notice.body;article.append(heading,date,body);list.append(article)}if(banner){banner.remove();banner=null}const unread=notices.length&&localStorage.getItem(key)!==notices[0].id;tab.textContent=unread?'업데이트 내용 ●':'업데이트 내용';if(!unread)return;banner=document.createElement('div');banner.className='card';banner.style.marginBottom='12px';const label=document.createElement('span');label.textContent='새 업데이트 공지가 있습니다. ';const button=document.createElement('button');button.textContent='내용 확인';button.onclick=()=>tab.click();banner.append(label,button);document.querySelector('.tabs').after(banner)};
-tab.addEventListener('click',()=>{if(notices.length)localStorage.setItem(key,notices[0].id);tab.textContent='업데이트 내용';if(banner){banner.remove();banner=null}});
+const isUrgent=notice=>notice?.priority==='urgent'||notice?.priority==='emergency'||notice?.type==='urgent'||notice?.type==='emergency'||/^\s*(?:🚨|🔴|\[긴급\]|긴급[\s:：])/u.test(notice?.title||'');
+const unseen=()=>{const seen=localStorage.getItem(key),index=notices.findIndex(n=>n.id===seen);return index<0?notices:notices.slice(0,index)};
+const render=()=>{list.textContent='';for(const notice of notices){const article=document.createElement('article');article.style.cssText='padding:12px 0;border-bottom:1px solid var(--line)';const heading=document.createElement('b');heading.textContent=notice.title;const date=document.createElement('div');date.className='small muted';date.textContent=notice.date;const body=document.createElement('div');body.style.whiteSpace='pre-wrap';body.textContent=notice.body;article.append(heading,date,body);list.append(article)}if(banner){banner.remove();banner=null}const unreadNotices=unseen(),unread=unreadNotices.length>0,urgent=unreadNotices.some(isUrgent);tab.textContent='🔔 업데이트 내용';if(unread){const dot=document.createElement('span');dot.className='hf-update-unread-dot'+(urgent?' is-urgent':'');dot.setAttribute('aria-label',urgent?'새 긴급 공지':'새 일반 공지');dot.title=urgent?'새 긴급 공지':'새 일반 공지';tab.append(' ',dot)}if(!unread)return;banner=document.createElement('div');banner.className='card';banner.style.marginBottom='12px';const label=document.createElement('span');label.textContent=urgent?'새 긴급 공지가 있습니다. ':'새 업데이트 공지가 있습니다. ';const button=document.createElement('button');button.textContent='내용 확인';button.onclick=()=>tab.click();banner.append(label,button);document.querySelector('.tabs').after(banner)};
+tab.addEventListener('click',()=>{if(notices.length)localStorage.setItem(key,notices[0].id);tab.textContent='🔔 업데이트 내용';if(banner){banner.remove();banner=null}});
 const pattern=/^const publishedUpdateNotices=(\[[^\n]*\]);$/m;
 const signature=doc=>Array.from(doc.querySelectorAll('script')).map(s=>s.textContent.replace(pattern,'const publishedUpdateNotices=[];')).join('\n')+'\n'+Array.from(doc.querySelectorAll('style')).map(s=>s.textContent).join('\n');
 const baseline=signature(document);
 const notify=()=>{if(notified)return;notified=true;const bar=document.createElement('div');bar.setAttribute('role','status');bar.style.cssText='position:fixed;bottom:12px;left:12px;right:12px;max-width:620px;margin:auto;z-index:9999;background:var(--panel);color:var(--text);border:1px solid var(--accent);border-radius:12px;padding:12px;box-shadow:0 4px 20px #0003';const msg=document.createElement('div');msg.textContent='새 버전이 배포되었습니다. 최신 버전을 이용하려면 새로고침해 주세요. 저장하지 않은 입력값은 사라질 수 있습니다.';const btn=document.createElement('button');btn.textContent='최신 버전 적용';btn.style.marginTop='8px';btn.onclick=()=>{const url=new URL(location.href);url.searchParams.set('v',Date.now());location.replace(url.href)};bar.append(msg,btn);document.body.append(bar)};
 
-const check=async()=>{if(busy)return;busy=true;try{const response=await fetch(location.pathname+'?hf_update_check='+Date.now(),{cache:'no-store'});if(!response.ok)throw Error('update check');const doc=new DOMParser().parseFromString(await response.text(),'text/html');const match=Array.from(doc.querySelectorAll('script')).map(s=>s.textContent.match(pattern)).find(Boolean);if(match){const next=JSON.parse(match[1]);if(Array.isArray(next)&&next.every(n=>n&&['id','date','title','body'].every(k=>typeof n[k]==='string'))&&JSON.stringify(next)!==JSON.stringify(notices)){notices=next;render()}}if(signature(doc)!==baseline)notify()}catch{}finally{busy=false}};
-render();check();setInterval(check,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});
+// One shared polling cycle drives both kinds of updates (every 15 seconds).
+// If an updated application needs a reload, do not show a newer notice against older UI.
+const check=async()=>{if(busy||notified)return;busy=true;try{const response=await fetch(location.pathname+'?hf_update_check='+Date.now(),{cache:'no-store'});if(!response.ok)throw Error('update check');const doc=new DOMParser().parseFromString(await response.text(),'text/html');if(signature(doc)!==baseline){notify();return}const match=Array.from(doc.querySelectorAll('script')).map(s=>s.textContent.match(pattern)).find(Boolean);if(match){const next=JSON.parse(match[1]);if(Array.isArray(next)&&next.every(n=>n&&['id','date','title','body'].every(k=>typeof n[k]==='string'))&&JSON.stringify(next)!==JSON.stringify(notices)){notices=next;render()}}}catch{}finally{busy=false}};
+render();check();setInterval(check,15000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});
 })();
 </script></body></html>
