@@ -423,6 +423,23 @@ section:not(#calc)>.card{padding:clamp(20px,2.8vw,30px);background:var(--ui-surf
 .hf-skill-detail-icon .hf-skill-icon-pixel{width:40px;height:40px}
 .hf-skill-node[data-state="learned"] .hf-skill-icon-pixel{filter:none}
 .hf-skill-node:not([data-state="learned"]) .hf-skill-icon-pixel{filter:grayscale(1) saturate(.3)}
+
+/* Current skill effects: calm, easy-to-scan benefit summaries. */
+.hf-skill-summary>h2{margin-bottom:9px}
+.hf-skill-summary>.muted{line-height:1.75;margin:0 0 17px}
+#skillEffects{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.hf-skill-effect-group{padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:var(--panel)}
+.hf-skill-effect-group h3{font-size:14px;margin:0 0 9px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.hf-skill-effect-row{display:flex;gap:11px;align-items:flex-start;padding:11px 0}
+.hf-skill-effect-row+.hf-skill-effect-row{border-top:1px solid var(--line)}
+.hf-skill-effect-marker{display:grid;place-items:center;border-radius:50%;background:var(--accent);color:#43351d;width:22px;height:22px;flex:0 0 22px;font-size:12px;font-weight:800}
+.hf-skill-effect-body{flex:1;min-width:0}
+.hf-skill-effect-top{display:flex;justify-content:space-between;align-items:center;gap:9px}
+.hf-skill-effect-top strong{font-size:13px}
+.hf-skill-effect-points{font-size:11px;color:var(--muted);white-space:nowrap}
+.hf-skill-effect-body p{font-size:13px;margin:5px 0 0;line-height:1.7;color:var(--text)}
+.hf-skill-effects-empty{grid-column:1/-1;text-align:center;background:var(--panel);padding:25px 14px;border:1px dashed var(--line);border-radius:15px;color:var(--muted);font-size:13px}
+
 </style>
 </head>
 <body>
@@ -477,7 +494,7 @@ section:not(#calc)>.card{padding:clamp(20px,2.8vw,30px);background:var(--ui-surf
 <div class="row"><div><label>재료 이름</label><input id="ingName" placeholder="예: 밀가루"></div><div><label>구매 유형</label><select id="ingType"><option value="player">플레이어 거래/채집</option><option value="npc">NPC 구매</option></select></div><div><label>개당 가격</label><input id="ingPrice" type="number" min="0" placeholder="0"></div><button class="primary" id="addIng">재료 추가</button></div></div>
 <div class="card"><table><thead><tr><th>재료</th><th>구분</th><th>가격</th><th>관리</th></tr></thead><tbody id="ingredientRows"></tbody></table></div></section>
 <section id="recipes"><div class="card"><h2>레시피 관리</h2><div class="row"><div class="recipe-picker"><label>레시피 이름</label><input id="recipeName" placeholder="요리 이름" autocomplete="off"><div id="manageRecipeDropdown" class="recipe-dropdown" hidden></div></div><div><label>토찌 판매 단가</label><input id="recipeSale" type="number" min="0" placeholder="0"></div><button class="primary" id="addRecipe">레시피 추가</button></div><p class="muted small">공식 요리 도감 80개가 기본 등록되어 있습니다. 직접 추가한 레시피도 함께 관리할 수 있습니다.</p></div><div id="recipeRows"></div></section>
-<section id="skills"><div class="card"><h2>요리 스킬트리</h2><b id="spentPoints">0 / 30 포인트</b> <button id="resetSkillTree">전체 초기화</button><p class="muted small">공식 도감 기준 3개 경로 · 각 경로 20단계. 앞 단계를 모두 채워야 다음 단계가 열리고, 선택지가 여러 개인 단계는 하나만 선택할 수 있어요.</p></div><div class="hf-skill-switch" id="hfSkillSwitch" role="group" aria-label="요리 스킬트리 경로"></div><div class="hf-skill-layout"><div class="hf-skill-map" id="skillPaths"></div><aside class="hf-skill-detail card" id="hfSkillDetail" aria-live="polite"></aside></div><div class="card"><h2>선택한 스킬</h2><div id="skillEffects" class="muted small"></div><p class="skill-note">선택 상태와 포인트는 이 브라우저에 저장됩니다. 스킬 효과를 수익 계산에 적용하는 기능은 실제 계산식이 필요한 항목을 별도로 연결해야 합니다.</p></div></section>
+<section id="skills"><div class="card"><h2>요리 스킬트리</h2><b id="spentPoints">0 / 30 포인트</b> <button id="resetSkillTree">전체 초기화</button><p class="muted small">공식 도감 기준 3개 경로 · 각 경로 20단계. 앞 단계를 모두 채워야 다음 단계가 열리고, 선택지가 여러 개인 단계는 하나만 선택할 수 있어요.</p></div><div class="hf-skill-switch" id="hfSkillSwitch" role="group" aria-label="요리 스킬트리 경로"></div><div class="hf-skill-layout"><div class="hf-skill-map" id="skillPaths"></div><aside class="hf-skill-detail card" id="hfSkillDetail" aria-live="polite"></aside></div><div class="card hf-skill-summary"><h2>✨ 적용 중인 스킬 효과</h2><p class="muted small">찍은 스킬의 현재 포인트 기준 효과를 경로별로 정리했어요. 스킬에 따라 적용 조건이 다르며, 버프 지속시간 등 일부 효과는 수익 계산 결과에 직접 표시되지 않을 수 있어요.</p><div id="skillEffects" aria-live="polite"></div><p class="skill-note">선택한 스킬과 포인트는 이 브라우저에 저장됩니다. 게임 내 확률과 실제 결과는 다를 수 있습니다.</p></div></section>
 <section id="guide"><div class="card"><h2>처음 이용하시나요?</h2><p>아래 순서대로 입력하면 요리 한 번당 예상 수익을 확인할 수 있습니다.</p><ol style="padding-left:24px;line-height:1.8"><li><b>스킬 포인트 설정</b><p>스킬 포인트 탭에서 게임 내 자신의 요리 스킬트리와 동일하게 설정한 뒤 수익 계산 탭으로 돌아오세요.</p></li><li><b>버프 및 조리 상태 설정</b><p>적용 중인 펫·도감 버프를 입력하고, 등대의 축복이나 기력 소진 상태에 해당하는 경우에만 체크하세요. 해당하는 스킬의 추가 입력 항목도 실제 상태에 맞게 설정하세요.</p></li><li><b>요리 선택</b><p>수익 계산 탭에서 요리 이름을 입력하거나 목록에서 선택한 뒤 확인 버튼을 누르세요.</p></li><li><b>재료 가격과 별등급 입력</b><p>재료 한 개당 실제 거래 가격과 사용할 재료의 별등급을 선택하세요. 가격 적용 버튼을 누르면 계산에 반영됩니다. 고정에 체크하면 단가가 자동 저장 및 적용됩니다. NPC 고정 가격 재료는 자동으로 표시됩니다.</p></li><li><b>수익 계산 및 결과 확인</b><p>수익 계산하기 버튼을 눌러 예상 재료비, 판매 수익, 순수익, 별등급별 확률을 확인하세요. 실제 결과는 확률에 따라 달라질 수 있습니다.</p></li></ol><button type="button" class="primary" id="guideStart">수익 계산 시작하기</button></div><div class="card"><h2>자주 묻는 질문</h2><p><b>다른 요리는 어떻게 계산하나요?</b><br>요리 목록을 다시 열어 다른 요리를 선택하고 확인을 누르세요.</p><p><b>가격은 매번 입력해야 하나요?</b><br>재료 가격 고정 기능을 이용하면 같은 브라우저에서 다시 사용할 수 있습니다.</p><p><b>오류나 불편한 점이 있나요?</b><br>제작자 김오리에게 디스코드로 제보해 주세요.</p></div></section><section id="updates"><div class="card"><h2>업데이트 내용</h2><div id="publishedUpdates" class="muted">등록된 업데이트 공지가 없습니다.</div></div></section><aside style="margin:12px 0;padding:12px;border:1px solid var(--line);border-radius:10px;font-size:13px"><b>최신 요리 패치 임시 반영</b><div>요리 몫 690골드, 소진 조리 배율 0.21, 50골드 단위 반올림 적용. 공식 도감 갱신 전까지 일부 재료 가치 및 요리 판매가는 기존 자료를 기반으로 한 예상 수치입니다.</div></aside><aside aria-label="이용 시 주의사항" style="margin:24px 0 12px;padding:16px;border:1px solid var(--line);border-radius:12px;font-size:13px;line-height:1.7"><b>⚠️ 이용 시 주의사항</b><ul style="margin:8px 0 0;padding-left:20px"><li>본 사이트는 하이퍼팜의 공식 사이트가 아닌 개인 제작 요리 수익 계산기입니다.</li><li>계산 결과는 확률에 따른 기댓값으로, 실제 요리 결과 및 수익과 차이가 발생할 수 있습니다.</li><li>재료의 시장 거래 가격은 직접 입력해야 하며, 시세 변동에 따라 수익이 달라질 수 있습니다.</li><li>일부 스킬 및 버프 효과의 계산 결과에는 오차가 있을 수 있습니다.</li><li>재료 단가, 스킬트리 등의 개인 설정은 사용 중인 브라우저에 저장되며, 브라우저 데이터 삭제 시 초기화될 수 있습니다.</li><li>게임 업데이트에 따라 실제 판매 가격 및 요리 시스템과 차이가 발생할 수 있습니다.</li><li>계산 오류나 잘못된 정보가 있다면 제작자 김오리에게 제보 부탁드립니다.</li></ul></aside></main><footer>HyperFarm 요리연구소 · 데이터는 현재 사용 중인 브라우저에 저장됩니다. · <a href="https://hyperf.kr/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;text-underline-offset:2px;">출처: 하이퍼팜 공식 사이트</a></footer>
 <script>
 const $=id=>document.getElementById(id), won=n=>Number(n).toLocaleString('ko-KR',{maximumFractionDigits:resultDigits})+'원';
@@ -1024,6 +1041,61 @@ function hfSkillDetailRender(){
  plus.disabled=!available||state.points>=g[1]||skTotal()>=30&&!(learned);
  controls.append(minus,amount,plus);panel.append(top,description,info,controls);
 }
+/* Summarize unlocked skill benefits without touching any cooking calculation. */
+function hfSkillEffectText(name,description,points){
+ const fixed={
+  '재료 세이버':()=> '요리 완료 시 재료 미소모 확률 +'+(points*.75).toFixed(2).replace(/\\.?0+$/,'')+'% (합산 상한 35%, 실패 시 미발동)',
+  '에너지 세이버':()=> '요리 시작 시 에너지 미소모 확률 +'+(points*.75).toFixed(2).replace(/\\.?0+$/,'')+'% (에너지 절약 시 경험치 없음)',
+  '보너스 디쉬':()=> '요리 완료 시 추가 요리 확률 +'+(points*.75).toFixed(2).replace(/\\.?0+$/,'')+'%',
+  '럭키 쿠킹':()=> '추가 드롭 확률 +'+(points*.75).toFixed(2).replace(/\\.?0+$/,'')+'%',
+  '프리미엄 쿠킹':()=> '요리 별 등급 보너스 +'+(points*.75).toFixed(2).replace(/\\.?0+$/,'')+'%',
+  '재료 마스터':()=> '요리 완료 시 재료 절약 확률 +'+(points*.75).toFixed(2).replace(/\\.?0+$/,'')+'%',
+  '에너지 마스터':()=> '요리 시작 시 에너지 절약 확률 +'+(points*.75).toFixed(2).replace(/\\.?0+$/,'')+'%',
+  '프리미엄 터치':()=> '요리 별 등급 보너스 +'+(points*2.5).toFixed(1).replace(/\\.?0+$/,'')+'%',
+  '스타 인퓨전':()=> '재료 별등급 점수당 요리 별 보너스 +'+(points*.6).toFixed(1).replace(/\\.?0+$/,'')+'% (은 1·금 2·이리듐 3점)',
+  '세이프 쿠킹':()=> '요리 성공 확률 보정 +'+(points*8)+'%',
+  '슬로우 쿠킹':()=> '내 요리 버프 지속시간 +'+(points*5)+'%',
+  '리치 플레이버':()=> '내 요리 버프 수치 +'+(points*5)+'%',
+  '쉐어 부스트':()=> '나눔 버프 세기 +'+(points*5)+'%',
+  '와이드 쉐어':()=> '나눔 반경 +'+(points*8)+'블록',
+  '프렙 마스터':()=> '채집·낚시·농사 재료 조리 시 재료 한 종류 미소모 확률 +'+(points*2.5)+'%',
+  '믹스 플레이트':()=> '재료 3종류 요리 시 별 보너스 +'+points+'%',
+  '제철 스페셜':()=> '주력 산지 요리 성공 확률 보정 +'+(points*10)+'%',
+  '롱 스페셜':()=> '내 요리 활동 버프 지속시간 +'+(points*10)+'%',
+  '프리미엄 스페셜':()=> '주력 산지 요리 별 보너스 +'+points+'%',
+  '제로 웨이스트':()=> '요리 완료 시 재료 절약 확률 +'+(points*2)+'% (실패 시 미발동)',
+  '스페셜 프라이드':()=> '주력 산지 요리 별 보너스 +'+points+'%'
+ };
+ return fixed[name]?fixed[name]():description;
+}
+function hfRenderSkillEffects(){
+ const host=$('skillEffects');host.replaceChildren();
+ let total=0;
+ for(const path of skillPaths){
+  const active=path.groups.map(group=>{
+   const state=skState(path,group);
+   return state.choice!==null&&state.points>0&&group[2][state.choice]?{group,state,entry:group[2][state.choice]}:null;
+  }).filter(Boolean);
+  if(!active.length)continue;
+  total+=active.length;
+  const section=document.createElement('section');section.className='hf-skill-effect-group';
+  section.style.display='block';
+  const heading=document.createElement('h3');heading.textContent=path.name;section.append(heading);
+  for(const {group,state,entry} of active){
+   const row=document.createElement('div');row.className='hf-skill-effect-row';
+   const dot=document.createElement('span');dot.className='hf-skill-effect-marker';dot.setAttribute('aria-hidden','true');dot.textContent='✓';
+   const body=document.createElement('div');body.className='hf-skill-effect-body';
+   const line=document.createElement('div');line.className='hf-skill-effect-top';
+   const label=document.createElement('strong');label.textContent=entry[0];
+   const count=document.createElement('span');count.className='hf-skill-effect-points';count.textContent=state.points+'/'+group[1]+'P';
+   line.append(label,count);
+   const effect=document.createElement('p');effect.textContent=hfSkillEffectText(entry[0],entry[1],state.points);
+   body.append(line,effect);row.append(dot,body);section.append(row);
+  }
+  host.append(section);
+ }
+ if(!total){const empty=document.createElement('div');empty.className='hf-skill-effects-empty';empty.textContent='아직 선택한 스킬이 없어요. 위 스킬트리에서 스킬을 찍으면 효과가 여기에 정리됩니다.';host.append(empty)}
+}
 function renderSkillTree(){
  $('spentPoints').textContent=skTotal()+' / 30 포인트';
  const switcher=$('hfSkillSwitch');switcher.replaceChildren();
@@ -1057,8 +1129,7 @@ function renderSkillTree(){
   if(i<selectedPath.groups.length-1){const connector=document.createElement('div');connector.className='hf-skill-stage-connector';connector.dataset.linked=String(skDone(selectedPath,g));connector.dataset.split=String(g[2].length>1||selectedPath.groups[i+1][2].length>1);track.append(connector)}
  });
  map.append(track);hfSkillDetailRender();
- let chosen=[];skillPaths.forEach(p=>p.groups.forEach(g=>{let s=skState(p,g);if(s.choice!==null&&s.points)chosen.push('<li>'+p.name+' · '+g[2][s.choice][0]+' ('+s.points+'/'+g[1]+')</li>')}));
- $('skillEffects').innerHTML=chosen.length?'<ul>'+chosen.join('')+'</ul>':'선택한 스킬이 없습니다.';
+ hfRenderSkillEffects();
 }
 function saveSkillTree(){localStorage.setItem('hf-skill-tree',JSON.stringify(skillTree));renderSkillTree();refreshSkillContext()}
 $('hfSkillDetail').addEventListener('click',e=>{
