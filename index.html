@@ -319,13 +319,43 @@ section:not(#calc)>.card{padding:clamp(20px,2.8vw,30px);background:var(--ui-surf
 .hf-history-empty{text-align:center;padding:38px 18px;border:1px dashed var(--line);border-radius:16px;color:var(--muted)}
 @media(max-width:600px){.hf-history-header{gap:10px}.hf-history-item{padding:14px}.hf-history-profit{font-size:17px}.hf-history-detail-row>span:first-child{flex-basis:90px}.hf-history-header h2{font-size:20px}}
 
+
+/* Recipe comparison: clear two/three-column cards sourced only from saved calculations. */
+.hf-compare-panel{background:var(--ui-surface)}
+.hf-compare-heading{display:flex;align-items:start;justify-content:space-between;gap:14px;margin-bottom:20px}
+.hf-compare-heading h2{font-size:22px;margin:0 0 7px}
+.hf-compare-heading p{margin:0;max-width:650px}
+#hfCompareClear{white-space:nowrap;font-size:12px;background:transparent;color:var(--muted)}
+.hf-compare-choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.hf-compare-slot{min-width:0}
+.hf-compare-slot label{font-weight:700;margin:0 0 7px}
+.hf-compare-slot select{min-width:0;max-width:100%;height:48px;border-radius:13px}
+.hf-compare-selection{min-height:34px;font-size:12px;color:var(--muted);margin:13px 0 4px}
+.hf-compare-results{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin-top:14px}
+.hf-compare-card{min-width:0;border:1px solid var(--line);background:var(--panel);border-radius:18px;padding:18px;overflow-wrap:anywhere}
+.hf-compare-card.hf-compare-best{border-color:var(--accent);background:var(--ui-warm);box-shadow:0 4px 16px rgba(152,107,40,.055)}
+.hf-compare-rank{font-size:11px;font-weight:800;color:var(--muted);margin-bottom:9px}
+.hf-compare-best .hf-compare-rank{color:var(--text)}
+.hf-compare-name{font-size:17px;font-weight:800;line-height:1.4}
+.hf-compare-datetime{font-size:11px;color:var(--muted);margin-top:4px}
+.hf-compare-key{font-size:12px;color:var(--muted);margin:16px 0 4px}
+.hf-compare-value{font-size:clamp(20px,2.8vw,26px);font-weight:800;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.hf-compare-extra{padding-top:12px;margin-top:13px;border-top:1px solid var(--line);font-size:12px;line-height:1.8}
+.hf-compare-extra>div{display:flex;justify-content:space-between;gap:9px}
+.hf-compare-extra span:first-child{color:var(--muted)}
+.hf-compare-extra span:last-child{text-align:right;overflow-wrap:anywhere}
+.hf-compare-empty{grid-column:1/-1;padding:30px 18px;border:1px dashed var(--line);border-radius:15px;background:var(--panel);text-align:center;color:var(--muted);font-size:13px}
+.hf-compare-footnote{margin:19px 0 0;line-height:1.8}
+@media(max-width:780px){.hf-compare-results{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:540px){.hf-compare-heading h2{font-size:20px}.hf-compare-results{grid-template-columns:1fr}.hf-compare-heading{flex-wrap:wrap}.hf-compare-card{padding:16px}}
+
 </style>
 </head>
 <body>
 <header><div><h1>🍳 하이퍼팜 요리연구소</h1><p>토찌 판매 기준 요리 재료비 · 수익 계산기</p></div><div class="header-actions"><details id="hfPraiseDetails" style="position:relative;display:inline-block"><summary aria-label="김오리에게 칭찬하기" style="list-style:none;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:5px;border:1px solid #b6a15d;border-radius:9px;padding:7px 10px;font-size:12px;font-weight:700;color:var(--text);white-space:nowrap">💛 칭찬하기</summary><div style="position:absolute;right:0;top:calc(100% + 10px);width:min(350px,90vw);height:370px;z-index:100;background:#292823;border:1px solid #84734c;border-radius:12px;box-shadow:0 10px 28px #0005;overflow:hidden"><iframe id="hfPraiseFrame" onload="if(!window.hfPraiseCloseBound){window.hfPraiseCloseBound=true;window.addEventListener('message',function(e){const f=document.getElementById('hfPraiseFrame');if(e.origin==='https://hyperfarm-praise-relay.vercel.app'&&f&&e.source===f.contentWindow&&e.data==='hf-praise-sent'){document.getElementById('hfPraiseDetails').open=false;f.src=f.src}})}" title="김오리에게 칭찬 보내기" src="https://hyperfarm-praise-relay.vercel.app/api/praise" loading="lazy" referrerpolicy="no-referrer" style="width:100%;height:100%;border:0" ></iframe></div></details><label for="hfCursorSelect" style="font-size:12px;font-weight:700;white-space:nowrap">커서</label><select id="hfCursorSelect" aria-label="마우스 커서 선택" title="마우스 커서 선택"><option value="off">OFF</option><option value="goose">🪿</option><option value="chick">🐤</option></select><a class="creator-discord" href="https://discord.com/users/343281403259256832" target="_blank" rel="noopener noreferrer" aria-label="제작자 김오리 디스코드 프로필 열기"><img src="data:image/webp;base64,UklGRi4DAABXRUJQVlA4ICIDAADQDwCdASowADAAPqlGmUmmI6IhKq1QwBUJaQDSs38/2LwX8SvqaOn2e4E74PvXyQf4DfDOLf1niP0lONz0Ts8L077BX6377c3E38QxdUDVv85QghFp7kqG++6kZ33FEoHK6xxpZvnmrXESLEVVu7D8MRBynhUKXy02n6s8XwuOjflVtQ/JaxAA/v6Htkd4mj6VwNJ/n29i4gURZv4Bf8iGsqx9Ee7UJffxuPsn5XpZ7b30OX+RAbRyjG0ei9d9XHJ78FKO//n3CNojeJB92FT1qOXnT7dK8VjfOI6tb7fQPwKn8+vzdUEt8hPlsy1Tb86dWCT2yoAYpiGXy8n8I5LM/iXwJyTcPFrN7Ez3V0zamsb45az5ZZ6j8H3tMizrq7ABWOtqu9hK2xSz2KlO3DxKoC5v00Y2rhi/Cz5hA+apFLYi1Z4uftQ3Oud0yNcwmupX+JMog6ur8Wl+VZu1uU1aK7SFz8lQdxJtDuxUhtn4In/IX2xrBphbrEieT7ZS5msaHgLE2HZtlK9nT0tyyxC2FVomEejAgeO2AONtdUgqMXluXkl4f3lUjoHdrxoceCaggdExi+QI4KSwgGICRZkMYszuV0/4LTdS27vRtW6vB0Ij7O0pfNyUjEO4AHqdw+LDuT/xpa9ejls+igunCNP+HkYjrHSbq0Q6ml/tQA9mH+IwKJeJllzca6WzRcc2TUYKlq9z5C3Z80i/IuFnHjbh+hlihViB1u5vKhHAs8plOT5aTu8E+GY+fq1uaEWnQq1k7rDTQ74LB5hqxxSYLW1nntJA+1Vow5rcnLtrVZVs7R6EEHEQtIiPUkURG2Fr9Fxu4Kid+1w6OG2QibPgfLAWrp73D12mcK4/nR/FjgTM6a1c9kDbAwuNcEbkAi53KNqSe5dqJbkOkeplPaQDj1yjsZH4QBtplsi38zTAXeXeSumFtGsmoavK55HuDIL37bkIY6+X6E77/I/9k6JVXEWrkarK6crXH6PubtCFbWTjgZKWIhxXeZSWUBYHncdaDvFQwXtITl68fZvejFXe4VerCaq3HaQgNAgrjzWAli4AAAAA" alt="" width="32" height="32"><span><b>김오리</b><small>Discord · 제작자</small></span></a><button id="themeBtn">🌙 다크 모드</button></div></header>
 <main>
 <div class="tabs">
-<button class="tab active" data-tab="calc">수익 계산</button><button class="tab" data-tab="skills">스킬 포인트</button><button class="tab" data-tab="history">계산 기록</button><button class="tab" data-tab="updates" id="updatesTab">업데이트 내용</button><button class="tab" data-tab="guide">이용 방법</button>
+<button class="tab active" data-tab="calc">수익 계산</button><button class="tab" data-tab="skills">스킬 포인트</button><button class="tab" data-tab="history">계산 기록</button><button class="tab" data-tab="compare">요리 비교</button><button class="tab" data-tab="updates" id="updatesTab">업데이트 내용</button><button class="tab" data-tab="guide">이용 방법</button>
 </div>
 <section id="calc" class="active">
 <div class="card"><h2>요리 수익 계산</h2><div class="grid">
@@ -354,6 +384,18 @@ section:not(#calc)>.card{padding:clamp(20px,2.8vw,30px);background:var(--ui-surf
  <div class="card hf-history-panel">
   <div class="hf-history-header"><div><h2>🕘 계산 기록</h2><p class="muted small">직접 계산한 결과를 이 브라우저에 최대 30개까지 보관해요. 기록은 다른 기기와 동기화되지 않습니다.</p></div><button id="hfHistoryClear" type="button">전체 삭제</button></div>
   <div id="hfHistoryList" class="hf-history-list" aria-live="polite"></div>
+ </div>
+</section>
+<section id="compare">
+ <div class="card hf-compare-panel">
+  <div class="hf-compare-heading">
+   <div><h2>⚖️ 요리 비교</h2><p class="muted small">저장된 계산 기록에서 2~3개를 선택해 비교해요. 조리 횟수가 다를 수 있으므로 1회당 예상 순이익을 기준으로 순위를 표시합니다.</p></div>
+   <button type="button" id="hfCompareClear">선택 초기화</button>
+  </div>
+  <div id="hfCompareChoices" class="hf-compare-choices"></div>
+  <div id="hfCompareSelection" class="hf-compare-selection" aria-live="polite"></div>
+  <div id="hfCompareResults" class="hf-compare-results" aria-live="polite"></div>
+  <p class="muted small hf-compare-footnote">※ 저장 당시의 재료 가격·등급·스킬·버프를 사용한 계산 결과입니다. 이 메뉴에서 다시 계산하지 않으며, 다른 조건으로 계산한 기록은 직접 비교할 때 주의하세요. 전체 순이익은 각 기록의 실제 조리 횟수를 기준으로 표시합니다.</p>
  </div>
 </section>
 <section id="ingredients"><div class="card"><h2>재료 가격 관리</h2><p class="muted small">플레이어 거래 재료는 시세를 직접 입력하고, NPC 구매 재료도 가격을 추가·수정·삭제할 수 있습니다.</p>
@@ -700,8 +742,72 @@ function hfHistoryRow(label,value){
  const key=document.createElement('span'),val=document.createElement('span');
  key.textContent=label;val.textContent=value||'—';row.append(key,val);return row;
 }
+
+/* Compare stored snapshots only. Never invoke the original calculator or reprice recipes. */
+const hfCompareSelected=[null,null,null];
+const hfCompareReadMoney=value=>{
+ const match=String(value??'').replace(/,/g,'').match(/-?\d+(?:\.\d+)?/);
+ return match?Number(match[0]):NaN;
+};
+function hfCompareMoney(value){
+ return Number(value).toLocaleString('ko-KR',{maximumFractionDigits:2})+'원';
+}
+function hfCompareEligible(){
+ return hfHistoryRecords.filter(x=>x&&typeof x.recipe==='string'&&Number.isFinite(hfCompareReadMoney(x.avgProfit))&&x.avgProfit.includes('원')&&Number.isSafeInteger(Number(x.count))&&Number(x.count)>0);
+}
+function hfCompareRender(){
+ const eligible=hfCompareEligible(),byId=new Map(eligible.map(x=>[x.id,x]));
+ for(let i=0;i<hfCompareSelected.length;i++)if(!byId.has(hfCompareSelected[i]))hfCompareSelected[i]=null;
+ const area=$('hfCompareChoices');area.replaceChildren();
+ for(let i=0;i<3;i++){
+  const slot=document.createElement('div');slot.className='hf-compare-slot';
+  const label=document.createElement('label');label.textContent='비교 '+(i+1)+(i===2?' (선택)':'');label.htmlFor='hfCompareSlot'+i;
+  const select=document.createElement('select');select.id=label.htmlFor;
+  const empty=document.createElement('option');empty.value='';empty.textContent='계산 기록 선택';select.append(empty);
+  for(const record of eligible){
+   const option=document.createElement('option');option.value=record.id;
+   option.textContent=record.recipe+' · '+Number(record.count).toLocaleString('ko-KR')+'회 · '+new Date(record.time).toLocaleString('ko-KR');
+   if(hfCompareSelected.some((v,j)=>i!==j&&v===record.id))option.disabled=true;
+   select.append(option);
+  }
+  select.value=hfCompareSelected[i]||'';
+  select.onchange=()=>{
+   hfCompareSelected[i]=select.value||null;
+   hfCompareRender();
+  };
+  slot.append(label,select);area.append(slot);
+ }
+ const chosen=hfCompareSelected.filter(Boolean).map(id=>byId.get(id)).filter(Boolean);
+ const info=$('hfCompareSelection'),out=$('hfCompareResults');out.replaceChildren();
+ $('hfCompareClear').disabled=!chosen.length;
+ if(eligible.length<2){info.textContent='비교하려면 수익 계산을 두 번 이상 실행해 계산 기록을 저장해 주세요.';const empty=document.createElement('div');empty.className='hf-compare-empty';empty.textContent='아직 비교할 계산 기록이 부족해요. 수익 계산 탭에서 요리를 계산해 보세요.';out.append(empty);return}
+ if(chosen.length<2){info.textContent='계산 기록 '+chosen.length+'개 선택됨 · 비교하려면 2개 이상 선택하세요.';const empty=document.createElement('div');empty.className='hf-compare-empty';empty.textContent='비교할 요리 2~3개를 위에서 선택해 주세요.';out.append(empty);return}
+ info.textContent='비교 '+chosen.length+'개 · 1회당 예상 순이익 높은 순';
+ const sorted=chosen.slice().sort((a,b)=>hfCompareReadMoney(b.avgProfit)-hfCompareReadMoney(a.avgProfit));
+ for(let i=0;i<sorted.length;i++){
+  const record=sorted[i],card=document.createElement('article');card.className='hf-compare-card'+(i===0?' hf-compare-best':'');
+  const rank=document.createElement('div');rank.className='hf-compare-rank';rank.textContent=i===0?'🏆 1회당 수익 1위':(i+1)+'위';
+  const name=document.createElement('div');name.className='hf-compare-name';name.textContent=record.recipe;
+  const date=document.createElement('div');date.className='hf-compare-datetime';date.textContent=new Date(record.time).toLocaleString('ko-KR');
+  const key=document.createElement('div');key.className='hf-compare-key';key.textContent='1회당 예상 순이익';
+  const value=document.createElement('div');value.className='hf-compare-value';value.textContent=record.avgProfit;
+  const extras=document.createElement('div');extras.className='hf-compare-extra';
+  const add=(title,val)=>{const line=document.createElement('div'),a=document.createElement('span'),b=document.createElement('span');a.textContent=title;b.textContent=val;line.append(a,b);extras.append(line)};
+  const total=Number(record.count)>1?record.profit:record.avgProfit;
+  add('총 조리 횟수',Number(record.count).toLocaleString('ko-KR')+'회');
+  add('예상 총 순이익',total);
+  add('기본 재료비',record.cost);
+  add('요리 등급',record.grade||'—');
+  const delta=hfCompareReadMoney(sorted[0].avgProfit)-hfCompareReadMoney(record.avgProfit);
+  if(i>0)add('1위와 차이',hfCompareMoney(delta)+'/회');
+  card.append(rank,name,date,key,value,extras);out.append(card);
+ }
+}
+$('hfCompareClear').onclick=()=>{hfCompareSelected.fill(null);hfCompareRender()};
+
 function hfHistoryRender(){
  const host=$('hfHistoryList');host.replaceChildren();
+ hfCompareRender();
  $('hfHistoryClear').disabled=!hfHistoryRecords.length;
  if(!hfHistoryRecords.length){const empty=document.createElement('div');empty.className='hf-history-empty';empty.textContent='아직 계산 기록이 없어요. 수익 계산 탭에서 계산하면 여기에 저장됩니다.';host.append(empty);return}
  for(const record of hfHistoryRecords){
