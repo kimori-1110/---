@@ -440,6 +440,11 @@ section:not(#calc)>.card{padding:clamp(20px,2.8vw,30px);background:var(--ui-surf
 .hf-skill-effect-body p{font-size:13px;margin:5px 0 0;line-height:1.7;color:var(--text)}
 .hf-skill-effects-empty{grid-column:1/-1;text-align:center;background:var(--panel);padding:25px 14px;border:1px dashed var(--line);border-radius:15px;color:var(--muted);font-size:13px}
 
+
+/* Make prerequisite steps discoverable instead of silently disabling a skill. */
+.hf-skill-prereq-jump{display:block;margin:12px auto 0;width:100%;padding:10px 14px;background:var(--ui-warm);border:1px solid var(--accent);color:var(--text);border-radius:11px;font-size:13px;font-weight:700}
+.hf-skill-detail-state{line-height:1.7}
+.hf-skill-detail-actions button[disabled]{opacity:.4;cursor:not-allowed}
 </style>
 </head>
 <body>
@@ -1033,13 +1038,22 @@ function hfSkillDetailRender(){
  header.append(title,stage);top.append(ico,header);
  const description=document.createElement('div');description.className='hf-skill-detail-description';description.textContent=entry[1];
  const info=document.createElement('p');info.className='hf-skill-detail-state';
- info.textContent=learned?'배운 스킬 · 현재 '+state.points+' / '+g[1]+' 포인트':available?'선택 가능한 스킬 · 최대 '+g[1]+' 포인트':state.choice!==null?'이 단계에서 다른 스킬을 선택했어요.':'앞 단계를 먼저 모두 채우면 열려요.';
+ const index=p.groups.indexOf(g),prev=index>0?p.groups[index-1]:null,prevState=prev?skState(p,prev):null;
+ const prerequisiteMissing=prev&&!skDone(p,prev),otherChoice=state.choice!==null&&state.choice!==j,capReached=skTotal()>=30;
+ info.textContent=prerequisiteMissing?'🔒 앞 단계 '+prev[0]+'의 포인트를 '+prev[1]+'/'+prev[1]+'까지 먼저 채워 주세요. (현재 '+(prevState.points||0)+'/'+prev[1]+')':otherChoice?'🔒 같은 단계에서 이미 다른 스킬을 선택했어요.':learned?'배운 스킬 · 현재 '+state.points+' / '+g[1]+' 포인트':capReached?'포인트를 모두 사용했어요. (30/30)':available?'선택 가능한 스킬 · 최대 '+g[1]+' 포인트':'앞 단계를 먼저 채워 주세요.';
  const controls=document.createElement('div');controls.className='hf-skill-detail-actions';
  const minus=document.createElement('button');minus.type='button';minus.textContent='−';minus.dataset.sksub=key;minus.dataset.choice=String(j);minus.disabled=!learned;
  const amount=document.createElement('strong');amount.textContent=(learned?state.points:0)+' / '+g[1];
  const plus=document.createElement('button');plus.type='button';plus.textContent='+';plus.dataset.skadd=key;plus.dataset.choice=String(j);
- plus.disabled=!available||state.points>=g[1]||skTotal()>=30&&!(learned);
+ plus.disabled=state.points>=g[1]||capReached;
+ if(prerequisiteMissing||otherChoice){plus.title=prerequisiteMissing?'앞 단계를 먼저 완료해야 합니다.':'이미 다른 선택지를 배웠습니다.';plus.setAttribute('aria-label',plus.title)}
  controls.append(minus,amount,plus);panel.append(top,description,info,controls);
+ if(prerequisiteMissing){
+  const jump=document.createElement('button');jump.type='button';jump.className='hf-skill-prereq-jump';
+  jump.textContent='← '+prev[0]+'단계로 이동 · '+(prevState.points||0)+'/'+prev[1]+'P';
+  jump.onclick=()=>{hfSelectedSkill={key:skKey(p,prev),choice:prevState.choice===null?0:prevState.choice};renderSkillTree()};
+  panel.append(jump);
+ }
 }
 /* Summarize unlocked skill benefits without touching any cooking calculation. */
 function hfSkillEffectText(name,description,points){
@@ -1136,7 +1150,7 @@ $('hfSkillDetail').addEventListener('click',e=>{
  const el=e.target.closest('[data-skadd],[data-sksub]');if(!el)return;
  const add=el.hasAttribute('data-skadd'),key=add?el.dataset.skadd:el.dataset.sksub,j=Number(el.dataset.choice);
  const p=skillPaths.find(x=>x.groups.some(g=>skKey(x,g)===key)),g=p.groups.find(x=>skKey(p,x)===key),s=skState(p,g),idx=p.groups.indexOf(g);
- if(add){if(idx&& !skDone(p,p.groups[idx-1]))return;if(skTotal()>=30)return alert('최대 30포인트까지 배분할 수 있어요.');if(s.choice!==null&&s.choice!==j)return alert('이 단계는 하나만 선택할 수 있어요.');if(s.points>=g[1])return;skillTree[key]={choice:j,points:s.points+1}}
+ if(add){if(idx&& !skDone(p,p.groups[idx-1])){const prev=p.groups[idx-1];const have=skState(p,prev).points||0;alert(prev[0]+'단계를 먼저 '+prev[1]+'/'+prev[1]+'포인트까지 찍어야 합니다. 현재 '+have+'/'+prev[1]+'포인트예요.');return}if(skTotal()>=30)return alert('최대 30포인트까지 배분할 수 있어요.');if(s.choice!==null&&s.choice!==j)return alert('이 단계는 하나만 선택할 수 있어요.');if(s.points>=g[1])return;skillTree[key]={choice:j,points:s.points+1}}
  else{if(idx<p.groups.length-1&&p.groups.slice(idx+1).some(x=>skState(p,x).points>0))return alert('뒤 단계 스킬을 먼저 되돌려 주세요.');if(s.points===1)delete skillTree[key];else if(s.points>1)skillTree[key]={choice:j,points:s.points-1}}
  saveSkillTree();
 });
