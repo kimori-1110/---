@@ -221,6 +221,77 @@ summary.hf-help-heading::marker{color:var(--muted)}
 .hf-update-unread-dot.is-urgent{background:#df4e47;box-shadow:0 0 0 2px rgba(223,78,71,.16)}
 [data-theme="dark"] .hf-update-unread-dot.is-urgent{background:#ff7167;box-shadow:0 0 0 2px rgba(255,113,103,.20)}
 [data-theme="dark"] .hf-update-unread-dot{background:#ffce64;box-shadow:0 0 0 2px rgba(255,206,100,.20)}
+
+/* UI refinement v2: calm editorial hierarchy rather than stacked rectangular forms. */
+:root{--ui-surface:#ffffff;--ui-warm:#fff8e9;--ui-shadow:0 8px 30px rgba(91,67,31,.055)}
+[data-theme="dark"]{--ui-surface:#302d27;--ui-warm:#393228;--ui-shadow:0 8px 30px rgba(0,0,0,.13)}
+main{max-width:1040px;margin-top:32px}
+header{background:linear-gradient(120deg,var(--panel),var(--bg));border-bottom-color:var(--line)}
+header h1{font-weight:800;letter-spacing:-.045em}
+#calc>.card:first-of-type{padding:clamp(22px,3.4vw,34px);background:var(--ui-surface);box-shadow:var(--ui-shadow)}
+#calc>.card:first-of-type>h2{font-size:clamp(21px,2.5vw,25px);font-weight:800;margin-bottom:25px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+#calc>.card:first-of-type>h2::before{content:"";display:inline-block;width:7px;height:21px;vertical-align:-3px;margin-right:11px;border-radius:10px;background:var(--accent)}
+.tabs{width:100%;gap:7px;background:transparent;border:0;padding:0;margin-bottom:24px;border-radius:0}
+.tab{border:1px solid transparent!important;background:transparent;border-radius:13px;padding:11px 17px;font-size:14px;font-weight:650;color:var(--muted)}
+.tab:hover{color:var(--text);background:var(--panel)}
+.tab.active{background:var(--ui-warm);color:var(--text);border-color:var(--line)!important;box-shadow:none;position:relative}
+.tab.active::after{content:"";position:absolute;bottom:0;left:18px;right:18px;height:3px;background:var(--accent);border-radius:6px 6px 0 0}
+#calc .recipe-entry-row{display:block;max-width:510px}
+#calc .recipe-entry-row>.recipe-picker{max-width:510px}
+#calc .recipe-entry-row .recipe-input-wrap{height:50px;border-radius:14px}
+#calc .recipe-entry-row .recipe-input-wrap>input{height:48px;min-height:48px;padding-inline:15px}
+#calc .recipe-entry-row #confirmRecipe{width:128px!important;max-width:100%;min-height:42px;margin-top:12px!important}
+.recipe-list-toggle{height:48px;min-height:48px}
+#calc .recipe-entry-row .recipe-list-toggle{height:48px!important;min-height:48px!important}
+#calc>.card:first-of-type>.grid{row-gap:18px}
+#calc .hf-help-heading{margin-top:9px}
+#calc .recipe-picker>label,#calc .hf-help-heading>label{font-size:13px;letter-spacing:.006em}
+#calc #recipeIngredientInputs:not([hidden]){margin-top:17px;gap:13px}
+#calc #recipeIngredientInputs .ingredient-entry{padding:13px 14px 15px;border:1px solid var(--line);border-radius:15px;background:var(--panel)}
+#calc #recipeIngredientInputs .ingredient-entry label{margin-top:0}
+#calc #gradePicker:not([hidden]){margin-top:10px;padding:14px 15px;border:1px solid var(--line);border-radius:15px;background:var(--panel)}
+#calc #gradePicker .grade-options{gap:8px}
+#calc #gradePicker .grade-option{border-radius:12px;min-height:60px}
+#calc #recipeIngredients{line-height:1.75}
+#calc #bulkCount,#calc #resultDigits{max-width:510px;height:49px;border-radius:14px;padding-inline:14px}
+#calc .advanced-settings{max-width:680px;margin:27px 0 26px;border:1px solid var(--line);border-radius:17px;box-shadow:none;background:var(--panel)}
+#calc .advanced-settings>summary{background:var(--ui-warm);padding:18px 19px}
+#calc .advanced-settings-icon{background:var(--ui-surface);border:0;border-radius:13px;width:42px;height:42px;flex-basis:42px}
+#calc .advanced-settings-state{background:var(--ui-surface);border-color:var(--line);font-size:12px}
+#calc>.card:first-of-type>button#calculate{min-height:52px;min-width:230px;border-radius:14px;margin-top:6px;padding:13px 25px;font-size:15px;background:var(--accent);box-shadow:0 6px 17px rgba(159,110,37,.11);border-color:transparent}
+#calc>.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
+#calc>.grid>.card{min-width:0;margin:0;padding:21px 20px;background:var(--ui-surface);border-radius:18px;box-shadow:var(--ui-shadow)}
+#calc>.grid>.card>.muted:first-child{font-size:12px;font-weight:700;margin-bottom:9px}
+#calc>.grid>.card .stat{font-size:clamp(21px,2.4vw,29px);font-weight:800;letter-spacing:-.05em;overflow-wrap:anywhere}
+#calc>.grid>.card:nth-child(3){background:var(--ui-warm);border-color:var(--accent)}
+#calc>.grid>.card:nth-child(3) .stat{color:var(--text)}
+#calc>.grid>.card:nth-child(3) .muted.small{font-size:11px;line-height:1.6}
+#calc>.grid>.card:nth-child(3) .stat::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--accent);margin-right:8px;vertical-align:4px}
+#bulkResult{border-radius:19px}
+#calc .hf-help-button{box-shadow:none}
+section:not(#calc)>.card{padding:clamp(20px,2.8vw,30px);background:var(--ui-surface)}
+@media(max-width:760px){
+ #calc>.grid{grid-template-columns:1fr 1fr}
+ #calc>.grid>.card:last-child{grid-column:1/-1}
+}
+@media(max-width:600px){
+ main{margin-top:19px}
+ .tabs{gap:5px;margin-bottom:16px}
+ .tab{padding:9px 11px;font-size:12px}
+ #calc>.card:first-of-type{padding:19px 16px}
+ #calc>.card:first-of-type>h2{margin-bottom:21px}
+ #calc .recipe-entry-row #confirmRecipe{width:100%!important}
+ #calc .recipe-entry-row{max-width:100%}
+ #calc .recipe-entry-row>.recipe-picker{max-width:100%}
+ #calc #recipeIngredientInputs .ingredient-entry{padding:11px}
+ #calc #gradePicker .grade-options{gap:4px}
+ #calc>.grid{gap:10px}
+ #calc>.grid>.card{padding:15px 13px}
+ #calc>.grid>.card .stat{font-size:21px}
+ #calc>.card:first-of-type>button#calculate{width:100%;min-width:0}
+ #calc .advanced-settings>summary{padding:14px 12px}
+}
+
 </style>
 </head>
 <body>
