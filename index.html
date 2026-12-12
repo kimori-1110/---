@@ -462,6 +462,19 @@ section:not(#calc)>.card{padding:clamp(20px,2.8vw,30px);background:var(--ui-surf
 .hf-total-summary-note{font-size:11px;color:var(--muted);margin:13px 0 0;line-height:1.7}
 @media(max-width:800px){.hf-total-summary-grid{grid-template-columns:1fr}.hf-total-summary{padding:14px}.hf-total-summary-path{padding:12px}}
 
+
+/* Combined skill bonus dashboard, rather than a repeated list of selected skills. */
+.hf-total-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.hf-total-metric{min-width:0;background:var(--ui-surface);border:1px solid var(--line);border-radius:14px;padding:13px 14px;display:flex;flex-direction:column;gap:5px}
+.hf-total-metric-name{font-size:12px;font-weight:750;color:var(--muted)}
+.hf-total-metric-value{font-size:clamp(21px,2.4vw,27px);line-height:1.25;letter-spacing:-.045em;font-variant-numeric:tabular-nums;color:var(--text)}
+.hf-total-metric-note{font-size:11px;line-height:1.6;color:var(--muted)}
+.hf-total-conditional{margin-top:12px;background:var(--ui-surface);border:1px solid var(--line);border-radius:13px;padding:13px 15px}
+.hf-total-conditional>strong{font-size:13px}
+.hf-total-conditional ul{margin:9px 0 0;padding-left:20px;display:grid;gap:5px}
+.hf-total-conditional li{font-size:12px;line-height:1.65;color:var(--text)}
+@media(max-width:650px){.hf-total-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:380px){.hf-total-metrics{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -1103,41 +1116,69 @@ function hfSkillEffectText(name,description,points){
    Keep conditional probabilities separate; never suggest they can simply be added. */
 function hfRenderTotalSkillSummary(){
  const target=$('hfTotalSkillSummary');target.replaceChildren();
- const selections=skillPaths.map(path=>{
-  const skills=path.groups.map(group=>{
-   const state=skState(path,group);
-   return state.choice!==null&&state.points>0&&group[2][state.choice]?
-    {name:group[2][state.choice][0],effect:hfSkillEffectText(group[2][state.choice][0],group[2][state.choice][1],state.points),points:state.points}:null;
-  }).filter(Boolean);
-  return {path,skills,points:skills.reduce((sum,skill)=>sum+skill.points,0)};
- });
- const totalPoints=selections.reduce((sum,x)=>sum+x.points,0),totalSkills=selections.reduce((sum,x)=>sum+x.skills.length,0);
+ const p=(key,choice=0)=>skillTree[key]?.choice===choice?Math.max(0,Number(skillTree[key].points)||0):0;
+ const fmt=v=>Number(v.toFixed(2)).toLocaleString('ko-KR',{maximumFractionDigits:2})+'%';
+ const total=skTotal(),count=skillPaths.reduce((sum,path)=>sum+path.groups.filter(g=>skState(path,g).points>0).length,0);
  const header=document.createElement('div');header.className='hf-total-summary-header';
- const label=document.createElement('strong');label.textContent='📋 전체 스킬 효과 요약';
- const meta=document.createElement('span');meta.textContent=totalPoints+' / 30P · '+totalSkills+'개 스킬';
+ const label=document.createElement('strong');label.textContent='📊 내 스킬 최종 보너스';
+ const meta=document.createElement('span');meta.textContent=total+' / 30P · '+count+'개 스킬';
  header.append(label,meta);target.append(header);
- const grid=document.createElement('div');grid.className='hf-total-summary-grid';
- for(const selected of selections){
-  const group=document.createElement('div');group.className='hf-total-summary-path';group.dataset.path=selected.path.key;
-  const title=document.createElement('div');title.className='hf-total-summary-path-head';
-  const name=document.createElement('strong');name.textContent=({'a':'🥕 ','b':'🍲 ','c':'🌿 '}[selected.path.key]||'')+selected.path.name;
-  const count=document.createElement('span');count.textContent=selected.points+'P · '+selected.skills.length+'개';
-  title.append(name,count);group.append(title);
-  if(!selected.skills.length){const empty=document.createElement('p');empty.className='hf-total-summary-empty';empty.textContent='아직 찍은 스킬이 없어요.';group.append(empty)}
-  else{
-   const list=document.createElement('div');list.className='hf-total-summary-effects';
-   for(const skill of selected.skills.slice(0,2)){
-    const item=document.createElement('p');item.textContent='• '+skill.effect;item.title=skill.name+' · '+skill.effect;list.append(item);
-   }
-   if(selected.skills.length>2){const more=document.createElement('p');more.className='hf-total-summary-more';more.textContent='그 외 '+(selected.skills.length-2)+'개 효과 · 아래에서 모두 보기';list.append(more)}
-   group.append(list);
-  }
-  grid.append(group);
+ if(!total){const empty=document.createElement('p');empty.className='hf-total-summary-empty';empty.textContent='스킬 포인트를 찍으면 전체 합산 보너스가 나타나요.';target.append(empty);return}
+ const measures=[
+ ['⭐','별등급 보너스',p('a-11',1)*.75+p('b-1')*2.5,'조건 없는 스킬 보너스'],
+ ['🛡️','성공 확률 보정',p('b-6',1)*8,'조건 없는 스킬 보너스'],
+ ['🥕','재료 절약 확률',Math.min(35,(p('a-1')+p('a-16'))*.75+p('c-16')*2),'요리 완료 시 · 상한 35%'],
+ ['🍲','추가 요리 확률',p('a-11')*.75+p('a-6',1)*.75+(p('a-15')?(p('a-20')?6:4):0),'선택한 스킬로 얻는 추가 요리 확률'],
+ ['⚡','에너지 절약 확률',(p('a-6')+p('a-16',1))*.75,'요리 시작 시']
+ ];
+ if(p('a-10'))measures.push(['🔗','체인 재료 절약',p('a-20')?6:4,'별도 발동 · 다른 절약 확률과 합산하지 않음']);
+ const cards=document.createElement('div');cards.className='hf-total-metrics';
+ for(const [icon,title,value,description]of measures){
+  const card=document.createElement('div');card.className='hf-total-metric';
+  const name=document.createElement('div');name.className='hf-total-metric-name';name.textContent=icon+' '+title;
+  const number=document.createElement('strong');number.className='hf-total-metric-value';number.textContent=fmt(value);
+  const note=document.createElement('div');note.className='hf-total-metric-note';note.textContent=description;
+  card.append(name,number,note);cards.append(card);
  }
- target.append(grid);
- const hint=document.createElement('p');hint.className='hf-total-summary-note';
- hint.textContent='※ 적용 조건이 다른 확률과 보너스는 서로 합산하지 않았어요. 전체 효과와 세부 조건은 아래에서 확인할 수 있어요.';
- target.append(hint);
+ target.append(cards);
+ const conditions=[];
+ if(p('b-6'))conditions.push('재료 별 등급 점수당 별등급 보너스 +'+fmt(p('b-6')*.6));
+ if(p('c-6'))conditions.push('재료 3종 요리 별등급 보너스 +'+fmt(p('c-6')));
+ const preferred=p('c-19',1)||[0,1,2].some(i=>p('c-5',i));
+ if(preferred){
+  const specialStar=3*(p('c-5',0)+p('c-5',1)+p('c-5',2))+p('c-11',1)+p('c-16',1);
+  if(specialStar)conditions.push('주력 산지 요리 별등급 보너스 +'+fmt(specialStar));
+  if(p('c-6',1))conditions.push('주력 산지 요리 성공 보정 +'+fmt(p('c-6',1)*10));
+ }
+ if(p('c-19'))conditions.push('활동 레벨 합 15당 별등급 보너스 +1% (최대 +4%)');
+ if(p('a-5'))conditions.push('연속 조리 횟수당 성공 보정 +2% (최대 +10%)');
+ if(p('a-19'))conditions.push('연속 10회째부터 실패 방지 (퍼펙트 쿠킹)');
+ if(p('c-1'))conditions.push('채집·낚시·농사 재료 미소모 확률 +'+fmt(p('c-1')*2.5));
+ if(p('c-20'))conditions.push('주력 산지 요리 별 한 단계 상승 확률 +2%');
+ if(p('a-19',1))conditions.push('실패 시 재료 한 종류 반환 (재료 2종 이상)');
+ const extras=[
+ [p('b-5'),'요리 버프 지속시간 +10%'],[p('b-5',1),'요리 버프 수치 +10%'],
+ [p('b-11'),'요리 버프 지속시간 +'+p('b-11')*5+'%'],
+ [p('b-11',1),'요리 버프 수치 +'+p('b-11',1)*5+'%'],
+ [p('c-11'),'활동 버프 지속시간 +'+p('c-11')*10+'%'],
+ [p('b-15'),'이리듐 요리 버프 배율 2.5배'],
+ [p('c-15'),'스페셜 디쉬 버프 지속시간 배율 2.5배'],
+ [p('b-16'),'나눔 버프 세기 +'+p('b-16')*5+'%'],
+ [p('b-16',1),'나눔 반경 +'+p('b-16',1)*8+'블록'],
+ [p('b-19'),'요리 버프 지속시간 +25%'],
+ [p('b-19',1),'요리 버프 수치 +15%']
+ ];
+ for(const [active,description]of extras)if(active)conditions.push(description);
+ if(conditions.length){
+  const group=document.createElement('div');group.className='hf-total-conditional';
+  const heading=document.createElement('strong');heading.textContent='✨ 조건부·기타 보너스';
+  const list=document.createElement('ul');
+  for(const benefit of conditions){const item=document.createElement('li');item.textContent=benefit;list.append(item)}
+  group.append(heading,list);target.append(group);
+ }
+ const note=document.createElement('p');note.className='hf-total-summary-note';
+ note.textContent='※ 스킬 포인트 보너스만 표시합니다. 펫·도감·등대 버프는 제외했고, 조건부 효과·별도 발동 확률은 기본 보너스에 합산하지 않았어요. 실제 계산값은 레시피와 재료 조건에 따라 달라집니다.';
+ target.append(note);
 }
 function hfRenderSkillEffects(){
  hfRenderTotalSkillSummary();
