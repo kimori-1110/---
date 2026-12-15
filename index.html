@@ -531,7 +531,115 @@ section:not(#calc)>.card{padding:clamp(20px,2.8vw,30px);background:var(--ui-surf
 <div class="card"><table><thead><tr><th>재료</th><th>구분</th><th>가격</th><th>관리</th></tr></thead><tbody id="ingredientRows"></tbody></table></div></section>
 <section id="recipes"><div class="card"><h2>레시피 관리</h2><div class="row"><div class="recipe-picker"><label>레시피 이름</label><input id="recipeName" placeholder="요리 이름" autocomplete="off"><div id="manageRecipeDropdown" class="recipe-dropdown" hidden></div></div><div><label>토찌 판매 단가</label><input id="recipeSale" type="number" min="0" placeholder="0"></div><button class="primary" id="addRecipe">레시피 추가</button></div><p class="muted small">공식 요리 도감 80개가 기본 등록되어 있습니다. 직접 추가한 레시피도 함께 관리할 수 있습니다.</p></div><div id="recipeRows"></div></section>
 <section id="skills"><div class="card"><h2>요리 스킬트리</h2><b id="spentPoints">0 / 30 포인트</b> <button id="resetSkillTree">전체 초기화</button><p class="muted small">공식 도감 기준 3개 경로 · 각 경로 20단계. 앞 단계를 모두 채워야 다음 단계가 열리고, 선택지가 여러 개인 단계는 하나만 선택할 수 있어요.</p></div><div class="hf-skill-switch" id="hfSkillSwitch" role="group" aria-label="요리 스킬트리 경로"></div><div class="hf-skill-layout"><div class="hf-skill-map" id="skillPaths"></div><aside class="hf-skill-detail card" id="hfSkillDetail" aria-live="polite"></aside></div><div class="card hf-skill-summary"><h2>✨ 적용 중인 스킬 효과</h2><p class="muted small">찍은 스킬의 현재 포인트 기준 효과를 경로별로 정리했어요. 스킬에 따라 적용 조건이 다르며, 버프 지속시간 등 일부 효과는 수익 계산 결과에 직접 표시되지 않을 수 있어요.</p><div class="hf-total-summary" id="hfTotalSkillSummary" aria-live="polite"></div><div id="skillEffects" aria-live="polite"></div><p class="skill-note">선택한 스킬과 포인트는 이 브라우저에 저장됩니다. 게임 내 확률과 실제 결과는 다를 수 있습니다.</p></div></section>
-<section id="guide"><div class="card"><h2>처음 이용하시나요?</h2><p>아래 순서대로 입력하면 요리 한 번당 예상 수익을 확인할 수 있습니다.</p><ol style="padding-left:24px;line-height:1.8"><li><b>스킬 포인트 설정</b><p>스킬 포인트 탭에서 게임 내 자신의 요리 스킬트리와 동일하게 설정한 뒤 수익 계산 탭으로 돌아오세요.</p></li><li><b>버프 및 조리 상태 설정</b><p>적용 중인 펫·도감 버프를 입력하고, 등대의 축복이나 기력 소진 상태에 해당하는 경우에만 체크하세요. 해당하는 스킬의 추가 입력 항목도 실제 상태에 맞게 설정하세요.</p></li><li><b>요리 선택</b><p>수익 계산 탭에서 요리 이름을 입력하거나 목록에서 선택한 뒤 확인 버튼을 누르세요.</p></li><li><b>재료 가격과 별등급 입력</b><p>재료 한 개당 실제 거래 가격과 사용할 재료의 별등급을 선택하세요. 가격 적용 버튼을 누르면 계산에 반영됩니다. 고정에 체크하면 단가가 자동 저장 및 적용됩니다. NPC 고정 가격 재료는 자동으로 표시됩니다.</p></li><li><b>수익 계산 및 결과 확인</b><p>수익 계산하기 버튼을 눌러 예상 재료비, 판매 수익, 순수익, 별등급별 확률을 확인하세요. 실제 결과는 확률에 따라 달라질 수 있습니다.</p></li></ol><button type="button" class="primary" id="guideStart">수익 계산 시작하기</button></div><div class="card"><h2>자주 묻는 질문</h2><p><b>다른 요리는 어떻게 계산하나요?</b><br>요리 목록을 다시 열어 다른 요리를 선택하고 확인을 누르세요.</p><p><b>가격은 매번 입력해야 하나요?</b><br>재료 가격 고정 기능을 이용하면 같은 브라우저에서 다시 사용할 수 있습니다.</p><p><b>오류나 불편한 점이 있나요?</b><br>제작자 김오리에게 디스코드로 제보해 주세요.</p></div></section><section id="updates"><div class="card"><h2>업데이트 내용</h2><div id="publishedUpdates" class="muted">등록된 업데이트 공지가 없습니다.</div></div></section><aside style="margin:12px 0;padding:12px;border:1px solid var(--line);border-radius:10px;font-size:13px"><b>최신 요리 패치 임시 반영</b><div>요리 몫 690골드, 소진 조리 배율 0.21, 50골드 단위 반올림 적용. 공식 도감 갱신 전까지 일부 재료 가치 및 요리 판매가는 기존 자료를 기반으로 한 예상 수치입니다.</div></aside><aside aria-label="이용 시 주의사항" style="margin:24px 0 12px;padding:16px;border:1px solid var(--line);border-radius:12px;font-size:13px;line-height:1.7"><b>⚠️ 이용 시 주의사항</b><ul style="margin:8px 0 0;padding-left:20px"><li>본 사이트는 하이퍼팜의 공식 사이트가 아닌 개인 제작 요리 수익 계산기입니다.</li><li>계산 결과는 확률에 따른 기댓값으로, 실제 요리 결과 및 수익과 차이가 발생할 수 있습니다.</li><li>재료의 시장 거래 가격은 직접 입력해야 하며, 시세 변동에 따라 수익이 달라질 수 있습니다.</li><li>일부 스킬 및 버프 효과의 계산 결과에는 오차가 있을 수 있습니다.</li><li>재료 단가, 스킬트리 등의 개인 설정은 사용 중인 브라우저에 저장되며, 브라우저 데이터 삭제 시 초기화될 수 있습니다.</li><li>게임 업데이트에 따라 실제 판매 가격 및 요리 시스템과 차이가 발생할 수 있습니다.</li><li>계산 오류나 잘못된 정보가 있다면 제작자 김오리에게 제보 부탁드립니다.</li></ul></aside></main><footer>HyperFarm 요리연구소 · 데이터는 현재 사용 중인 브라우저에 저장됩니다. · <a href="https://hyperf.kr/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;text-underline-offset:2px;">출처: 하이퍼팜 공식 사이트</a></footer>
+<section id="guide"><div class="card"><h2>처음 이용하시나요?</h2><p>아래 순서대로 입력하면 요리 한 번당 예상 수익을 확인할 수 있습니다.</p><ol style="padding-left:24px;line-height:1.8"><li><b>스킬 포인트 설정</b><p>스킬 포인트 탭에서 게임 내 자신의 요리 스킬트리와 동일하게 설정한 뒤 수익 계산 탭으로 돌아오세요.</p></li><li><b>버프 및 조리 상태 설정</b><p>적용 중인 펫·도감 버프를 입력하고, 등대의 축복이나 기력 소진 상태에 해당하는 경우에만 체크하세요. 해당하는 스킬의 추가 입력 항목도 실제 상태에 맞게 설정하세요.</p></li><li><b>요리 선택</b><p>수익 계산 탭에서 요리 이름을 입력하거나 목록에서 선택한 뒤 확인 버튼을 누르세요.</p></li><li><b>재료 가격과 별등급 입력</b><p>재료 한 개당 실제 거래 가격과 사용할 재료의 별등급을 선택하세요. 가격 적용 버튼을 누르면 계산에 반영됩니다. 고정에 체크하면 단가가 자동 저장 및 적용됩니다. NPC 고정 가격 재료는 자동으로 표시됩니다.</p></li><li><b>수익 계산 및 결과 확인</b><p>수익 계산하기 버튼을 눌러 예상 재료비, 판매 수익, 순수익, 별등급별 확률을 확인하세요. 실제 결과는 확률에 따라 달라질 수 있습니다.</p></li></ol><button type="button" class="primary" id="guideStart">수익 계산 시작하기</button></div><div class="card"><h2>자주 묻는 질문</h2><p><b>다른 요리는 어떻게 계산하나요?</b><br>요리 목록을 다시 열어 다른 요리를 선택하고 확인을 누르세요.</p><p><b>가격은 매번 입력해야 하나요?</b><br>재료 가격 고정 기능을 이용하면 같은 브라우저에서 다시 사용할 수 있습니다.</p><p><b>오류나 불편한 점이 있나요?</b><br>제작자 김오리에게 디스코드로 제보해 주세요.</p></div></section><section id="updates"><div class="card"><h2>업데이트 내용</h2><div id="publishedUpdates" class="muted"><article style="padding:12px 0;border-bottom:1px solid var(--line)"><b>⚡ 남은 에너지 자동 계산 기능 추가</b><div class="small muted">2026.12.15</div><div style="white-space:pre-wrap">남은 에너지가 적을 때 일반 조리와 에너지 소진 조리를 따로 계산해야 했던 불편함을 개선했습니다.
+
+• 남은 에너지 직접 입력 기능 추가
+• 총 조리 횟수에 따라 일반 조리·에너지 소진 조리 자동 구분
+• 두 조리 상태를 합산한 예상 수익 계산
+• 기존 에너지 소진 체크 기능 유지
+
+※ 에너지 절약 스킬 발동에 따른 소진 시점 변동은 현재 자동 분할에 반영되지 않습니다.
+
+소중한 피드백 감사합니다!
+
+더욱 편리한 요리연구소를 만들겠습니다.
+
+감사합니다! 🪿</div></article><article style="padding:12px 0;border-bottom:1px solid var(--line)"><b>🍳 NPC 재료 가격 직접 입력 기능 추가</b><div class="small muted">2026.12.13</div><div style="white-space:pre-wrap">NPC에게 구매하는 요리 재료의 가격을 직접 설정할 수 있는 기능을 추가했습니다.
+
+🔧 변경 내용
+• NPC 재료에 &#39;토찌 구매가 고정&#39; 체크박스 추가
+• 기본적으로 기존 NPC 구매 가격 자동 적용
+• 체크 해제 시 재료 가격 직접 입력 가능
+• 직접 입력한 가격을 재료비 및 예상 순이익 계산에 반영
+• 대량 조리 계산에도 적용
+• 기존 &#39;재료비 포함&#39; 기능 유지
+
+📌 참고 사항
+직접 입력한 NPC 재료 가격은 현재 계산에만 적용되며, 별도로 저장되지 않습니다.
+기존 요리 확률 계산식과 스킬 효과는 변경되지 않았습니다.
+
+더욱 편리한 요리연구소를 만들겠습니다.
+감사합니다! 🪿</div></article><article style="padding:12px 0;border-bottom:1px solid var(--line)"><b>🍳 요리 별등급 확률 오류 수정 안내</b><div class="small muted">2026.12.13</div><div style="white-space:pre-wrap">• 캐러멜 코코넛 팬구이의 게임 내 등급 비율과 사이트 계산 결과가 달랐던 문제를 수정했습니다.
+• 코코넛·설탕의 등급 계산 기준값을 정정하고, NPC 구매가와 등급 계산용 가치를 분리했습니다.
+• 별등급 확률을 성공한 요리 기준(합계 100%)으로 표시하며 실패 확률은 별도로 안내합니다.
+• 제보받은 조건에서 무별 96.04%, 빈별 3.96% 계산을 확인했습니다.
+
+※ 다른 모든 요리 및 스킬 조합까지 검증 완료된 것은 아닙니다. 차이가 있다면 요리·재료 등급·버프 조건과 함께 제보해 주세요.
+제보해 주신 테스터분께 감사드립니다! 🦆💛</div></article><article style="padding:12px 0;border-bottom:1px solid var(--line)"><b>🎉 요리연구소 대규모 UI 및 기능 업데이트</b><div class="small muted">2026.12.12</div><div style="white-space:pre-wrap">🎨 홈페이지 디자인 개선
+• 크림색 테마로 화면 전면 개편
+• 메뉴, 입력창, 계산 결과, 모바일·다크 모드 디자인 개선
+• 고급 설정 및 ? 도움말 추가
+
+🌳 요리 스킬트리 개편
+• 인게임 스타일의 스킬트리와 스킬 아이콘 적용
+• 경로별 스킬 선택과 포인트 조절, 선행 단계 안내 개선
+• 선택한 스킬의 상세 효과 및 별등급·성공 확률·재료 절약 등 최종 보너스 요약 추가
+
+🕘 계산 기록 기능 추가
+• 최근 계산 결과 최대 30개 자동 저장
+• 이전 계산 조건과 예상 수익 확인, 개별·전체 삭제 지원
+
+⚖️ 요리 비교 기능 추가
+• 저장된 계산 기록에서 최대 3개 요리 비교
+• 1회당 예상 순이익·재료비·조리 횟수·예상 총 순이익 확인
+
+🔔 편의 기능 개선
+• 업데이트 내용·새 버전 알림 감지 주기 통일(15초)
+• 일반/긴급 공지 구분 표시, 커서 선택 및 프로필 디자인 개선
+
+※ 계산 기록과 스킬 설정은 현재 브라우저에 저장됩니다.
+※ 계산 결과는 예상값이며 게임 내 실제 결과와 차이가 있을 수 있습니다.
+
+더욱 편리한 요리연구소를 만들겠습니다. 감사합니다! 🪿</div></article><article style="padding:12px 0;border-bottom:1px solid var(--line)"><b>🪿🐤 마우스 커서 선택 기능 추가</b><div class="small muted">2026.12.11</div><div style="white-space:pre-wrap">• 홈페이지 상단 칭찬하기 버튼 옆에 커서 선택 기능을 추가했습니다.
+• 기본 커서(OFF), 🪿 거위, 🐤 병아리 중 원하는 모양을 선택할 수 있습니다.
+• 선택한 커서는 홈페이지 내에서 적용됩니다.
+• 선택한 설정은 자동 저장되어 다음 방문에도 유지됩니다.
+• 모바일 환경에서는 마우스 커서가 표시되지 않습니다.
+• 기존 수익 계산 기능은 변경되지 않았습니다.
+
+홈페이지를 조금 더 재미있게 이용하실 수 있도록 작은 기능을 추가했습니다.
+
+앞으로도 더욱 편리한 요리연구소를 만들겠습니다. 감사합니다! 🪿</div></article><article style="padding:12px 0;border-bottom:1px solid var(--line)"><b>수익 계산 소수점 표시 설정 추가</b><div class="small muted">2026.12.11</div><div style="white-space:pre-wrap">• 소수점 없이 표시, 소수점 최대 두 자리, 기존 정밀 표시 중 원하는 방식을 선택할 수 있습니다.
+• 일반 조리 및 대량 조리 계산 결과에 모두 적용됩니다.
+• 기본값은 소수점 없이 표시하는 방식입니다.
+• 선택한 설정은 자동 저장됩니다.
+• 실제 계산값은 변경되지 않으며, 화면에 표시되는 수치만 반올림됩니다.
+
+테스터분들의 의견을 반영하여 계산 결과의 가독성을 개선했습니다. 소중한 제보 감사합니다! 🦆</div></article><article style="padding:12px 0;border-bottom:1px solid var(--line)"><b>긴급 오류 수정 및 새로고침 안내</b><div class="small muted">2026.12.11</div><div style="white-space:pre-wrap">대량 조리 기능의 UI 배치 수정 과정에서 일부 기능이 정상적으로 표시되지 않는 오류가 발생하여 긴급 수정했습니다.
+
+현재 사이트를 이용 중이신 분들은 Ctrl + F5를 눌러 새로고침해 주세요.
+
+모바일에서는 페이지를 새로고침해 주세요.
+
+이용에 불편을 드려 죄송합니다. 앞으로 업데이트 전 검증을 더욱 철저히 진행하겠습니다. 감사합니다. 🦆</div></article><article style="padding:12px 0;border-bottom:1px solid var(--line)"><b>대량 조리 수익 계산 기능 추가</b><div class="small muted">2026.12.11</div><div style="white-space:pre-wrap">• 총 조리 횟수 입력 기능을 추가했습니다.
+• 재료별 총 필요 수량과 예상 소모량을 확인할 수 있습니다.
+• 스킬 및 버프 효과를 반영한 예상 생산량, 총 재료비, 총 판매액, 총 순이익을 확인할 수 있습니다.
+• 기존 1회 조리 수익 계산 기능은 유지됩니다.
+
+테스터분들의 소중한 의견을 반영했습니다. 앞으로도 더욱 편리한 계산기를 만들도록 노력하겠습니다. 감사합니다! 🦆</div></article><article style="padding:12px 0;border-bottom:1px solid var(--line)"><b>업데이트 알림 방식 개선</b><div class="small muted">2026.12.11</div><div style="white-space:pre-wrap">• 기능 업데이트와 공지 알림을 분리했습니다.
+• 공지만 등록되는 경우 새로고침 없이 업데이트 내용을 확인할 수 있습니다.
+• 공지 확인 시 기존 입력값이 유지됩니다.
+
+더 편리하게 이용하실 수 있도록 개선했습니다. 감사합니다! 🦆</div></article><article style="padding:12px 0;border-bottom:1px solid var(--line)"><b>연속 조리 횟수 안내 추가</b><div class="small muted">2026.12.11</div><div style="white-space:pre-wrap">• 연속 조리 횟수에 따른 스킬 효과 상한 안내를 추가했습니다.
+• 최대 효과에 도달하면 다른 조건이 동일할 경우 횟수를 늘려도 계산 결과가 달라지지 않습니다.
+• 기존 계산식과 스킬 효과는 변경되지 않았습니다.
+
+혼동을 줄이기 위해 안내 문구를 추가했습니다. 제보 감사합니다! 🦆</div></article><article style="padding:12px 0;border-bottom:1px solid var(--line)"><b>예상 순이익 안내 추가</b><div class="small muted">2026.12.11</div><div style="white-space:pre-wrap">• 예상 순이익에 소수점이 포함되는 이유를 안내하는 문구를 추가했습니다.
+• 스킬 효과와 재료 절약 확률 등을 반영한 기댓값이므로 소수점이 발생할 수 있습니다.
+• 기존 계산식과 소수점 표시 방식은 유지됩니다.</div></article><article style="padding:12px 0;border-bottom:1px solid var(--line)"><b>이용 방법 안내 추가</b><div class="small muted">2026.12.11</div><div style="white-space:pre-wrap">• 처음 이용하시는 분들을 위한 이용 방법 탭 추가
+• 요리 선택부터 재료 가격, 별등급, 스킬 및 버프 설정, 수익 계산까지 단계별 안내 제공
+• 자주 묻는 질문 및 수익 계산 시작하기 버튼 추가
+
+테스터분들의 피드백을 반영했습니다. 이용 중 불편한 점이 있다면 편하게 제보해 주세요. 🦆</div></article><article style="padding:12px 0;border-bottom:1px solid var(--line)"><b>2026.12.11 추가 업데이트</b><div class="small muted">2026.12.11</div><div style="white-space:pre-wrap">• 요리 확인 후 다른 요리로 변경할 수 없던 오류 수정
+
+사이트를 제작한 지 얼마 되지 않아 당분간 수시로 업데이트가 진행될 예정입니다. 잦은 업데이트로 불편을 드려 죄송합니다.
+
+더욱 편리하고 정확한 계산기를 만들도록 노력하겠습니다. 감사합니다. 🦆</div></article><article style="padding:12px 0;border-bottom:1px solid var(--line)"><b>2026.12.11 업데이트</b><div class="small muted">2026.12.11</div><div style="white-space:pre-wrap">• 최신 요리 패치 계산식 반영
+• 펫·도감 버프 입력 및 고정 기능 추가
+• 등대의 축복 자동 계산 추가
+• 별등급 없는 재료 빈별 고정
+• 새 버전 자동 감지 기능 추가
+• 공식 도감 갱신 전까지 일부 가격은 예상 수치로 제공</div></article></div></div></section><aside style="margin:12px 0;padding:12px;border:1px solid var(--line);border-radius:10px;font-size:13px"><b>최신 요리 패치 임시 반영</b><div>요리 몫 690골드, 소진 조리 배율 0.21, 50골드 단위 반올림 적용. 공식 도감 갱신 전까지 일부 재료 가치 및 요리 판매가는 기존 자료를 기반으로 한 예상 수치입니다.</div></aside><aside aria-label="이용 시 주의사항" style="margin:24px 0 12px;padding:16px;border:1px solid var(--line);border-radius:12px;font-size:13px;line-height:1.7"><b>⚠️ 이용 시 주의사항</b><ul style="margin:8px 0 0;padding-left:20px"><li>본 사이트는 하이퍼팜의 공식 사이트가 아닌 개인 제작 요리 수익 계산기입니다.</li><li>계산 결과는 확률에 따른 기댓값으로, 실제 요리 결과 및 수익과 차이가 발생할 수 있습니다.</li><li>재료의 시장 거래 가격은 직접 입력해야 하며, 시세 변동에 따라 수익이 달라질 수 있습니다.</li><li>일부 스킬 및 버프 효과의 계산 결과에는 오차가 있을 수 있습니다.</li><li>재료 단가, 스킬트리 등의 개인 설정은 사용 중인 브라우저에 저장되며, 브라우저 데이터 삭제 시 초기화될 수 있습니다.</li><li>게임 업데이트에 따라 실제 판매 가격 및 요리 시스템과 차이가 발생할 수 있습니다.</li><li>계산 오류나 잘못된 정보가 있다면 제작자 김오리에게 제보 부탁드립니다.</li></ul></aside></main><footer>HyperFarm 요리연구소 · 데이터는 현재 사용 중인 브라우저에 저장됩니다. · <a href="https://hyperf.kr/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;text-underline-offset:2px;">출처: 하이퍼팜 공식 사이트</a></footer>
 <script>
 const $=id=>document.getElementById(id), won=n=>Number(n).toLocaleString('ko-KR',{maximumFractionDigits:resultDigits})+'원';
 let resultDigits=0;try{const v=localStorage.getItem('hf-result-digits');if(['0','2','10'].includes(v))resultDigits=Number(v)}catch(e){}
