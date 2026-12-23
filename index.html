@@ -482,9 +482,24 @@ section:not(#calc)>.card{padding:clamp(20px,2.8vw,30px);background:var(--ui-surf
 <header><div><h1>🍳 하이퍼팜 요리연구소</h1><p>토찌 판매 기준 요리 재료비 · 수익 계산기</p></div><div class="header-actions"><details id="hfPraiseDetails" style="position:relative;display:inline-block"><summary aria-label="김오리에게 칭찬하기" style="list-style:none;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:5px;border:1px solid #b6a15d;border-radius:9px;padding:7px 10px;font-size:12px;font-weight:700;color:var(--text);white-space:nowrap">💛 칭찬하기</summary><div style="position:absolute;right:0;top:calc(100% + 10px);width:min(350px,90vw);height:370px;z-index:100;background:#292823;border:1px solid #84734c;border-radius:12px;box-shadow:0 10px 28px #0005;overflow:hidden"><iframe id="hfPraiseFrame" onload="if(!window.hfPraiseCloseBound){window.hfPraiseCloseBound=true;window.addEventListener('message',function(e){const f=document.getElementById('hfPraiseFrame');if(e.origin==='https://hyperfarm-praise-relay.vercel.app'&&f&&e.source===f.contentWindow&&e.data==='hf-praise-sent'){document.getElementById('hfPraiseDetails').open=false;f.src=f.src}})}" title="김오리에게 칭찬 보내기" src="https://hyperfarm-praise-relay.vercel.app/api/praise" loading="lazy" referrerpolicy="no-referrer" style="width:100%;height:100%;border:0" ></iframe></div></details><label for="hfCursorSelect" style="font-size:12px;font-weight:700;white-space:nowrap">커서</label><select id="hfCursorSelect" aria-label="마우스 커서 선택" title="마우스 커서 선택"><option value="off">OFF</option><option value="goose">🪿</option><option value="chick">🐤</option></select><a class="creator-discord" href="https://discord.com/users/343281403259256832" target="_blank" rel="noopener noreferrer" aria-label="제작자 김오리 디스코드 프로필 열기"><img src="data:image/webp;base64,UklGRi4DAABXRUJQVlA4ICIDAADQDwCdASowADAAPqlGmUmmI6IhKq1QwBUJaQDSs38/2LwX8SvqaOn2e4E74PvXyQf4DfDOLf1niP0lONz0Ts8L077BX6377c3E38QxdUDVv85QghFp7kqG++6kZ33FEoHK6xxpZvnmrXESLEVVu7D8MRBynhUKXy02n6s8XwuOjflVtQ/JaxAA/v6Htkd4mj6VwNJ/n29i4gURZv4Bf8iGsqx9Ee7UJffxuPsn5XpZ7b30OX+RAbRyjG0ei9d9XHJ78FKO//n3CNojeJB92FT1qOXnT7dK8VjfOI6tb7fQPwKn8+vzdUEt8hPlsy1Tb86dWCT2yoAYpiGXy8n8I5LM/iXwJyTcPFrN7Ez3V0zamsb45az5ZZ6j8H3tMizrq7ABWOtqu9hK2xSz2KlO3DxKoC5v00Y2rhi/Cz5hA+apFLYi1Z4uftQ3Oud0yNcwmupX+JMog6ur8Wl+VZu1uU1aK7SFz8lQdxJtDuxUhtn4In/IX2xrBphbrEieT7ZS5msaHgLE2HZtlK9nT0tyyxC2FVomEejAgeO2AONtdUgqMXluXkl4f3lUjoHdrxoceCaggdExi+QI4KSwgGICRZkMYszuV0/4LTdS27vRtW6vB0Ij7O0pfNyUjEO4AHqdw+LDuT/xpa9ejls+igunCNP+HkYjrHSbq0Q6ml/tQA9mH+IwKJeJllzca6WzRcc2TUYKlq9z5C3Z80i/IuFnHjbh+hlihViB1u5vKhHAs8plOT5aTu8E+GY+fq1uaEWnQq1k7rDTQ74LB5hqxxSYLW1nntJA+1Vow5rcnLtrVZVs7R6EEHEQtIiPUkURG2Fr9Fxu4Kid+1w6OG2QibPgfLAWrp73D12mcK4/nR/FjgTM6a1c9kDbAwuNcEbkAi53KNqSe5dqJbkOkeplPaQDj1yjsZH4QBtplsi38zTAXeXeSumFtGsmoavK55HuDIL37bkIY6+X6E77/I/9k6JVXEWrkarK6crXH6PubtCFbWTjgZKWIhxXeZSWUBYHncdaDvFQwXtITl68fZvejFXe4VerCaq3HaQgNAgrjzWAli4AAAAA" alt="" width="32" height="32"><span><b>김오리</b><small>Discord · 제작자</small></span></a><button id="themeBtn">🌙 다크 모드</button></div></header>
 <main>
 <div class="tabs">
-<div class="hf-tab-primary"><button class="tab active" data-tab="calc">🍳 수익 계산</button><button class="tab" data-tab="skills">🌱 스킬 포인트</button><button class="tab" data-tab="history">🕘 계산 기록</button><button class="tab" data-tab="compare">⚖️ 요리 비교</button></div>
+<div class="hf-tab-primary"><button class="tab active" data-tab="calc">🍳 수익 계산</button><button class="tab" data-tab="skills">🌱 스킬 포인트</button><button class="tab" data-tab="todayMenu">🌟 오늘의 메뉴</button><button class="tab" data-tab="history">🕘 계산 기록</button><button class="tab" data-tab="compare">⚖️ 요리 비교</button></div>
 <div class="hf-tab-secondary"><button class="tab" data-tab="updates" id="updatesTab">🔔 업데이트 내용</button><button class="tab" data-tab="guide">📖 이용 방법</button></div>
 </div>
+<section id="todayMenu">
+<div class="card" style="display:grid;gap:12px">
+<h2 style="margin:0">🌟 오늘의 메뉴</h2>
+<p class="muted small" style="margin:0">게임 안에서 오늘 선택한 메뉴를 등록해 주세요. 하루 최대 3가지, 메뉴별 에너지를 사용해 성공한 첫 6접시에 별등급 보너스 +75%가 적용됩니다. 실패한 요리는 성공 접시에 포함되지 않아요.</p>
+<div class="row" style="align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap"><strong id="hfTodayDate"></strong><span id="hfTodaySelectedCount" class="muted small"></span></div>
+<div id="hfTodayMenuList" class="grid"></div>
+<div class="row" style="gap:8px;align-items:end;flex-wrap:wrap">
+<div style="flex:1;min-width:190px"><label for="hfTodayMenuPick">오늘의 메뉴 등록</label><select id="hfTodayMenuPick" style="width:100%"></select></div>
+<button type="button" class="primary" id="hfTodayMenuAdd">메뉴 추가</button>
+</div>
+<div id="hfTodayMenuHint" class="small muted" aria-live="polite"></div>
+<div class="small muted" style="border-top:1px solid var(--line);padding-top:10px">기록은 이 브라우저에 저장됩니다. 자정이 지나면 해당 날짜의 메뉴와 성공 횟수가 새로 시작됩니다. 실제 게임 선택 내역과 남은 횟수를 우선으로 확인해 주세요.</div>
+<div class="small muted">※ 현재는 메뉴 선택·성공 횟수 관리 및 일반 계산기로 이동하는 기능입니다. +75%를 실제 예상 수익·별등급 계산에 반영하는 부분은 최신 공식 스킬 계산식 검증 후 연결합니다.</div>
+</div>
+</section>
 <section id="calc" class="active">
 <div class="card"><h2>요리 수익 계산</h2><div class="grid">
 <div class="recipe-entry-row"><div class="recipe-picker"><label>레시피 이름</label><div class="recipe-input-wrap"><input id="recipeNameInput" type="text" placeholder="요리 이름을 직접 입력하세요" autocomplete="off"><button type="button" id="recipeListToggle" class="recipe-list-toggle" aria-label="레시피 목록 열기" aria-expanded="false"></button></div><div id="recipeDropdown" class="recipe-dropdown" hidden></div><button type="button" class="primary" id="confirmRecipe" style="margin-top:8px;width:100%">확인</button></div><div class="recipe-entry-hint"><span>레시피 입력 후 <b>확인</b>을 누르면 재료 입력칸이 열립니다.</span></div></div><div class="grade-picker" id="gradePicker" hidden><label>요리 등급</label><div class="grade-options" id="gradeOptions"><button type="button" class="grade-option" data-grade="none" aria-pressed="false"><span class="grade-symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="star" d="M12 2.5 14.9 8.4 21.4 9.3 16.7 13.9 17.8 20.5 12 17.4 6.2 20.5 7.3 13.9 2.6 9.3 9.1 8.4Z"/><path d="M7 7 L17 17 M17 7 L7 17" fill="none" stroke="#d62828" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>무별</span><i>✓</i></button><button type="button" class="grade-option selected" data-grade="blank" aria-pressed="true"><span class="grade-symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="star" d="M12 2.5 14.9 8.4 21.4 9.3 16.7 13.9 17.8 20.5 12 17.4 6.2 20.5 7.3 13.9 2.6 9.3 9.1 8.4Z"/></svg></span><span>빈별</span><i>✓</i></button><button type="button" class="grade-option" data-grade="silver" aria-pressed="false"><span class="grade-symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="star" d="M12 2.5 14.9 8.4 21.4 9.3 16.7 13.9 17.8 20.5 12 17.4 6.2 20.5 7.3 13.9 2.6 9.3 9.1 8.4Z"/></svg></span><span>은별</span><i>✓</i></button><button type="button" class="grade-option" data-grade="gold" aria-pressed="false"><span class="grade-symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="star" d="M12 2.5 14.9 8.4 21.4 9.3 16.7 13.9 17.8 20.5 12 17.4 6.2 20.5 7.3 13.9 2.6 9.3 9.1 8.4Z"/></svg></span><span>금별</span><i>✓</i></button><button type="button" class="grade-option" data-grade="iridium" aria-pressed="false"><span class="grade-symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="star" d="M12 2.5 14.9 8.4 21.4 9.3 16.7 13.9 17.8 20.5 12 17.4 6.2 20.5 7.3 13.9 2.6 9.3 9.1 8.4Z"/></svg></span><span>이리듐</span><i>✓</i></button></div></div>
@@ -506,7 +521,7 @@ section:not(#calc)>.card{padding:clamp(20px,2.8vw,30px);background:var(--ui-surf
 </div>
 </div></div><div id="recipeIngredients" class="muted" style="margin:12px 0">레시피를 선택하세요.</div><button class="primary" id="calculate">수익 계산하기</button></div>
 <div class="grid"><div class="card"><div class="muted">총 재료비</div><div class="stat" id="costTotal">0원</div></div><div class="card"><div class="muted">토찌 판매 예상액</div><div class="stat" id="revenueTotal">0원</div></div><div class="card"><div class="muted">예상 순이익</div><div class="stat" id="profitTotal">0원</div><div id="roi" class="muted small"></div><div class="muted small" style="margin-top:8px">※ 예상 순이익은 스킬 효과와 재료 절약 확률 등을 반영한 기댓값으로, 소수점이 포함될 수 있습니다.</div></div></div>
-<div class="card" id="bulkResult" hidden style="margin-top:12px"><h2>대량 조리 예상 결과</h2><div id="bulkDetails"></div><p class="muted small">※ 동일한 요리를 연속 조리하며 입력한 별등급·버프·기력 상태가 유지된다고 가정한 기댓값입니다. 실제 소모량과 생산량은 달라질 수 있습니다.</p></div><p class="muted small">※ 공식 요리 도감의 레시피 80개를 불러왔습니다. 가격이 확인되지 않은 재료는 가격 입력 필요로 표시되며, 가격 입력 전에는 순이익을 확정하지 않습니다.</p>
+<div class="card" id="bulkResult" hidden style="margin-top:12px"><h2>대량 조리 예상 결과</h2><div id="bulkDetails"></div><p class="muted small">※ 동일한 요리를 연속 조리하며 입력한 별등급·버프·기력 상태가 유지된다고 가정한 기댓값입니다. 실제 소모량과 생산량은 달라질 수 있습니다.</p></div><p class="muted small">※ 공식 요리 도감의 레시피 85개를 불러왔습니다. 가격이 확인되지 않은 재료는 가격 입력 필요로 표시되며, 가격 입력 전에는 순이익을 확정하지 않습니다.</p>
 </section>
 <section id="history">
  <div class="card hf-history-panel">
@@ -529,7 +544,7 @@ section:not(#calc)>.card{padding:clamp(20px,2.8vw,30px);background:var(--ui-surf
 <section id="ingredients"><div class="card"><h2>재료 가격 관리</h2><p class="muted small">플레이어 거래 재료는 시세를 직접 입력하고, NPC 구매 재료도 가격을 추가·수정·삭제할 수 있습니다.</p>
 <div class="row"><div><label>재료 이름</label><input id="ingName" placeholder="예: 밀가루"></div><div><label>구매 유형</label><select id="ingType"><option value="player">플레이어 거래/채집</option><option value="npc">NPC 구매</option></select></div><div><label>개당 가격</label><input id="ingPrice" type="number" min="0" placeholder="0"></div><button class="primary" id="addIng">재료 추가</button></div></div>
 <div class="card"><table><thead><tr><th>재료</th><th>구분</th><th>가격</th><th>관리</th></tr></thead><tbody id="ingredientRows"></tbody></table></div></section>
-<section id="recipes"><div class="card"><h2>레시피 관리</h2><div class="row"><div class="recipe-picker"><label>레시피 이름</label><input id="recipeName" placeholder="요리 이름" autocomplete="off"><div id="manageRecipeDropdown" class="recipe-dropdown" hidden></div></div><div><label>토찌 판매 단가</label><input id="recipeSale" type="number" min="0" placeholder="0"></div><button class="primary" id="addRecipe">레시피 추가</button></div><p class="muted small">공식 요리 도감 80개가 기본 등록되어 있습니다. 직접 추가한 레시피도 함께 관리할 수 있습니다.</p></div><div id="recipeRows"></div></section>
+<section id="recipes"><div class="card"><h2>레시피 관리</h2><div class="row"><div class="recipe-picker"><label>레시피 이름</label><input id="recipeName" placeholder="요리 이름" autocomplete="off"><div id="manageRecipeDropdown" class="recipe-dropdown" hidden></div></div><div><label>토찌 판매 단가</label><input id="recipeSale" type="number" min="0" placeholder="0"></div><button class="primary" id="addRecipe">레시피 추가</button></div><p class="muted small">공식 요리 도감 85개가 기본 등록되어 있습니다. 직접 추가한 레시피도 함께 관리할 수 있습니다.</p></div><div id="recipeRows"></div></section>
 <section id="skills"><div class="card"><h2>요리 스킬트리</h2><b id="spentPoints">0 / 30 포인트</b> <button id="resetSkillTree">전체 초기화</button><p class="muted small">공식 도감 기준 3개 경로 · 각 경로 20단계. 앞 단계를 모두 채워야 다음 단계가 열리고, 선택지가 여러 개인 단계는 하나만 선택할 수 있어요.</p></div><div class="hf-skill-switch" id="hfSkillSwitch" role="group" aria-label="요리 스킬트리 경로"></div><div class="hf-skill-layout"><div class="hf-skill-map" id="skillPaths"></div><aside class="hf-skill-detail card" id="hfSkillDetail" aria-live="polite"></aside></div><div class="card hf-skill-summary"><h2>✨ 적용 중인 스킬 효과</h2><p class="muted small">찍은 스킬의 현재 포인트 기준 효과를 경로별로 정리했어요. 스킬에 따라 적용 조건이 다르며, 버프 지속시간 등 일부 효과는 수익 계산 결과에 직접 표시되지 않을 수 있어요.</p><div class="hf-total-summary" id="hfTotalSkillSummary" aria-live="polite"></div><div id="skillEffects" aria-live="polite"></div><p class="skill-note">선택한 스킬과 포인트는 이 브라우저에 저장됩니다. 게임 내 확률과 실제 결과는 다를 수 있습니다.</p></div></section>
 <section id="guide"><div class="card"><h2>처음 이용하시나요?</h2><p>아래 순서대로 입력하면 요리 한 번당 예상 수익을 확인할 수 있습니다.</p><ol style="padding-left:24px;line-height:1.8"><li><b>스킬 포인트 설정</b><p>스킬 포인트 탭에서 게임 내 자신의 요리 스킬트리와 동일하게 설정한 뒤 수익 계산 탭으로 돌아오세요.</p></li><li><b>버프 및 조리 상태 설정</b><p>적용 중인 펫·도감 버프를 입력하고, 등대의 축복이나 기력 소진 상태에 해당하는 경우에만 체크하세요. 해당하는 스킬의 추가 입력 항목도 실제 상태에 맞게 설정하세요.</p></li><li><b>요리 선택</b><p>수익 계산 탭에서 요리 이름을 입력하거나 목록에서 선택한 뒤 확인 버튼을 누르세요.</p></li><li><b>재료 가격과 별등급 입력</b><p>재료 한 개당 실제 거래 가격과 사용할 재료의 별등급을 선택하세요. 가격 적용 버튼을 누르면 계산에 반영됩니다. 고정에 체크하면 단가가 자동 저장 및 적용됩니다. NPC 고정 가격 재료는 자동으로 표시됩니다.</p></li><li><b>수익 계산 및 결과 확인</b><p>수익 계산하기 버튼을 눌러 예상 재료비, 판매 수익, 순수익, 별등급별 확률을 확인하세요. 실제 결과는 확률에 따라 달라질 수 있습니다.</p></li></ol><button type="button" class="primary" id="guideStart">수익 계산 시작하기</button></div><div class="card"><h2>자주 묻는 질문</h2><p><b>다른 요리는 어떻게 계산하나요?</b><br>요리 목록을 다시 열어 다른 요리를 선택하고 확인을 누르세요.</p><p><b>가격은 매번 입력해야 하나요?</b><br>재료 가격 고정 기능을 이용하면 같은 브라우저에서 다시 사용할 수 있습니다.</p><p><b>오류나 불편한 점이 있나요?</b><br>제작자 김오리에게 디스코드로 제보해 주세요.</p></div></section><section id="updates"><div class="card"><h2>업데이트 내용</h2><div id="publishedUpdates" class="muted"><article style="padding:12px 0;border-bottom:1px solid var(--line)"><b>⚡ 남은 에너지 자동 계산 기능 추가</b><div class="small muted">2026.12.15</div><div style="white-space:pre-wrap">남은 에너지가 적을 때 일반 조리와 에너지 소진 조리를 따로 계산해야 했던 불편함을 개선했습니다.
 
@@ -684,96 +699,101 @@ if(!Array.isArray(data.recipes))data.recipes=[];
 data.recipes=data.recipes.map(r=>({...r,items:Array.isArray(r.items)?r.items:[]}));
 
 const officialRecipeRows = [
-"갈치 태양초 구이|프라이팬|1650|10|15|갈치:1,태양초:1,설탕:8|낚시 추가드롭 확률 +2% 30분 · 낚시 치명타 확률 +8% 30분",
-"고등어 코코넛 팬구이|프라이팬|1650|10|10|고등어:1,코코넛:1,당근:16|낚시 보물 발견 확률 +16% 20분",
-"꽁치 데리야키|프라이팬|1650|12|10|꽁치:1,설탕:8,민트잎:1|낚시 보물 발견 확률 +16% 20분",
-"꿀 체리 팬케이크|프라이팬|1850|12|13|밀:8,벌꿀:1,체리:1|농사 추가드롭 확률 +3% 15분 · 농사 숙련도 경험치 +4.5% 15분",
-"대구 버터 뫼니에르|프라이팬|1700|16|10|대구:1,우유 양동이:1,민트잎:1|낚시 등급 보너스 +2.5% 20분",
-"도토리묵 닭고기볶음|프라이팬|1350|10|15|도토리:1,익히지 않은 닭고기:1,당근:16|채집 등급 보너스 +1% 15분 · 채집 공격력과 치명타 확률 +4.5% 15분",
-"돼지고기 사과볶음|프라이팬|1300|8|8|익히지 않은 돼지고기:1,사과:8,민트잎:1|채집 공격력 +6% 10분",
-"레드베리 달걀말이|프라이팬|600|14|8|달걀:1,우유 양동이:1,레드베리:1|채집 추가드롭 확률 +1% 10분",
-"블랙베리 프렌치토스트|프라이팬|550|10|8|빵:8,달걀:1,블랙베리:1|채집 추가드롭 확률 +1% 10분",
-"블루길 감자전|프라이팬|1200|12|10|블루길:1,감자:16,달걀:1|낚시 입질 시간 단축 +8% 20분",
-"산딸기 팬케이크|프라이팬|1300|12|8|밀:8,우유 양동이:1,산딸기:1|농사 추가드롭 확률 +3.5% 10분",
-"새알 잣 스크램블|프라이팬|1950|8|13|새알:1,호박:8,솔방울:1|농사 등급 보너스 +2% 15분 · 농사 추가드롭 확률 +3% 15분",
-"쏘가리 온천죽순 팬구이|프라이팬|1800|14|15|쏘가리:1,감자:16,온천 대나무:1|낚시 추가드롭 확률 +2% 30분 · 낚시 숙련도 경험치 +6% 30분",
-"양고기 민트 스테이크|프라이팬|1250|12|10|익히지 않은 양고기:1,민트잎:1,당근:16|채집 치명타 확률 +6% 10분",
-"정어리 태양초 토스트|프라이팬|1750|8|10|정어리:1,빵:8,태양초:1|낚시 등급 보너스 +2.5% 20분",
-"체리 소스 닭고기볶음|프라이팬|1250|10|10|익히지 않은 닭고기:1,체리:1,당근:16|채집 콤보 두 배 확률 +1% 10분",
-"캐러멜 코코넛 팬구이|프라이팬|1200|14|8|코코넛:1,설탕:8,달걀:1|채집 추가드롭 확률 +1% 10분",
-"코코넛 멸치볶음|프라이팬|1650|8|10|멸치:1,코코넛:1,설탕:8|낚시 추가드롭 확률 +2.5% 20분",
-"태양초 달걀볶음|프라이팬|1700|6|8|태양초:1,달걀:1,민트잎:1|채집 등급 보너스 +1.5% 10분",
-"표고 버터구이|프라이팬|1850|8|13|표고버섯:1,우유 양동이:1,마른 소금 결정:1|채집 추가드롭 확률 +1% 15분 · 채집 퍼펙트 히트 가속 지속시간 +55% 15분",
-"꿀 코코아 푸딩|냄비 10레벨부터|1450|16|13|벌꿀:1,코코아 콩:16,우유 양동이:1|농사 추가드롭 확률 +2.5% 15분 · 요리 실패 확률 보정 +8% 15분",
-"단호박 크림수프|냄비 10레벨부터|1300|10|8|호박:8,우유 양동이:1,민트잎:1|농사 추가드롭 확률 +3.5% 10분",
-"라벤더 밀크티|냄비 10레벨부터|2000|8|13|라벤더 꽃잎:1,우유 양동이:1,벌꿀:1|채집 등급 보너스 +1% 15분 · 채집 숙련도 경험치 +5% 15분",
-"붕어 코코넛 커리|냄비 10레벨부터|1650|14|10|붕어:1,코코넛:1,당근:16|낚시 추가드롭 확률 +2.5% 20분",
-"블랙베리 잼|냄비 10레벨부터|500|6|6|블랙베리:1,설탕:8|요리 실패 확률 보정 +8% 10분",
-"블랙베리 콩포트|냄비 10레벨부터|450|6|8|블랙베리:1,달콤한 열매:16,설탕:8|요리 실패 확률 보정 +8% 10분",
-"비트 보르시|냄비 10레벨부터|450|12|10|비트:8,익히지 않은 소고기:1,감자:16|농사 추가드롭 확률 +2.5% 10분",
-"사과 당근 펀치|냄비 10레벨부터|550|6|8|사과:8,당근:16,레드베리:1|농사 숙련도 경험치 +3.5% 10분",
-"산딸기 빙수|냄비 10레벨부터|1750|6|8|만년 얼음:1,산딸기:1,우유 양동이:1|채집 숙련도 경험치 +4.5% 10분",
-"산딸기 잼|냄비 10레벨부터|1200|6|6|산딸기:1,설탕:8|채집 추가드롭 확률 +1% 10분",
-"산삼 삼계탕|냄비 10레벨부터|2700|12|15|산삼:1,익히지 않은 닭고기:1,솔방울:1|채집 추가드롭 확률 +1% 15분 · 채집 에너지 미소비 확률 +4% 15분",
-"선인장 열매 셔벗|냄비 10레벨부터|1800|8|13|붉은 선인장 열매:1,만년 얼음:1,설탕:8|채집 추가드롭 확률 +1% 15분 · 채집 숙련도 경험치 +4.5% 15분",
-"소고기 태양초 스튜|냄비 10레벨부터|1300|10|10|익히지 않은 소고기:1,태양초:1,호박:8|채집 공격력 +8% 10분",
-"수박 민트 화채|냄비 10레벨부터|1200|6|8|수박 조각:16,민트잎:1,설탕:8|채집 추가드롭 확률 +1% 10분",
-"잉어 팽이 해초탕|냄비 10레벨부터|1700|12|15|잉어:1,팽이버섯:1,켈프:24|낚시 등급 보너스 +2% 30분 · 낚시 즉시 획득 확률 +5% 30분",
-"정어리 다시마말이|냄비 10레벨부터|1150|14|8|정어리:1,켈프:24|낚시 전설의 물고기 확률 +12% 20분",
-"철갑상어 단호박 수프|냄비 10레벨부터|1350|12|15|철갑상어:1,호박:8,감자:16|낚시 등급 보너스 +1.5% 30분 · 낚시 입질 시간 단축 +9% 30분",
-"추어 죽순탕|냄비 10레벨부터|1650|14|10|미꾸라지:1,대나무:24,민트잎:1|낚시 즉시 획득 확률 +4% 20분",
-"틸라피아 죽순찜|냄비 10레벨부터|1700|12|15|틸라피아:1,대나무:24,마른 소금 결정:1|낚시 등급 보너스 +2% 30분 · 낚시 공격력 +13% 30분",
-"해파리 수박화채|냄비 10레벨부터|1200|10|15|달빛 해파리:1,수박 조각:16,설탕:8|낚시 추가드롭 확률 +1.5% 30분 · 낚시 숙련도 경험치 +3.5% 30분",
-"고등어 태양초 꼬치|그릴 20레벨부터|1650|8|8|고등어:1,태양초:1|낚시 전설의 물고기 확률 +15% 20분",
-"다금바리 잣구이|그릴 20레벨부터|1900|12|15|다금바리:1,솔방울:1,대나무:24|낚시 등급 보너스 +2% 30분 · 낚시 공격력과 치명타 확률 +7% 30분",
-"도토리 브레드푸딩|그릴 20레벨부터|1400|12|13|도토리:1,빵:8,설탕:8|채집 추가드롭 확률 +1% 15분 · 요리 실패 확률 보정 +8% 15분",
-"만새기 민트 스테이크|그릴 20레벨부터|1850|12|15|만새기:1,민트잎:1,사과:8|낚시 추가드롭 확률 +2% 30분 · 낚시 보물 발견 확률 +18% 30분",
-"발광 버섯 꼬치|그릴 20레벨부터|1850|8|15|발광 버섯:1,표고버섯:1,익히지 않은 돼지고기:1|채집 등급 보너스 +1% 15분 · 채집 퍼펙트 히트 가속 지속시간 +55% 15분",
-"블랙베리 머핀|그릴 20레벨부터|450|14|8|밀:8,달걀:1,블랙베리:1|채집 퍼펙트 히트 가속 지속시간 +40% 10분",
-"비트 양고기 피자|그릴 20레벨부터|450|14|10|비트:8,밀:8,익히지 않은 양고기:1|농사 등급 보너스 +1.5% 10분",
-"산딸기 베리 구운사과|그릴 20레벨부터|1250|8|8|사과:8,산딸기:1,달콤한 열매:16|채집 추가드롭 확률 +1% 10분",
-"새알 표고 피자|그릴 20레벨부터|1950|14|13|새알:1,빵:8,표고버섯:1|채집 등급 보너스 +1% 15분 · 채집 즉시 획득 확률 +4% 15분",
-"송로 양갈비 비트구이|그릴 20레벨부터|2400|12|15|익히지 않은 양고기:1,송로버섯:1,비트:8|채집 등급 보너스 +1% 15분 · 채집 공격력과 치명타 확률 +7% 15분",
-"송이구이|그릴 20레벨부터|3050|8|11|송이버섯:1,마른 소금 결정:1|채집 등급 보너스 +1.5% 15분 · 채집 콤보 두 배 확률 +2% 15분",
-"쏠배감펭 아가베 꼬치|그릴 20레벨부터|1850|16|13|쏠배감펭:1,아가베 줄기:1|낚시 추가드롭 확률 +1.5% 30분 · 낚시 치명타 확률 +9% 30분",
-"아가베 호박 찜케이크|그릴 20레벨부터|1350|16|13|아가베 줄기:1,달걀:1,호박:8|농사 추가드롭 확률 +2.5% 15분 · 농사 등급 보너스 +1.5% 15분",
-"은어 민트구이|그릴 20레벨부터|1600|10|8|은어:1,민트잎:1|낚시 등급 보너스 +2.5% 20분",
-"참돔 체리 소스구이|그릴 20레벨부터|1650|14|15|참돔:1,체리:1,설탕:8|낚시 추가드롭 확률 +2% 30분 · 낚시 보물 발견 확률 +19% 30분",
-"체리 밀크 피자|그릴 20레벨부터|1300|14|8|밀:8,체리:1,우유 양동이:1|농사 등급 보너스 +2.5% 10분",
-"체리 초코 타르트|그릴 20레벨부터|1850|18|13|체리:1,솔방울:1,코코아 콩:16|채집 추가드롭 확률 +1% 15분 · 요리 실패 확률 보정 +8% 15분",
-"코코넛 농어 타코|그릴 20레벨부터|1650|12|10|농어:1,밀:8,코코넛:1|낚시 추가드롭 확률 +2.5% 20분",
-"코코넛 체리 케이크|그릴 20레벨부터|1700|16|8|체리:1,코코넛:1,달걀:1|채집 등급 보너스 +1.5% 10분",
-"황금송어 소금구이|그릴 20레벨부터|1800|10|13|황금송어:1,마른 소금 결정:1|낚시 등급 보너스 +2% 30분 · 낚시 전설의 물고기 확률 +17% 30분",
-"금태 베리소스 가라아게|튀김기 25레벨부터|1800|16|15|금태:1,태양초:1,달콤한 열매:16|낚시 추가드롭 확률 +1.5% 30분 · 낚시 전설의 물고기 확률 +17% 30분",
-"꿀 도토리 츄러스|튀김기 25레벨부터|1900|16|13|벌꿀:1,도토리:1,밀:8|농사 추가드롭 확률 +3% 15분 · 농사 등급 보너스 +2% 15분",
-"다금바리 해초 피시버거|튀김기 25레벨부터|1950|18|15|다금바리:1,빵:8,마른 해초:1|낚시 추가드롭 확률 +2% 30분 · 낚시 보물 발견 확률 +18% 30분",
-"달빛 해파리 칩|튀김기 25레벨부터|1700|20|15|달빛 해파리:1,감자:16,마른 소금 결정:1|낚시 등급 보너스 +1.5% 30분 · 낚시 전설의 물고기 확률 +16% 30분",
-"당근 피라미 튀김|튀김기 25레벨부터|1200|10|10|당근:16,피라미:1,달걀:1|낚시 즉시 획득 확률 +3% 20분",
-"도토리 도넛|튀김기 25레벨부터|1300|14|8|도토리:1,밀:8,설탕:8|채집 에너지 미소비 확률 +2% 10분",
-"라벤더 도넛|튀김기 25레벨부터|1350|14|13|라벤더 꽃잎:1,밀:8,설탕:8|채집 등급 보너스 +1% 15분 · 채집 에너지 미소비 확률 +2% 15분",
-"메기 표고 튀김컵|튀김기 25레벨부터|1700|12|15|메기:1,표고버섯:1,켈프:24|낚시 등급 보너스 +1.5% 30분 · 낚시 즉시 획득 확률 +4% 30분",
-"빙어 다시마 튀김컵|튀김기 25레벨부터|1150|10|8|빙어:1,켈프:24|낚시 공격력과 치명타 확률 +4.5% 20분",
-"사과소스 돈가스 버거|튀김기 25레벨부터|500|16|10|익히지 않은 돼지고기:1,밀:8,사과:8|채집 공격력과 치명타 확률 +4% 10분",
-"새알 스카치 에그|튀김기 25레벨부터|1450|20|15|새알:1,익히지 않은 돼지고기:1,빵:8|채집 등급 보너스 +1% 15분 · 채집 공격력과 치명타 확률 +5% 15분",
-"선인장 심장 튀김|튀김기 25레벨부터|2400|10|13|선인장의 심장:1,대나무:24,달걀:1|채집 등급 보너스 +1% 15분 · 채집 즉시 획득 확률 +4.5% 15분",
-"숭어 감자 크로켓|튀김기 25레벨부터|1300|16|10|숭어:1,감자:16,빵:8|낚시 등급 보너스 +2% 20분",
-"쏘가리 튀김 정식|튀김기 25레벨부터|1850|14|15|쏘가리:1,감자:16,마른 소금 결정:1|낚시 추가드롭 확률 +1.5% 30분 · 낚시 입질 시간 단축 +11% 30분",
-"잣 초코 별튀김|튀김기 25레벨부터|1350|18|13|솔방울:1,코코아 콩:16,달콤한 열매:16|농사 추가드롭 확률 +2.5% 15분 · 농사 숙련도 경험치 +3.5% 15분",
-"전갱이 감자튀김 정식|튀김기 25레벨부터|1150|10|8|전갱이:1,감자:16|낚시 입질 시간 단축 +8% 20분",
-"큰입배스 아가베 호박튀김|튀김기 25레벨부터|1800|12|15|큰입배스:1,아가베 줄기:1,호박:8|낚시 등급 보너스 +1.5% 30분 · 낚시 입질 시간 단축 +11% 30분",
-"태양초 꿀양념 치킨|튀김기 25레벨부터|1850|14|15|익히지 않은 닭고기:1,태양초:1,벌꿀:1|채집 등급 보너스 +1% 15분 · 채집 치명타 확률 +8% 15분",
-"팽이 당근 소금튀김|튀김기 25레벨부터|1750|10|13|팽이버섯:1,당근:16,마른 소금 결정:1|채집 등급 보너스 +1% 15분 · 채집 퍼펙트 히트 가속 지속시간 +50% 15분",
-"해초 부각|튀김기 25레벨부터|1250|14|11|마른 해초:1,설탕:8|채집 추가드롭 확률 +0.5% 15분 · 채집 콤보 두 배 확률 +1% 15분"
+"갈치 태양초 구이|프라이팬 16레벨부터|2200|10|15|갈치:1,태양초:1,설탕:8|낚시 숙련도 경험치 +6% 15분 · 낚시 등급 보너스 +2% 15분",
+"고등어 코코넛 팬구이|프라이팬 1레벨부터|2150|10|10|고등어:1,코코넛:1,당근:16|낚시 보물 발견 확률 +16% 10분",
+"꽁치 데리야키|프라이팬|1550|12|10|꽁치:1,설탕:8,당근:16|농사 추가드롭 확률 +3% 10분",
+"꿀 송사리 전|프라이팬 22레벨부터|2400|10|13|밀:8,벌꿀:1,송사리:1|농사 추가드롭 확률 +3% 15분 · 농사 숙련도 경험치 +4.5% 15분",
+"대구 버터 뫼니에르|프라이팬 5레벨부터|1650|16|10|대구:1,우유 양동이:1,밀:8|요리 숙련도 경험치 +4% 10분",
+"도토리묵 닭고기볶음|프라이팬 15레벨부터|2350|10|15|도토리:1,익히지 않은 닭고기:1,온천 대나무:1|채집 등급 보너스 +1.5% 15분 · 채집 공격력과 치명타 확률 +5.5% 15분",
+"돼지고기 사과볶음|프라이팬|1650|8|8|익히지 않은 돼지고기:1,사과:8,민트잎:1|채집 공격력 +6% 10분",
+"레드베리 달걀말이|프라이팬|750|14|8|달걀:1,우유 양동이:1,레드베리:1|채집 등급 보너스 +1.5% 10분",
+"블랙베리 프렌치토스트|프라이팬|750|10|8|빵:8,달걀:1,블랙베리:1|채집 치명타 확률 +6.5% 10분",
+"블루길 감자전|프라이팬|1550|12|10|블루길:1,감자:16,달걀:1|낚시 재생성 확률 +2.5% 10분",
+"비트 농어 꿀조림|프라이팬 24레벨부터|2400|10|15|비트:8,농어:1,벌꿀:1|농사 숙련도 경험치 +4.5% 15분 · 농사 별 등급 한 단계 올림 확률 +0.5% 15분",
+"산딸기 팬케이크|프라이팬|1600|12|8|밀:8,우유 양동이:1,산딸기:1|농사 추가드롭 확률 +3.5% 10분",
+"새알 숭어 스크램블|프라이팬 27레벨부터|2550|10|13|새알:1,호박:8,숭어:1|농사 등급 보너스 +2% 20분 · 제작 숙련도 경험치 +2.5% 20분",
+"쏘가리 온천죽순 팬구이|프라이팬 15레벨부터|2400|10|15|쏘가리:1,감자:16,온천 대나무:1|낚시 추가드롭 확률 +2% 15분 · 낚시 숙련도 경험치 +6% 15분",
+"양고기 민트 스테이크|프라이팬|1550|12|10|익히지 않은 양고기:1,민트잎:1,당근:16|채집 재생성 확률 +2% 10분",
+"정어리 태양초 토스트|프라이팬 10레벨부터|2300|8|10|정어리:1,빵:8,태양초:1|낚시 등급 보너스 +2.5% 10분",
+"체리 소스 닭고기볶음|프라이팬 14레벨부터|1550|10|10|익히지 않은 닭고기:1,체리:1,당근:16|채집 콤보 두 배 확률 +1% 10분",
+"캐러멜 코코넛 팬구이|프라이팬|1500|14|8|코코넛:1,설탕:8,달걀:1|채집 추가드롭 확률 +2% 10분",
+"코코넛 멸치볶음|프라이팬|2200|8|10|멸치:1,코코넛:1,설탕:8|낚시 추가드롭 확률 +2.5% 10분",
+"태양초 달걀볶음|프라이팬 8레벨부터|2200|6|8|태양초:1,달걀:1,피라미:1|채집 등급 보너스 +2% 10분",
+"표고 농어 버터구이|프라이팬 18레벨부터|2350|10|13|표고버섯:1,우유 양동이:1,농어:1|채집 숙련도 경험치 +6% 15분 · 채집 등급 보너스 +1.5% 15분",
+"꿀 발광 버섯 푸딩|냄비 24레벨부터|2600|10|13|벌꿀:1,발광 버섯:1,코코아 콩:16|농사 추가드롭 확률 +3% 15분 · 요리 실패 확률 보정 +8% 15분",
+"단호박 크림수프|냄비|1650|10|8|호박:8,우유 양동이:1,은어:1|농사 추가드롭 확률 +3.5% 10분",
+"멸치 다시마 육수|냄비|1500|10|6|멸치:1,켈프:24|요리 추가드롭 확률 +0.5% 10분",
+"붕어 코코넛 커리|냄비|2150|14|10|붕어:1,코코넛:1,당근:16|농사 숙련도 경험치 +3.5% 10분",
+"블랙베리 잼|냄비|650|6|6|블랙베리:1,설탕:8|요리 실패 확률 보정 +8% 10분",
+"블랙베리 콩포트|냄비|650|6|8|블랙베리:1,달콤한 열매:16,설탕:8|요리 숙련도 경험치 +4% 10분",
+"비트 보르시|냄비|500|12|10|비트:8,익히지 않은 소고기:1,감자:16|농사 추가드롭 확률 +2.5% 10분",
+"사과 당근 펀치|냄비|750|6|8|사과:8,당근:16,레드베리:1|농사 숙련도 경험치 +3.5% 10분",
+"산딸기 빙수|냄비 9레벨부터|2250|6|8|만년 얼음:1,산딸기:1,우유 양동이:1|채집 숙련도 경험치 +4.5% 10분",
+"산딸기 잼|냄비|1500|6|6|산딸기:1,설탕:8|채집 추가드롭 확률 +2% 10분",
+"산삼 삼계탕|냄비 15레벨부터|2750|12|15|산삼:1,익히지 않은 닭고기:1,달콤한 열매:16|채집 추가드롭 확률 +5% 30분 · 채집 에너지 미소비 확률 +6% 30분",
+"선인장 열매 셔벗|냄비 15레벨부터|2500|10|13|붉은 선인장 열매:1,만년 얼음:1,우유 양동이:1|채집 추가드롭 확률 +1.5% 15분 · 채집 에너지 미소비 확률 +3% 15분",
+"소고기 태양초 스튜|냄비 12레벨부터|1600|10|10|익히지 않은 소고기:1,태양초:1,호박:8|채집 공격력 +8% 10분",
+"수박 민트 화채|냄비|1500|6|8|수박 조각:16,민트잎:1,설탕:8|낚시 추가드롭 확률 +2% 10분",
+"아이스 라벤더 밀크티|냄비 22레벨부터|2400|10|13|라벤더 꽃잎:1,만년 얼음:1,우유 양동이:1|채집 등급 보너스 +1% 15분 · 채집 숙련도 경험치 +5% 15분",
+"잉어 은어 해초탕|냄비 15레벨부터|2200|10|15|잉어:1,은어:1,켈프:24|낚시 재생성 확률 +4% 15분 · 낚시 즉시 획득 확률 +5% 15분",
+"정어리 다시마말이|냄비|1500|14|8|정어리:1,켈프:24|낚시 전설의 물고기 확률 +12% 10분",
+"참돔 빙어 차우더|냄비 20레벨부터|2300|10|15|참돔:1,빙어:1,우유 양동이:1|요리 숙련도 경험치 +5% 15분 · 요리 추가드롭 확률 +0.5% 15분",
+"철갑상어 버섯 수프|냄비 30레벨부터|2950|10|15|철갑상어:1,호박:8,발광 버섯:1|제작 숙련도 경험치 +2.5% 20분 · 요리 실패 확률 보정 +8% 20분",
+"추어 죽순탕|냄비|1500|14|10|미꾸라지:1,대나무:24,감자:16|낚시 에너지 미소비 확률 +2% 10분",
+"틸라피아 죽순찜|냄비 15레벨부터|2200|10|15|틸라피아:1,대나무:24,붕어:1|요리 숙련도 경험치 +5% 15분 · 요리 실패 확률 보정 +8% 15분",
+"해파리 수박 꿀화채|냄비 25레벨부터|2350|10|15|달빛 해파리:1,수박 조각:16,벌꿀:1|낚시 추가드롭 확률 +2% 15분 · 낚시 입질 시간 단축 +11% 15분",
+"감자 큰입배스 그라탱|그릴 10레벨부터|1600|12|10|감자:16,큰입배스:1,우유 양동이:1|농사 숙련도 경험치 +3.5% 10분",
+"고등어 태양초 꼬치|그릴 7레벨부터|2200|8|8|고등어:1,태양초:1|낚시 전설의 물고기 확률 +15% 10분",
+"라벤더 체리 타르트|그릴 23레벨부터|2350|10|13|체리:1,라벤더 꽃잎:1,코코아 콩:16|요리 숙련도 경험치 +5% 15분 · 요리 실패 확률 보정 +8% 15분",
+"만새기 민트 스테이크|그릴 15레벨부터|2500|10|15|만새기:1,민트잎:1,사과:8|낚시 숙련도 경험치 +6% 15분 · 낚시 입질 시간 단축 +11% 15분",
+"발광 버섯 송어 꼬치|그릴 18레벨부터|2450|10|15|발광 버섯:1,익히지 않은 돼지고기:1,무지개송어:1|채집 숙련도 경험치 +6% 15분 · 채집 추가드롭 확률 +1.5% 15분",
+"붕어 아가베 호박찜|그릴 15레벨부터|2350|10|13|아가베 줄기:1,붕어:1,호박:8|요리 숙련도 경험치 +5% 15분 · 농사 등급 보너스 +2% 15분",
+"블랙베리 머핀|그릴 3레벨부터|650|14|8|밀:8,달걀:1,블랙베리:1|채집 퍼펙트 히트 가속 지속시간 +40% 10분",
+"비트 양고기 피자|그릴 4레벨부터|500|14|10|비트:8,밀:8,익히지 않은 양고기:1|농사 등급 보너스 +1.5% 10분",
+"사탕수수 생선꼬치|그릴 15레벨부터|2200|10|15|사탕수수:8,틸라피아:1,은어:1|농사 추가드롭 확률 +3% 15분 · 농사 별 등급 한 단계 올림 확률 +0.5% 15분",
+"산딸기 베리 구운사과|그릴 6레벨부터|1600|8|8|사과:8,산딸기:1,달콤한 열매:16|채집 치명타 확률 +6.5% 10분",
+"송로 양갈비 비트구이|그릴 23레벨부터|3150|12|15|익히지 않은 양고기:1,송로버섯:1,비트:8|채집 등급 보너스 +5% 30분 · 채집 공격력과 치명타 확률 +12% 30분",
+"송이구이|그릴 27레벨부터|4100|8|11|송이버섯:1,마른 소금 결정:1|채집 공격력 +20% 30분 · 채집 콤보 두 배 확률 +4% 30분",
+"쏠배감펭 아가베 꼬치|그릴 21레벨부터|2500|10|13|쏠배감펭:1,아가베 줄기:1|낚시 공격력 +13% 15분 · 낚시 에너지 미소비 확률 +3% 15분",
+"은어 민트구이|그릴 2레벨부터|2150|10|8|은어:1,민트잎:1|낚시 등급 보너스 +2.5% 10분",
+"참돔 체리 소스구이|그릴 17레벨부터|2200|10|15|참돔:1,체리:1,설탕:8|낚시 추가드롭 확률 +2% 15분 · 낚시 보물 발견 확률 +19% 15분",
+"참치 죽순구이|그릴 16레벨부터|2200|10|15|참치:1,온천 대나무:1,대나무:24|낚시 전설의 물고기 확률 +17% 15분 · 낚시 공격력과 치명타 확률 +7% 15분",
+"체리 도토리 브레드푸딩|그릴 15레벨부터|2400|10|13|도토리:1,빵:8,체리:1|제작 숙련도 경험치 +2.5% 15분 · 요리 실패 확률 보정 +8% 15분",
+"체리 밀크 피자|그릴 11레벨부터|1650|14|8|밀:8,체리:1,우유 양동이:1|농사 등급 보너스 +2.5% 10분",
+"코코넛 농어 타코|그릴 12레벨부터|2200|12|10|농어:1,밀:8,코코넛:1|농사 등급 보너스 +2% 10분",
+"코코넛 체리 케이크|그릴 13레벨부터|2200|16|8|체리:1,코코넛:1,달걀:1|채집 등급 보너스 +2% 10분",
+"표고 멸치 피자|그릴 19레벨부터|2350|10|13|멸치:1,빵:8,표고버섯:1|채집 공격력 +10% 15분 · 채집 에너지 미소비 확률 +3% 15분",
+"황금송어 소금구이|그릴 22레벨부터|2650|10|13|황금송어:1,마른 소금 결정:1|낚시 등급 보너스 +2% 15분 · 낚시 전설의 물고기 확률 +17% 15분",
+"금태 베리소스 가라아게|튀김기 17레벨부터|2450|10|15|금태:1,무지개송어:1,달콤한 열매:16|낚시 치명타 확률 +9% 15분 · 낚시 전설의 물고기 확률 +17% 15분",
+"꿀 도토리 츄러스|튀김기 24레벨부터|2500|10|13|벌꿀:1,도토리:1,밀:8|농사 추가드롭 확률 +3% 15분 · 농사 등급 보너스 +2% 15분",
+"다금바리 정어리 피시버거|튀김기 19레벨부터|2500|10|15|다금바리:1,빵:8,정어리:1|낚시 에너지 미소비 확률 +3% 15분 · 낚시 즉시 획득 확률 +5% 15분",
+"달빛 해파리 칩|튀김기 15레벨부터|2200|10|15|달빛 해파리:1,감자:16,피라미:1|낚시 등급 보너스 +1.5% 15분 · 낚시 전설의 물고기 확률 +16% 15분",
+"당근 피라미 튀김|튀김기 15레벨부터|1550|10|10|당근:16,피라미:1,달걀:1|낚시 즉시 획득 확률 +3% 10분",
+"도토리 도넛|튀김기 15레벨부터|1650|14|8|도토리:1,밀:8,설탕:8|채집 에너지 미소비 확률 +2% 10분",
+"메기 표고 튀김컵|튀김기 15레벨부터|2300|10|15|메기:1,표고버섯:1,켈프:24|농사 추가드롭 확률 +3% 15분 · 농사 등급 보너스 +2% 15분",
+"무지개송어 정어리 튀김 정식|튀김기 15레벨부터|2200|10|15|무지개송어:1,감자:16,정어리:1|농사 숙련도 경험치 +4.5% 15분 · 농사 등급 보너스 +2% 15분",
+"빙어 다시마 튀김컵|튀김기 15레벨부터|1500|10|8|빙어:1,켈프:24|낚시 공격력과 치명타 확률 +4.5% 10분",
+"빙어 해초 부각|튀김기 20레벨부터|2400|10|11|마른 해초:1,설탕:8,빙어:1|채집 퍼펙트 히트 가속 지속시간 +55% 15분 · 채집 콤보 두 배 확률 +1.5% 15분",
+"사과소스 돈가스 버거|튀김기 15레벨부터|600|16|10|익히지 않은 돼지고기:1,밀:8,사과:8|채집 공격력과 치명타 확률 +4% 10분",
+"새알 스카치 에그|튀김기 28레벨부터|2600|10|15|새알:1,빵:8,은어:1|채집 공격력과 치명타 확률 +5.5% 20분 · 채집 에너지 미소비 확률 +3% 20분",
+"선인장 심장 튀김|튀김기 26레벨부터|3200|10|13|선인장의 심장:1,대나무:24,달걀:1|채집 재생성 확률 +8% 30분 · 채집 즉시 획득 확률 +10% 30분",
+"선인장 열매 잣 별튀김|튀김기 30레벨부터|2750|10|13|솔방울:1,코코아 콩:16,붉은 선인장 열매:1|농사 추가드롭 확률 +3% 20분 · 농사 숙련도 경험치 +4.5% 20분",
+"솔방울 라벤더 도넛|튀김기 29레벨부터|2650|10|13|라벤더 꽃잎:1,솔방울:1,밀:8|채집 등급 보너스 +1.5% 20분 · 채집 에너지 미소비 확률 +3% 20분",
+"숭어 감자 크로켓|튀김기 15레벨부터|1600|16|10|숭어:1,감자:16,빵:8|낚시 에너지 미소비 확률 +2% 10분",
+"전갱이 감자튀김 정식|튀김기 15레벨부터|1500|10|8|전갱이:1,감자:16|낚시 입질 시간 단축 +8% 10분",
+"큰입배스 멸치 호박튀김|튀김기 21레벨부터|2250|10|15|큰입배스:1,멸치:1,호박:8|낚시 입질 시간 단축 +11% 15분 · 낚시 재생성 확률 +4% 15분",
+"태양초 꿀양념 치킨|튀김기 23레벨부터|2400|10|15|익히지 않은 닭고기:1,태양초:1,벌꿀:1|채집 콤보 두 배 확률 +1.5% 15분 · 채집 치명타 확률 +8% 15분",
+"팽이 송사리 당근튀김|튀김기 15레벨부터|2300|10|13|팽이버섯:1,당근:16,송사리:1|채집 퍼펙트 히트 가속 지속시간 +55% 15분 · 채집 재생성 확률 +3% 15분"
 ];
 const npcIngredientNames = new Set(['달걀','우유 양동이','익히지 않은 닭고기','익히지 않은 돼지고기','익히지 않은 양고기','익히지 않은 소고기','설탕','빵','사과']);
 const npcFixedPrices={'달걀':30,'우유 양동이':100,'익히지 않은 소고기':50,'익히지 않은 돼지고기':50,'익히지 않은 닭고기':50,'익히지 않은 양고기':50,'설탕':30,'빵':60,'사과':15};
 const knownIngredientValues = {'대나무':0.7,'켈프':1.1,'사과':3.8};
 // 바닐라 작물은 자동 단가를 넣지 않고, 사용자가 직접 시장 가격을 입력하도록 처리합니다.
 const vanillaCropNames = new Set(['밀','밀 씨앗','비트','비트 씨앗','당근','감자','호박','수박','수박 조각','사탕수수','코코아 콩','달콤한 열매']);
-const officialGradeValues={"밀":5.2,"비트":5.2,"당근":1.2,"감자":1.2,"호박":7.4,"수박 조각":1.3,"코코아 콩":2.4,"달콤한 열매":1.3,"대나무":0.7,"켈프":1.1,"설탕":3.2,"빵":15.8,"사과":3.8,"레드베리":200,"블랙베리":200,"태양초":490,"코코넛":470,"민트잎":530,"벌꿀":610,"체리":530,"도토리":530,"산딸기":530,"새알":530,"솔방울":530,"온천 대나무":530,"표고버섯":530,"마른 소금 결정":530,"라벤더 꽃잎":590,"만년 얼음":530,"붉은 선인장 열매":530,"팽이버섯":530,"발광 버섯":530,"아가베 줄기":530,"마른 해초":530,"산삼":1310,"송로버섯":1310,"송이버섯":1310,"선인장의 심장":1310,"붕어":420,"잉어":420,"피라미":420,"송사리":420,"은어":420,"미꾸라지":420,"메기":420,"블루길":420,"큰입배스":420,"무지개송어":420,"틸라피아":420,"제브라다니오":420,"빙어":420,"멸치":420,"정어리":420,"고등어":460,"전갱이":420,"대구":420,"농어":420,"참돔":420,"숭어":420,"꽁치":420,"참치":420,"흰동가리":420,"갈치":420,"달빛 해파리":420,"비단잉어":540,"쏘가리":540,"황금송어":540,"천사어":540,"디스커스":540,"네온테트라":540,"천국어":540,"철갑상어":540,"블루탱":540,"로열그라마":540,"황제천사어":540,"만다린피시":540,"쏠배감펭":540,"만새기":540,"금태":540,"다금바리":540,"흑운모 광석":530,"오래된 뼛조각":530,"유황":530,"은 광석":530,"이끼 낀 철광석":530,"속삭임의 돌":530,"홍철석":530,"석영 광석":530,"루비":530,"고품질 목재":530,"자수정 광석":530,"녹옥석":530,"진주석":530,"조개껍질":530,"고래뼈 화석":530,"블루베리":530,"라임":530,"뿌리 뻗은 남철석":530,"호박석":530,"땅꽃 결정":530,"운석 조각":530,"나뭇가지":170,"강단암":1310,"생명의 씨앗":1310,"별빛 가루":1310,"영원의 장미석":1310,"라플레시아":1310,"바람의 수정":1310,"별빛 꽃잎":1310,"산맥의 심장":1310,"사파이어":1310,"떠밀려온 유리병":1310,"갯벌 진흙":1310,"낡은 지도":1310,"오로라 결정":1310,"동백꽃":1310};
+const officialGradeValues={"사탕수수":3.2,"밀":5.2,"비트":5.2,"당근":1.2,"감자":1.2,"호박":7.4,"수박 조각":1.3,"코코아 콩":2.4,"달콤한 열매":1.3,"대나무":0.7,"켈프":1.1,"설탕":3.2,"빵":15.8,"사과":3.8,"레드베리":200,"블랙베리":200,"태양초":490,"코코넛":470,"민트잎":530,"벌꿀":610,"체리":530,"도토리":530,"산딸기":530,"새알":530,"솔방울":530,"온천 대나무":530,"표고버섯":530,"마른 소금 결정":530,"라벤더 꽃잎":590,"만년 얼음":530,"붉은 선인장 열매":530,"팽이버섯":530,"발광 버섯":530,"아가베 줄기":530,"마른 해초":530,"산삼":1310,"송로버섯":1310,"송이버섯":1310,"선인장의 심장":1310,"붕어":420,"잉어":420,"피라미":420,"송사리":420,"은어":420,"미꾸라지":420,"메기":420,"블루길":420,"큰입배스":420,"무지개송어":420,"틸라피아":420,"제브라다니오":420,"빙어":420,"멸치":420,"정어리":420,"고등어":460,"전갱이":420,"대구":420,"농어":420,"참돔":420,"숭어":420,"꽁치":420,"참치":420,"흰동가리":420,"갈치":420,"달빛 해파리":420,"비단잉어":540,"쏘가리":540,"황금송어":540,"천사어":540,"디스커스":540,"네온테트라":540,"천국어":540,"철갑상어":540,"블루탱":540,"로열그라마":540,"황제천사어":540,"만다린피시":540,"쏠배감펭":540,"만새기":540,"금태":540,"다금바리":540,"흑운모 광석":530,"오래된 뼛조각":530,"유황":530,"은 광석":530,"이끼 낀 철광석":530,"속삭임의 돌":530,"홍철석":530,"석영 광석":530,"루비":530,"고품질 목재":530,"자수정 광석":530,"녹옥석":530,"진주석":530,"조개껍질":530,"고래뼈 화석":530,"블루베리":530,"라임":530,"뿌리 뻗은 남철석":530,"호박석":530,"땅꽃 결정":530,"운석 조각":530,"나뭇가지":170,"강단암":1310,"생명의 씨앗":1310,"별빛 가루":1310,"영원의 장미석":1310,"라플레시아":1310,"바람의 수정":1310,"별빛 꽃잎":1310,"산맥의 심장":1310,"사파이어":1310,"떠밀려온 유리병":1310,"갯벌 진흙":1310,"낡은 지도":1310,"오로라 결정":1310,"동백꽃":1310};
 function officialCookingValue(name){return ['설탕','빵'].includes(name)?npcFixedPrices[name]:(officialGradeValues[name]??npcFixedPrices[name]);}
 // 별등급 확률은 NPC 구매 단가가 아닌 재료의 공식 판매 가치를 사용합니다.
-function officialCookingGradeValue(name){return officialGradeValues[name]??npcFixedPrices[name];}
+function officialCookingGradeValue(name){return npcIngredientNames.has(name)?npcFixedPrices[name]:(officialGradeValues[name]??npcFixedPrices[name]);}
 function patchedCookingSale(items){return Math.round((items.reduce((sum,item)=>sum+officialCookingValue(item.name)*item.qty,0)+690)/50)*50;}
 const officialRecipes = officialRecipeRows.map(line=>{
  const [name,station,sale,failure,fullness,rawItems,effect]=line.split('|');
@@ -810,10 +830,32 @@ localStorage.setItem('hf-official-recipes-imported-v1','1');
 }
 
 
+// 2026-12-23 official catalog refresh. Keep user-set ingredient prices, saved skill trees and custom recipes.
+const hfCookingCatalogV20261223 = 'hf-official-cooking-20261223';
+if(!localStorage.getItem(hfCookingCatalogV20261223)){
+ const oldOfficialNames=new Set(["갈치 태양초 구이","고등어 코코넛 팬구이","꽁치 데리야키","꿀 체리 팬케이크","대구 버터 뫼니에르","도토리묵 닭고기볶음","돼지고기 사과볶음","레드베리 달걀말이","블랙베리 프렌치토스트","블루길 감자전","산딸기 팬케이크","새알 잣 스크램블","쏘가리 온천죽순 팬구이","양고기 민트 스테이크","정어리 태양초 토스트","체리 소스 닭고기볶음","캐러멜 코코넛 팬구이","코코넛 멸치볶음","태양초 달걀볶음","표고 버터구이","꿀 코코아 푸딩","단호박 크림수프","라벤더 밀크티","붕어 코코넛 커리","블랙베리 잼","블랙베리 콩포트","비트 보르시","사과 당근 펀치","산딸기 빙수","산딸기 잼","산삼 삼계탕","선인장 열매 셔벗","소고기 태양초 스튜","수박 민트 화채","잉어 팽이 해초탕","정어리 다시마말이","철갑상어 단호박 수프","추어 죽순탕","틸라피아 죽순찜","해파리 수박화채","고등어 태양초 꼬치","다금바리 잣구이","도토리 브레드푸딩","만새기 민트 스테이크","발광 버섯 꼬치","블랙베리 머핀","비트 양고기 피자","산딸기 베리 구운사과","새알 표고 피자","송로 양갈비 비트구이","송이구이","쏠배감펭 아가베 꼬치","아가베 호박 찜케이크","은어 민트구이","참돔 체리 소스구이","체리 밀크 피자","체리 초코 타르트","코코넛 농어 타코","코코넛 체리 케이크","황금송어 소금구이","금태 베리소스 가라아게","꿀 도토리 츄러스","다금바리 해초 피시버거","달빛 해파리 칩","당근 피라미 튀김","도토리 도넛","라벤더 도넛","메기 표고 튀김컵","빙어 다시마 튀김컵","사과소스 돈가스 버거","새알 스카치 에그","선인장 심장 튀김","숭어 감자 크로켓","쏘가리 튀김 정식","잣 초코 별튀김","전갱이 감자튀김 정식","큰입배스 아가베 호박튀김","태양초 꿀양념 치킨","팽이 당근 소금튀김","해초 부각"]);
+ const officialNames=new Set(officialRecipes.map(x=>x.name));
+ const customRecipes=data.recipes.filter(r=>!oldOfficialNames.has(r.name)&&r.source!=='hyperf.kr/dex/cooking'&&!officialNames.has(r.name));
+ officialIngredientMap.forEach(ingredient=>{
+  if(!data.ingredients.some(item=>item.name===ingredient.name))data.ingredients.push({...ingredient});
+ });
+ data.recipes=[...officialRecipes.map(r=>({...r,items:r.items.map(x=>{
+  const saved=data.ingredients.find(i=>i.name===x.name);
+  return saved?{...x,price:saved.price,priceNeedsEntry:!!saved.priceNeedsEntry}:x;
+ })})),...customRecipes];
+ localStorage.setItem(hfCookingCatalogV20261223,'1');
+}else{
+ const map=new Map(officialRecipes.map(r=>[r.name,r]));
+ data.recipes=data.recipes.filter(r=>map.has(r.name)||r.source!=='hyperf.kr/dex/cooking');
+ data.recipes=data.recipes.map(r=>map.has(r.name)?{...map.get(r.name),items:map.get(r.name).items.map(x=>{
+  const saved=data.ingredients.find(i=>i.name===x.name);
+  return saved?{...x,price:saved.price,priceNeedsEntry:!!saved.priceNeedsEntry}:x;
+ })}:r);
+ for(const r of officialRecipes)if(!data.recipes.some(x=>x.name===r.name))data.recipes.push(r);
+}
 localStorage.setItem('hf-data',JSON.stringify(data));
-for(const recipe of data.recipes){const official=officialRecipes.find(x=>x.name===recipe.name);if(official)recipe.sale=official.sale;}
-localStorage.setItem('hf-data',JSON.stringify(data));
-let skillTree=readStore('hf-skill-tree',{});
+// Official skill reset for all returning visitors: old saves use unused legacy keys.
+let skillTree=readStore('hf-skill-tree-20261223-reset-v2',{});
 if(!skillTree||typeof skillTree!=='object'||Array.isArray(skillTree))skillTree={};
 Object.keys(skillTree).forEach(k=>{
  const v=skillTree[k];
@@ -848,13 +890,13 @@ function closeRecipeDropdown(){$('recipeDropdown').hidden=true;$('recipeListTogg
 $('recipeListToggle').onclick=()=>{const opening=$('recipeDropdown').hidden;if(opening){renderRecipeDropdown(true);$('recipeDropdown').hidden=false;$('recipeListToggle').setAttribute('aria-expanded','true')}else closeRecipeDropdown()};
 $('recipeDropdown').addEventListener('click',e=>{const option=e.target.closest('[data-recipe-name]');if(!option)return;$('recipeNameInput').value=option.dataset.recipeName;resetRecipeSelection();showRecipe();closeRecipeDropdown()});
 document.addEventListener('click',e=>{if(!e.target.closest('.recipe-picker'))closeRecipeDropdown()});
-const officialGatherables=["갈치","태양초","설탕","고등어","코코넛","당근","꽁치","민트잎","밀","벌꿀","체리","대구","우유 양동이","도토리","익히지 않은 닭고기","익히지 않은 돼지고기","사과","달걀","레드베리","빵","블랙베리","블루길","감자","산딸기","새알","호박","솔방울","쏘가리","온천 대나무","익히지 않은 양고기","정어리","멸치","표고버섯","마른 소금 결정","코코아 콩","라벤더 꽃잎","붕어","달콤한 열매","비트","익히지 않은 소고기","만년 얼음","산삼","붉은 선인장 열매","수박 조각","잉어","팽이버섯","켈프","철갑상어","미꾸라지","대나무","틸라피아","달빛 해파리","다금바리","만새기","발광 버섯","송로버섯","송이버섯","쏠배감펭","아가베 줄기","은어","참돔","농어","황금송어","금태","마른 해초","피라미","메기","빙어","선인장의 심장","숭어","전갱이","큰입배스"];
+const officialGatherables=["갈치","태양초","설탕","고등어","코코넛","당근","꽁치","밀","벌꿀","송사리","대구","우유 양동이","도토리","익히지 않은 닭고기","온천 대나무","익히지 않은 돼지고기","사과","민트잎","달걀","레드베리","빵","블랙베리","블루길","감자","비트","농어","산딸기","새알","호박","숭어","쏘가리","익히지 않은 양고기","정어리","체리","멸치","피라미","표고버섯","발광 버섯","코코아 콩","은어","켈프","붕어","달콤한 열매","익히지 않은 소고기","만년 얼음","산삼","붉은 선인장 열매","수박 조각","라벤더 꽃잎","잉어","참돔","빙어","철갑상어","미꾸라지","대나무","틸라피아","달빛 해파리","큰입배스","만새기","무지개송어","아가베 줄기","사탕수수","송로버섯","송이버섯","마른 소금 결정","쏠배감펭","참치","황금송어","금태","다금바리","메기","마른 해초","선인장의 심장","솔방울","전갱이","팽이버섯"];
 let gatherablesChanged=false;
 officialGatherables.forEach(name=>{const npc=npcIngredientNames.has(name);let item=data.ingredients.find(i=>i.name===name);if(!item){data.ingredients.push({name,type:npc?'npc':'gathered',price:0,priceNeedsEntry:true});gatherablesChanged=true}else if(npc&&item.type!=='npc'){item.type='npc';gatherablesChanged=true}else if(!npc&&item.type!=='gathered'){item.type='gathered';gatherablesChanged=true}});
 if(gatherablesChanged)localStorage.setItem('hf-data',JSON.stringify(data));
 const optionalNpcPrices=new Set(['설탕','빵','사과']);
 function renderNpcPrice(name,out){out.textContent='토찌 구매가: '+won(npcFixedPrices[name])+' / 개';}
-const fixedBlankGrades=new Set(["달걀","우유 양동이","사과","익히지 않은 소고기","익히지 않은 돼지고기","익히지 않은 닭고기","익히지 않은 양고기"]);
+const fixedBlankGrades=new Set(["달걀","우유 양동이","사과","설탕","빵","익히지 않은 소고기","익히지 않은 돼지고기","익히지 않은 닭고기","익히지 않은 양고기"]);
 function renderIngredientGrades(){
  const source=$('gradeOptions');
  for(const suffix of ['','2','3']){
@@ -951,53 +993,235 @@ function renderPricePins(){
  }
 }
 function externalCookBonus(kind){return ['Pet','Collection'].reduce((sum,source)=>sum+Math.max(0,Number($('cook'+source+kind)?.value)||0)/100,0)+($('cookLighthouseActive')?.checked&&['Star','Extra'].includes(kind)?.05:0)}
-function cookingSkillEffects(r,streakOverride){
- const p=(k,c=0)=>skillTree[k]?.choice===c?Number(skillTree[k].points)||0:0;
- const streak=Math.max(1,Math.floor(Number(streakOverride??$('cookStreak')?.value)||1)),levels=Math.max(0,Number($('cookLevels')?.value)||0);
- const origins=recipeOrigins(r),origin=origins.length?origins[0]:'none',primaryOrigins=p('c-19',1)?['gather','fish','farm']:['gather','fish','farm'].filter((x,i)=>p('c-5',i)),special=origins.some(x=>primaryOrigins.includes(x));
- const stars=(r.items||[]).reduce((s,x,i)=>s+({silver:1,gold:2,iridium:3}[$('gatherNameInput'+(i?i+1:''))?.closest('.gather-picker')?.querySelector('.ingredient-grade-options')?.dataset.grade]||0),0);
- return {perfect:!!p('a-19')&&streak>=10,fail:Math.min(1,p('a-5')*Math.min(.1,Math.max(0,streak-1)*.02)+p('b-6',1)*.08+(special?p('c-6',1)*.1:0)),star:externalCookBonus('Star')+p('a-11',1)*.0075+p('b-1')*.025+p('b-6')*stars*.006+(r.items.length===3?p('c-6')*.01:0)+(special?.03+p('c-11',1)*.01+p('c-16',1)*.01:0)+p('c-19')*Math.min(.04,Math.floor(levels/15)*.01),save:Math.min(.35,(p('a-1')+p('a-16'))*.0075+p('c-16')*.02),chain:p('a-10')?(p('a-20')?.06:.04):0,extra:externalCookBonus('Extra')+p('a-11')*.0075+p('a-6',1)*.0075+(p('a-15')?(p('a-20')?.06:.04):0),prep:origin==='none'?0:p('c-1')*.025,refund:!!p('a-19',1)&&r.items.length>1,upgrade:special&&p('c-20')?.02:0,energy:(p('a-6')+p('a-16',1))*.0075};
+
+function hfPoint(key,choice=0){return skillTree[key]?.choice===choice?Math.max(0,Number(skillTree[key].points)||0):0;}
+function hfStagePoints(key){return Math.max(0,Number(skillTree[key]?.points)||0);}
+function hfOriginInfo(r){
+ const types=(r.items||[]).map(x=>ingredientOrigin(x.name)).filter(Boolean);
+ return {slots:types.length,types:[...new Set(types)],counts:types.reduce((acc,t)=>(acc[t]=(acc[t]||0)+1,acc),{})};
 }
-function cookingGradeOdds(r,streakOverride,energyDepletedOverride){
- const grades=['none','blank','silver','gold','iridium'],mult=[0.3,1,2,6,40],items=r.items||[],P=Number(r.sale),base=1-Number(r.failure)/100;
+function hfSkillPlan(r,streakOverride,depletedOverride){
+ const p=hfPoint,streak=Math.max(1,Math.floor(Number(streakOverride??$('cookStreak')?.value)||1));
+ const levels=Math.max(0,Number($('cookLevels')?.value)||0);
+ const manual=!!$('cookManualStart')?.checked&&!depletedOverride;
+ const origin=hfOriginInfo(r),slots=origin.slots;
+ const all=slots>0&&slots===r.items.length,first=p('a-15')?5:10;
+ const rhythmCap=p('a-6')*.0125+p('a-16')*.01;
+ const rhythm=p('a-6')?Math.min(.005*streak,rhythmCap):0;
+ const bPath=p('b-1')*.00225+p('b-6')*.00225+p('b-11')*.00225+hfStagePoints('b-16')*.00225;
+ const cPath=(p('c-1')+p('c-6')+p('c-11')+hfStagePoints('c-16'))*(slots?(.0025+.0009*slots):0);
+ const hand=(p('b-5')*.0325+p('b-10')*.0125+p('b-16',1)*.0175+p('b-20')*.06)*(manual?1:p('b-10')?.5:0);
+ const firstTaste=p('b-5',1)&&streak<=3?.035:0;
+ const common=bPath+cPath+p('b-6')*.00775+p('b-16')*.01275+p('b-19')*.0275+p('b-20')*.0425+
+    p('c-19')*Math.min(4,Math.floor(levels/15))*.007+
+    (slots?p('c-20')*(all?.0575:.0275):0)+rhythm+hand+firstTaste;
+ const failReduction=Math.max(p('b-11')*.15,p('c-11')*.044*(slots+(all&&p('c-15')?1:0)),streak>=first?p('a-11')*.16:0);
+ const moreStations=Math.max(0,Math.min(3,Number($('cookParallelStations')?.value)||0));
+ const origins=origin.types.length;
+ const extras=externalCookBonus('Extra')+
+    (p('a-1')+p('a-6')+p('a-11')+hfStagePoints('a-16'))*.004+
+    p('a-10')*.0225+p('a-16',1)*.0085+p('a-16',2)*.0035*moreStations+
+    p('a-19')*.015+(streak>=first?p('a-20')*.055:0)+
+    p('c-1')*.0025*slots+p('c-10')*.0095*slots+hfStagePoints('c-16')*.0025*slots+
+    p('c-16',2)*(origins===3?.014:origins>=2?.01:0);
+ const gradeUpgrade=slots*(p('c-6')*.0025+p('c-16',1)*.00375);
+ return {fail:Math.min(1,failReduction),star:Math.max(0,common),extra:Math.max(0,extras),
+  upgrade:Math.max(0,Math.min(1,gradeUpgrade)),slots,origin,manual,
+  buffStrength:1+p('b-1')*.075+p('b-16',2)*.05+(p('b-15')&&p('b-1')===4?.075:0),
+  buffDuration:1+(p('b-15',1)?.20:0),
+  bonusStations:moreStations,streak,threshold:first,energy:0,save:0,chain:0,prep:0,refund:false,perfect:false};
+}
+function cookingSkillEffects(r,streakOverride){return hfSkillPlan(r,streakOverride,!!($('cookNoEnergy')?.checked));}
+function cookingGradeOdds(r,streakOverride,energyDepletedOverride,todayBonus=false){
+ const mult=[.3,1,2,6,40],items=r.items||[],P=Number(r.sale),base=1-Number(r.failure)/100;
+ const depleted=energyDepletedOverride??(!!$('cookNoEnergy')?.checked);
+ const sk=hfSkillPlan(r,streakOverride,depleted);
  let A=0,B=0,none=0,unknown=[];
- items.forEach((x,i)=>{const suffix=i?String(i+1):'',g=$('gatherNameInput'+suffix)?.closest('.gather-picker')?.querySelector('.ingredient-grade-options')?.dataset.grade||'blank';const m=fixedBlankGrades.has(x.name)?1:(gradeMultipliers[g]??1);if(g==='none'&&!fixedBlankGrades.has(x.name))none++;const v=officialCookingGradeValue(x.name);if(v===undefined){if(g!=='blank')unknown.push(x.name);return}A+=v*m*x.qty;B+=v*x.qty;});
- const sk=cookingSkillEffects(r,streakOverride);const success=sk.perfect?1:(1-(1-base)*(1-Math.min(1,sk.fail+externalCookBonus('Fail')+Math.max(0,Number($('cookFailBuff')?.value)||0)/100)))*Math.max(0,1-.15*none/Math.max(1,items.length));
- if(unknown.length||!(P>0&&base>0))return {unknown,success};
- // Unknown blank-grade values cancel only when total base value does not exceed sale price.
- if(items.some(x=>officialGradeValues[x.name]===undefined&&npcFixedPrices[x.name]===undefined))return {unknown:items.filter(x=>officialGradeValues[x.name]===undefined&&npcFixedPrices[x.name]===undefined).map(x=>x.name),success};
- const depleted=energyDepletedOverride??($('cookNoEnergy')?.checked||false);
- const target=(A+Math.max(0,P-B)*(depleted?.21:1))/P/base*(1+sk.star),probs=[0,0,0,0,0];
- if(target<=mult[0])probs[0]=1;else if(target>=40)probs[4]=1;else{const hi=mult.findIndex(v=>v>=target);probs[hi]=(target-mult[hi-1])/(mult[hi]-mult[hi-1]);probs[hi-1]=1-probs[hi]}
- for(let i=3;i>=1;i--){const moved=probs[i]*sk.upgrade;probs[i]-=moved;probs[i+1]+=moved}if(depleted){probs[3]+=probs[4];probs[4]=0}return {probs:probs.map(p=>p*success),success,sk};
+ for(let i=0;i<items.length;i++){
+  const x=items[i],suffix=i?String(i+1):'';
+  const grade=$('gatherNameInput'+suffix)?.closest('.gather-picker')?.querySelector('.ingredient-grade-options')?.dataset.grade||'blank';
+  const m=fixedBlankGrades.has(x.name)?1:(gradeMultipliers[grade]??1);
+  if(grade==='none'&&!fixedBlankGrades.has(x.name))none++;
+  const value=officialCookingGradeValue(x.name);
+  if(value===undefined){unknown.push(x.name);continue}
+  A+=value*x.qty*m;B+=value*x.qty;
+ }
+ const failureReduction=Math.min(1,sk.fail+externalCookBonus('Fail')+Math.max(0,Number($('cookFailBuff')?.value)||0)/100);
+ const success=(1-(1-base)*(1-failureReduction))*Math.max(0,1-.15*none/Math.max(1,items.length));
+ if(unknown.length||!(P>0&&base>0))return {unknown,success,sk};
+ // Official cooking grade formula: P-B is floored at zero.
+ const dishPortion=Math.max(0,P-B)*(depleted?.21:1);
+ const rawTarget=(A+dishPortion)/P/base;
+ const blankTarget=(B+dishPortion)/P/base;
+ const treeBase=Math.min(rawTarget,blankTarget*1.5);
+ const manualStar=sk.manual?.12:0;
+ const target=rawTarget*(1+externalCookBonus('Star'))+
+  treeBase*(sk.star+manualStar)+(!depleted&&todayBonus?blankTarget*.75:0);
+ const probs=[0,0,0,0,0];
+ if(target<=mult[0])probs[0]=1;
+ else if(target>=40)probs[4]=1;
+ else{const hi=mult.findIndex(v=>v>=target);probs[hi]=(target-mult[hi-1])/(mult[hi]-mult[hi-1]);probs[hi-1]=1-probs[hi]}
+ const upgraded=probs[1]*sk.upgrade;probs[1]-=upgraded;probs[2]+=upgraded;
+ if(depleted){probs[3]+=probs[4];probs[4]=0}
+ return {probs:probs.map(x=>x*success),success,sk,eligibleToday:!depleted&&todayBonus};
 }
 function showSkillBuffs(r,out,result){
- const p=(k,c=0)=>skillTree[k]?.choice===c?Number(skillTree[k].points)||0:0;
- const duration=1+.1*p('b-5')+.05*p('b-11')+.25*p('b-19')+.1*p('c-11');
- const strength=1+.1*p('b-5',1)+.05*p('b-11',1)+.15*p('b-19',1);
- const origins=recipeOrigins(r),primary=p('c-19',1)?['gather','fish','farm']:['gather','fish','farm'].filter((x,i)=>p('c-5',i)),special=origins.filter(x=>primary.includes(x));
- const labels=['무별','빈별','은별','금별','이리듐'],m=[.75,1,1.25,1.5,2];
- const box=document.createElement('div');box.className='small muted';box.style.marginTop='10px';
- const lines=['버프 효과 예상 (등급별)'];
- result.probs.forEach((prob,i)=>{if(prob<=0)return;lines.push(labels[i]+' · '+String(r.effect||'').replace(/([^·]+?)\s*([+-]?[\d.]+)%\s*(\d+)분/g,(all,label,value,minutes)=>{const kind=/채집/.test(label)?'gather':/낚시/.test(label)?'fish':/농사/.test(label)?'farm':null;const d=duration*(p('c-10')&&special.includes(kind)?(p('c-15')?2.5:2):1);return label+' '+(Number(value)>=0?'+':'')+Number((Number(value)*strength*(i===4&&p('b-15')?2.5:m[i])).toFixed(3))+'% '+Number((Number(minutes)*m[i]*d).toFixed(2))+'분'}));});
- if(p('b-15',1)||p('c-15',1))lines.push('풀 코스: 포만감 지속시간 +'+50*(p('b-15',1)+p('c-15',1))+'%');
- if(p('b-10'))lines.push('쉐어 테이블: 최대 3명 · 반경 '+(16+8*p('b-16',1))+'블록 · 나눔 버프 세기 보너스 +'+5*p('b-16')+'%');
- if(p('b-20'))lines.push('시크릿 소스: 은별 이상 추가 활동 버프 (기존 세기의 절반, 종류 미확정)');
- lines.push('에너지 절약 확률 '+(result.sk.energy*100).toFixed(2)+'%');
- if(p('a-15',1))lines.push('리커버리: 실패 시 에너지 반환 확률은 공식 수치 확인 필요');
- box.textContent=lines.join('\n');box.style.whiteSpace='pre-line';out.append(box);
+ const p=hfPoint,sk=result.sk,origins=hfOriginInfo(r).counts;
+ const m=[.75,1,1.25,1.5,2],names=['무별','빈별','은별','금별','이리듐'];
+ const wrap=document.createElement('div');wrap.className='small muted';wrap.style.cssText='margin-top:10px;white-space:pre-line';
+ const info=['현재 최신 스킬 예상 효과 (요리 버프 등급별)'];
+ const strength=sk.buffStrength;
+ for(let i=0;i<result.probs.length;i++){
+  if(result.probs[i]<=0)continue;
+  const iridium=i===4&&p('b-15')?2.5:m[i];
+  const effect=String(r.effect||'').replace(/([^·]+?)\s*([+-]?\d+(?:\.\d+)?)%\s*(\d+)분/g,(all,label,num,min)=>{
+   const origin=/채집/.test(label)?'gather':/낚시/.test(label)?'fish':/농사/.test(label)?'farm':null;
+   const activity=origin?(origins[origin]||0)*(p('c-10')*.1+p('c-15',1)*.25):0;
+   const size=Number(num)*strength*iridium,duration=Number(min)*m[i]*(sk.buffDuration+activity);
+   const caps=[['등급 보너스',7],['추가드롭',7],['재생성',9],['즉시 획득',11],['공격력과 치명타',13],['공격력',25]];
+   const cap=/채집/.test(label)?caps.find(([name])=>label.includes(name))?.[1]:undefined;
+   return label+' '+Number((cap===undefined?size:Math.min(size,cap)).toFixed(3))+'% '+Number(duration.toFixed(2))+'분';
+  });
+  info.push(names[i]+' · '+effect);
+ }
+ info.push('한 접시 더 '+(sk.extra*100).toFixed(2)+'% · 실패 감소 스킬 '+(sk.fail*100).toFixed(2)+'%');
+ if(sk.slots)info.push('산지 재료 칸 '+sk.slots+'개');
+ if(p('b-15'))info.push('이리듐 셰프: 이리듐 버프 2.5배');
+ wrap.textContent=info.join('\n');out.append(wrap);
 }
+
+/* Local today-menu ledger: user enters game-selected menus; never assumes daily server choices. */
+function hfTodayState(){
+ const date=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+ let value={};try{value=JSON.parse(localStorage.getItem('hf-today-menu-v1')||'{}')||{}}catch{}
+ return {date,entries:value.date===date&&Array.isArray(value.entries)?value.entries:[]};
+}
+function hfTodayRemaining(name){
+ const state=hfTodayState(),row=state.entries.find(x=>x.name===name);
+ return row?Math.max(0,6-Math.min(6,Math.max(0,Number(row.successes)||0))):0;
+}
+function hfTodayEnabled(r){
+ return !!($('cookTodayMenuApply')?.checked&&r&&hfTodayRemaining(r.name)>0);
+}
+function hfTodayStatus(r){
+ const out=$('hfTodayBonusStatus');if(!out)return;
+ const n=r?hfTodayRemaining(r.name):0;
+ out.textContent=n?'오늘의 메뉴 보너스 '+n+'접시 남음 (성공한 조리만 차감). 에너지를 사용할 때 +75% 적용.':
+   '현재 요리는 오늘의 메뉴에 등록되어 있지 않거나 보너스 6접시를 모두 사용했어요.';
+}
+
 function showCookingGradeOdds(r){
  let out=$('cookingGradeOdds');if(!out){out=document.createElement('div');out.id='cookingGradeOdds';out.style.cssText='margin-top:12px;padding:12px;border:1px solid var(--line);border-radius:9px';$('calculate').after(out)}
- const result=cookingGradeOdds(r,undefined,energyAuto?.checked?Number(energyRemaining.value)<1:undefined);out.replaceChildren();const title=document.createElement('b');title.textContent='요리 등급 확률';out.append(title);
+ const result=cookingGradeOdds(r,undefined,energyAuto?.checked?Number(energyRemaining.value)<1:undefined,hfTodayEnabled(r));hfTodayStatus(r);out.replaceChildren();const title=document.createElement('b');title.textContent='요리 등급 확률';out.append(title);
  if(!result.probs){const note=document.createElement('div');note.textContent='공식 재료 가치 확인 필요: '+result.unknown.join(', ');out.append(note);return}
  const group=$('gradeOptions').cloneNode(true);group.removeAttribute('id');group.style.cssText='display:flex;margin-top:8px';group.querySelectorAll('[data-grade]').forEach((b,i)=>{b.classList.toggle('selected',result.probs[i]>0);b.disabled=true;b.removeAttribute('aria-pressed');if(result.probs[i]>0){b.style.background='var(--accent)';b.style.color='#211b0e';b.style.opacity='1';}const p=document.createElement('strong');p.textContent=(result.success>0?result.probs[i]/result.success*100:0).toFixed(2)+'%';b.append(p)});out.append(group);
- const note=document.createElement('div');note.className='small muted';note.textContent='실패 '+((1-result.success)*100).toFixed(2)+'% · 위 별등급은 성공한 경우의 확률 (합계 100%) · 스킬트리 및 입력 조건 반영';out.append(note);showSkillBuffs(r,out,result);
+ const note=document.createElement('div');note.className='small muted';note.textContent='실패 '+((1-result.success)*100).toFixed(2)+'% · 위 등급 확률은 성공한 경우 기준 · '+(result.eligibleToday?'오늘의 메뉴 보너스 적용 · ':'')+'최신 스킬과 입력 조건 반영';out.append(note);showSkillBuffs(r,out,result);
 }
 const bulkInput=document.createElement('div');bulkInput.style.margin='12px 0';bulkInput.innerHTML='<label for="bulkCount">총 조리 횟수</label><input id="bulkCount" type="number" min="1" max="1000000" step="1" value="1"><div class="small muted">연속 조리 횟수와 별개로 실제 조리를 시도할 총 횟수입니다.</div>';$('calculate').before(bulkInput);$('bulkCount').addEventListener('input',()=>{$('bulkResult').hidden=true});
 const digitsBox=document.createElement('div');digitsBox.style.margin='10px 0';digitsBox.innerHTML='<label for="resultDigits">수익 계산 소수점 표시</label><select id="resultDigits"><option value="0">소수점 없이 표시</option><option value="2">소수점 최대 두 자리</option><option value="10">기존 정밀 표시</option></select><div class="small muted">표시만 반올림하며 실제 계산값은 유지됩니다. 확률 및 투자수익률은 기존 표시 방식을 유지합니다.</div>';$('calculate').before(digitsBox);$('resultDigits').value=String(resultDigits);$('resultDigits').onchange=()=>{resultDigits=Number($('resultDigits').value);try{localStorage.setItem('hf-result-digits',String(resultDigits))}catch(e){}if(confirmedSkillRecipe&&findRecipeByName()?.name===confirmedSkillRecipe)$('calculate').click()};
-$('calculate').onclick=()=>{let r=findRecipeByName();if(!r)return alert('공식 등록된 레시피 이름을 정확히 입력해 주세요.');if(confirmedSkillRecipe!==r.name)return alert('요리 이름 옆 확인 버튼을 먼저 눌러 주세요.');const n=Number($('bulkCount').value);$('bulkResult').hidden=true;if(!Number.isSafeInteger(n)||n<1||n>1000000)return alert('총 조리 횟수를 1~1,000,000 사이의 정수로 입력해 주세요.');if(energyAuto.checked&&(!Number.isFinite(Number(energyRemaining.value))||energyRemaining.value.trim()===''||Number(energyRemaining.value)<0))return alert('남은 에너지를 0 이상의 숫자로 입력해 주세요.');showCookingGradeOdds(r);const excluded=new Set(Array.from(document.querySelectorAll('#recipeIngredientInputs input[data-optional-npc]:not(:checked)')).filter(x=>!x.closest('[hidden]')).map(x=>x.dataset.optionalNpc));const chargedItems=(r.items||[]).filter(x=>!excluded.has(x.name.trim()));let missing=chargedItems.filter(x=>recipeIngredientPrice(x,r.items.indexOf(x)).missing),cost=chargedItems.filter(x=>!recipeIngredientPrice(x,r.items.indexOf(x)).missing).reduce((sum,x)=>sum+recipeIngredientPrice(x,r.items.indexOf(x)).value*x.qty,0),odds=cookingGradeOdds(r),sk=cookingSkillEffects(r),avgItem=cost/Math.max(1,r.items.length),eligible=(r.items||[]).filter(x=>ingredientOrigin(x.name)),prepCost=eligible.reduce((s,x)=>s+(excluded.has(x.name)?0:(recipeIngredientPrice(x,r.items.indexOf(x)).missing?0:recipeIngredientPrice(x,r.items.indexOf(x)).value))*x.qty,0)/Math.max(1,eligible.length),successCost=(cost-prepCost*sk.prep)*(1-sk.save)*(1-sk.chain),failureCost=cost-(sk.refund?avgItem:0),expectedCost=odds.success*successCost+(1-odds.success)*failureCost,rev=odds.probs?odds.probs.reduce((sum,p,i)=>sum+p*Number(r.sale)*[0.3,1,2,6,40][i]*(1+sk.extra),0)+(1-odds.success)*50:null,profit=rev===null?null:rev-expectedCost;$('costTotal').textContent=won(cost)+(missing.length?' + 미입력 '+missing.length+'종':'');$('revenueTotal').textContent=rev===null?'공식 재료 가치 확인 필요':'';if(odds.probs){const names=['무별','빈별','은별','금별','이리듐'];odds.probs.forEach((p,i)=>{if(p<=0)return;const line=document.createElement('div');line.style.cssText='font-size:18px;margin:4px 0';line.textContent=names[i]+' '+won(Number(r.sale)*[0.3,1,2,6,40][i]*(1+sk.extra));$('revenueTotal').append(line)})}$('profitTotal').textContent=rev===null?'등급 확률 확인 필요':missing.length?'가격 입력 후 확정':'';if(odds.probs&&!missing.length){const names=['무별','빈별','은별','금별','이리듐'];odds.probs.forEach((p,i)=>{if(p<=0)return;const line=document.createElement('div');line.style.cssText='font-size:18px;margin:4px 0';line.textContent=names[i]+' '+won(Number(r.sale)*[0.3,1,2,6,40][i]*(1+sk.extra)-successCost);$('profitTotal').append(line)})}$('roi').textContent=rev===null?'공식 재료 가치가 확인되면 예상 수익을 계산합니다.':missing.length?'재료 가격이 입력된 항목만 합산했어요. 미입력 재료 가격을 먼저 등록해 주세요.':'확률 가중 평균 순수익: '+won(profit)+' · 평균 재료비: '+won(expectedCost)+' · 투자수익률: '+(cost?((profit/expectedCost)*100).toFixed(1)+'%':'계산할 재료비 없음');if(n>1){const out=$('bulkDetails');out.textContent='';const line=(label,value)=>{const row=document.createElement('div');row.style.cssText='display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid var(--line)';const a=document.createElement('span'),b=document.createElement('b');a.textContent=label;b.textContent=value;row.append(a,b);out.append(row)};const fmt=v=>v.toLocaleString('ko-KR',{maximumFractionDigits:resultDigits});line('총 조리 시도',fmt(n)+'회');const consumed=r.items.map(()=>0);let totalCost=0,totalRevenue=0,totalSuccess=0,totalOutput=0,known=true;const first=Math.max(1,Math.floor(Number($('cookStreak')?.value)||1));const normalCount=energyAuto.checked?Math.min(n,Math.floor(Number(energyRemaining.value))):$('cookNoEnergy').checked?0:n;for(let j=0;j<n;){const streak=first+j,weight=Math.min(streak>=10?n-j:1,energyAuto.checked?(j<normalCount?normalCount-j:n-j):n-j);const o=cookingGradeOdds(r,streak,energyAuto.checked?j>=normalCount:undefined),s=cookingSkillEffects(r,streak);if(!o.probs)known=false;else totalRevenue+=weight*(o.probs.reduce((sum,p,i)=>sum+p*Number(r.sale)*[.3,1,2,6,40][i]*(1+s.extra),0)+(1-o.success)*50);totalSuccess+=weight*o.success;totalOutput+=weight*o.success*(1+s.extra);totalCost+=weight*(o.success*(cost-prepCost*s.prep)*(1-s.save)*(1-s.chain)+(1-o.success)*(cost-(s.refund?avgItem:0)));r.items.forEach((x,i)=>{const prep=ingredientOrigin(x.name)?s.prep/Math.max(1,eligible.length):0;consumed[i]+=weight*x.qty*(o.success*(1-prep)*(1-s.save)*(1-s.chain)+(1-o.success)*(1-(s.refund?1/r.items.length:0)))});j+=weight}if(energyAuto.checked){line('일반 / 에너지 소진 조리',fmt(normalCount)+'회 / '+fmt(n-normalCount)+'회');if(cookingSkillEffects(r).energy>0)line('참고','에너지 절약 스킬 발동에 따른 소진 시점 변동은 미반영');}r.items.forEach((x,i)=>line(x.name+' · 필요 / 예상 소모',fmt(x.qty*n)+' / '+fmt(consumed[i])+'개'));line('예상 성공 횟수',fmt(totalSuccess)+'회');line('예상 완성 요리 수량',fmt(totalOutput)+'개');line('예상 실패 요리 수량',fmt(n-totalSuccess)+'개');line('예상 총 재료비',missing.length?'가격 입력 필요':won(totalCost));line('예상 총 판매액',known?won(totalRevenue):'공식 재료 가치 확인 필요');line('예상 총 순이익',known&&!missing.length?won(totalRevenue-totalCost):'계산 정보 확인 필요');$('bulkResult').hidden=false}};
 
+$('calculate').onclick=()=>{
+ const r=findRecipeByName();
+ if(!r)return alert('공식 등록된 레시피 이름을 정확히 입력해 주세요.');
+ if(confirmedSkillRecipe!==r.name)return alert('요리 이름 옆 확인 버튼을 먼저 눌러 주세요.');
+ const n=Number($('bulkCount').value);
+ if(!Number.isSafeInteger(n)||n<1||n>1000000)return alert('총 조리 횟수는 1~1,000,000 사이 정수로 입력해 주세요.');
+ if(energyAuto.checked&&(!Number.isFinite(Number(energyRemaining.value))||energyRemaining.value.trim()===''||Number(energyRemaining.value)<0))return alert('현재 에너지를 0 이상으로 입력해 주세요.');
+ const stationInput=Number($('cookParallelStations')?.value)||0;
+ if(!Number.isInteger(stationInput)||stationInput<0||stationInput>3)return alert('다른 조리대 수는 0~3개 사이로 입력해 주세요.');
+ const excluded=new Set(Array.from(document.querySelectorAll('#recipeIngredientInputs input[data-optional-npc]:not(:checked)')).filter(x=>!x.closest('[hidden]')).map(x=>x.dataset.optionalNpc));
+ const missing=[],prices=r.items.map((x,i)=>{
+  if(excluded.has(x.name.trim()))return 0;
+  const data=recipeIngredientPrice(x,i);
+  if(data.missing){missing.push(x.name);return 0;}
+  return data.value;
+ });
+ const cost=r.items.reduce((sum,x,i)=>sum+prices[i]*x.qty,0);
+ const basePrice=Number(r.sale);
+ const multipliers=[.3,1,2,6,40];
+ const money=v=>won(v);
+ const fmt=v=>Number(v).toLocaleString('ko-KR',{maximumFractionDigits:resultDigits});
+ const first=Math.max(1,Math.floor(Number($('cookStreak')?.value)||1));
+ const normalCount=energyAuto.checked?Math.min(n,Math.floor(Number(energyRemaining.value))):$('cookNoEnergy').checked?0:n;
+ const todayRemaining=hfTodayEnabled(r)?hfTodayRemaining(r.name):0;
+ let dp=todayRemaining?Array.from({length:todayRemaining+1},(_,i)=>i===0?1:0):[];
+ const weightedOdds=Array.from({length:5},()=>0);
+ let totalRevenue=0,totalSuccess=0,totalOutput=0,totalBonusEligible=0,known=true;
+ function oneRevenue(odds){
+  if(!odds?.probs)return 0;
+  const sale=odds.probs.reduce((sum,prob,i)=>sum+prob*Math.floor(basePrice*multipliers[i]),0);
+  return sale*(1+odds.sk.extra)+(1-odds.success)*50;
+ }
+ for(let j=0;j<n;){
+  const depleted=j>=normalCount,streak=first+j;
+  const ordinary=cookingGradeOdds(r,streak,depleted,false);
+  if(!ordinary.probs){known=false;break;}
+  const pending=todayRemaining&&!depleted?dp.slice(0,todayRemaining).reduce((x,y)=>x+y,0):0;
+  let weight=1;
+  if(j>=20&&(!pending||pending<1e-12)){
+   weight=Math.min(n-j,depleted?n-j:normalCount-j);
+  }
+  const todays=pending>0?cookingGradeOdds(r,streak,depleted,true):ordinary;
+  const bonusChance=Math.min(1,Math.max(0,pending));
+  const normalRev=oneRevenue(ordinary),bonusRev=oneRevenue(todays);
+  const avgRevenue=normalRev*(1-bonusChance)+bonusRev*bonusChance;
+  const extra=ordinary.sk.extra;
+  totalRevenue+=weight*avgRevenue;
+  totalSuccess+=weight*ordinary.success;
+  totalOutput+=weight*ordinary.success*(1+extra);
+  totalBonusEligible+=weight*ordinary.success*bonusChance;
+  for(let k=0;k<5;k++)weightedOdds[k]+=weight*(1+extra)*((1-bonusChance)*ordinary.probs[k]+bonusChance*todays.probs[k]);
+  if(todayRemaining&&pending>0&&!depleted){
+   const chance=ordinary.success;
+   const next=dp.slice();next[0]=dp[0]*(1-chance);
+   for(let k=1;k<todayRemaining;k++)next[k]=dp[k]*(1-chance)+dp[k-1]*chance;
+   next[todayRemaining]=dp[todayRemaining]+dp[todayRemaining-1]*chance;
+   dp=next;
+  }
+  j+=weight;
+ }
+ const totalCost=cost*n,profit=totalRevenue-totalCost;
+ const firstOdds=cookingGradeOdds(r,first,normalCount===0,todayRemaining>0&&normalCount>0);
+ $('costTotal').textContent=money(cost)+(missing.length?' + 가격 미입력 '+missing.length+'종':'');
+ const revenues=$('revenueTotal'),profits=$('profitTotal');
+ revenues.replaceChildren();profits.replaceChildren();
+ const names=['무별','빈별','은별','금별','이리듐'];
+ for(let i=0;i<5;i++){
+  if(firstOdds?.probs&&firstOdds.probs[i]>0){
+   const line=document.createElement('div');line.style.cssText='font-size:18px;margin:4px 0';
+   line.textContent=names[i]+' '+money(Math.floor(basePrice*multipliers[i]));
+   revenues.append(line);
+   if(!missing.length){
+    const net=document.createElement('div');net.style.cssText='font-size:18px;margin:4px 0';
+    net.textContent=names[i]+' '+money(Math.floor(basePrice*multipliers[i])-cost);
+    profits.append(net);
+   }
+  }
+ }
+ if(!firstOdds?.probs){revenues.textContent='공식 재료 가치 확인 필요';profits.textContent='등급 확률 확인 필요';}
+ else if(missing.length)profits.textContent='재료 가격 입력 후 계산 가능';
+ $('roi').textContent=!known?'공식 재료 가치를 먼저 확인해야 해요.':missing.length?'재료 가격이 누락됐어요: '+missing.join(', '):
+  '확률 가중 평균 순이익 '+money(profit/n)+' · 평균 매출 '+money(totalRevenue/n)+' · 시도당 재료비 '+money(cost)+' · ROI '+(cost?((profit/totalCost)*100).toFixed(1)+'%':'재료비 없음');
+ showCookingGradeOdds(r);
+ $('bulkResult').hidden=n<=1;
+ if(n>1){
+  const out=$('bulkDetails');out.replaceChildren();
+  const line=(label,value)=>{const node=document.createElement('div');node.style.cssText='display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid var(--line)';const l=document.createElement('span'),v=document.createElement('b');l.textContent=label;v.textContent=value;node.append(l,v);out.append(node);};
+  line('총 조리 시도',fmt(n)+'회');
+  line('일반 / 에너지 소진 조리',fmt(normalCount)+'회 / '+fmt(n-normalCount)+'회');
+  r.items.forEach(x=>line(x.name+' · 재료 소모',fmt(x.qty*n)+'개'));
+  line('예상 성공 횟수',fmt(totalSuccess)+'회');
+  line('추가 접시 포함 예상 결과',fmt(totalOutput)+'접시');
+  line('예상 실패 횟수',fmt(n-totalSuccess)+'회');
+  if(todayRemaining)line('오늘의 메뉴 보너스 예상 적용',fmt(totalBonusEligible)+'접시 (남은 '+fmt(todayRemaining)+'접시)');
+  line('예상 총 재료비',missing.length?'가격 입력 필요':money(totalCost));
+  line('예상 총 판매액',known?money(totalRevenue):'확률 정보 확인 필요');
+  line('예상 총 순이익',known&&!missing.length?money(profit):'계산 정보 확인 필요');
+  if(energyAuto.checked)line('에너지 분할','1회당 에너지 1 사용, 신 에너지 절약 스킬 없음');
+  if(known)line('별등급 예상 결과 (추가 접시 포함)','무별 '+fmt(weightedOdds[0])+' · 빈별 '+fmt(weightedOdds[1])+' · 은별 '+fmt(weightedOdds[2])+' · 금별 '+fmt(weightedOdds[3])+' · 이리듐 '+fmt(weightedOdds[4]));
+ }
+};
+/* Current version never invents resource saving by removed old skills: all attempted dishes use their ingredients. */
 
 /* History is observational: the original calculator and its formulas run unchanged. */
 const hfHistoryKey='hf-calc-history-v1',hfHistoryLimit=30;
@@ -1132,7 +1356,7 @@ $('calculate').onclick=function(event){
   return x.name+' '+x.qty+'개 · '+(excluded?'재료비 제외':won(Number(input.price)||0)+'/개');
  }).join(' / ');
  const skillDetails=Object.entries(skillTree).filter(([k,v])=>v?.points>0).map(([k,v])=>k+' '+v.points+'P').join(', ')||'선택 없음';
- const extras=['cookNoEnergy','cookLighthouseActive'].filter(id=>$(id)?.checked).map(id=>id==='cookNoEnergy'?'에너지 소진':'등대의 축복');
+ const extras=['cookNoEnergy','cookManualStart','cookLighthouseActive'].filter(id=>$(id)?.checked).map(id=>id==='cookNoEnergy'?'에너지 소진':id==='cookManualStart'?'직접 시작(+12%)':'등대의 축복');
  ['cookFailBuff','cookStreak','cookLevels','cookPetStar','cookPetExtra','cookPetFail','cookCollectionStar','cookCollectionExtra','cookCollectionFail'].forEach(id=>{
   const field=$(id);if(!field||field.closest('[hidden]')||field.closest('[style*="display: none"]'))return;
   const v=Number(field.value);if(Number.isFinite(v)&&v>0)extras.push(({'cookFailBuff':'실패 보정','cookStreak':'연속 조리','cookLevels':'레벨 합','cookPetStar':'펫 별','cookPetExtra':'펫 추가','cookPetFail':'펫 실패','cookCollectionStar':'도감 별','cookCollectionExtra':'도감 추가','cookCollectionFail':'도감 실패'}[id]||id)+': '+field.value);
@@ -1147,38 +1371,38 @@ $('calculate').onclick=function(event){
 };
 
 const skillPaths=[
-{key:'a',name:'연속 조리',groups:[
-[1,4,[['재료 세이버','요리를 마칠 때 포인트당 0.75% 확률로 재료를 쓰지 않아요. 실패 요리에는 발동하지 않으며 재료 절약 확률 합산 최대 35%.']]],
-[5,1,[['콤보 쿠킹','같은 요리를 연달아 만들수록 성공 확률 보정 +2%씩, 최대 +10%. 다른 요리·10분 휴식·접속 종료·서버 이동 시 초기화.']]],
-[6,4,[['에너지 세이버','요리 시작 시 에너지를 쓰지 않을 확률 포인트당 0.75%, 최대 3%. 에너지를 아낀 요리는 경험치를 받지 않아요.'],['보너스 디쉬','요리 완료 시 추가 요리 확률 포인트당 0.75%, 최대 3%.']]],
-[10,1,[['체인 쿠킹 코어','요리 완료 시 4% 확률로 재료를 쓰지 않아요. 재료 세이버·재료 마스터와 별도 판정.']]],
-[11,4,[['럭키 쿠킹','추가 드롭 확률 포인트당 +0.75%, 최대 +3%.'],['프리미엄 쿠킹','요리 별 등급 보너스 포인트당 +0.75%, 최대 +3%.']]],
-[15,1,[['빅 팟','요리 완료 시 4% 확률로 요리 하나 추가. 실패 요리에는 발동하지 않아요.'],['리커버리','요리 실패 시 확률로 사용한 에너지를 모두 돌려받아요.']]],
-[16,3,[['재료 마스터','요리 완료 시 재료 절약 확률 포인트당 +0.75%, 최대 +2.25%.'],['에너지 마스터','요리 시작 시 에너지 절약 확률 포인트당 +0.75%, 최대 +2.25%.']]],
-[19,1,[['퍼펙트 쿠킹','같은 요리 연속 10번째부터 성공 확률 보정 +100%, 실패하지 않으며 별 없는 재료도 실패 원인이 되지 않아요.'],['럭키 실패작','실패 시 재료 한 종류를 무작위로 돌려받아요. 재료 종류가 하나뿐이면 반환되지 않아요.']]],
-[20,1,[['마스터 리듬 코어','체인 쿠킹과 빅 팟 발동 확률이 4%에서 6%로 올라요.']]]
+{key:'a',name:'한솥 요리사',groups:[
+[1,4,[['연속 요리','연속 조리대 1P 2대, 2P 3대, 3P 4대. 4P에는 다른 별등급 재료로 이어 넣기. 길 효과: 포인트당 한 접시 더 +0.4%.']]],
+[5,1,[['불씨 지키기','조리대에서 최대 32블록 떨어져도 연속 요리 유지.']]],
+[6,4,[['리듬 쿠킹','같은 요리 연속당 별등급 +0.5%, 포인트당 최대 +1.25%(4P 최대 +5%). 길 효과 한 접시 더 +0.4%/P. 4P는 연속 유지 30분.']]],
+[10,1,[['빅 팟 코어','성공한 모든 요리 한 접시 더 +2.25%.']]],
+[11,4,[['퍼펙트 쿠킹','같은 요리 연속 10번째부터 실패 확률 포인트당 16% 감소. 길 효과 한 접시 더 +0.4%/P.']]],
+[15,1,[['빠른 박자','퍼펙트 쿠킹과 몸에 밴 솜씨의 발동 시작이 연속 10회에서 5회로.'],['여러 냄비','최근 네 요리의 연속 횟수를 따로 유지(30분).']]],
+[16,3,[['긴 리듬','리듬 쿠킹 최대 별등급 보너스 +1%/P 추가. 길 효과 한 접시 더 +0.4%/P.'],['넉넉한 솥','모든 요리 한 접시 더 +0.85%/P, 길 효과 +0.4%/P.'],['나란히 굽기','다른 동시 조리대당 한 접시 더 +0.35%/P, 길 효과 +0.4%/P.']]],
+[19,1,[['센 불','모든 요리 한 접시 더 +1.5%.']]],
+[20,1,[['몸에 밴 솜씨 코어','같은 요리 연속 10번째부터(빠른 박자는 5번째부터) 한 접시 더 +5.5%.']]]
 ]},
-{key:'b',name:'정성 요리',groups:[
-[1,4,[['프리미엄 터치','요리 별 등급 보너스 포인트당 +2.5%, 최대 +10%.']]],
-[5,1,[['롱 버프','내가 만든 요리의 버프 지속시간 +10%. 포만감 시간은 제외.'],['스트롱 버프','내가 만든 요리의 버프 수치 +10%.']]],
-[6,4,[['스타 인퓨전','재료 별 등급마다 요리 별 보너스 증가. 은별 1, 금별 2, 이리듐 3으로 계산, 포인트당 별 하나마다 +0.6%.'],['세이프 쿠킹','요리 성공 확률 보정 포인트당 +8%, 최대 +32%.']]],
-[10,1,[['쉐어 테이블 코어','요리를 먹은 플레이어 주변 16블록 안의 가까운 3명에게 버프를 나눠요. 포만감은 제외.']]],
-[11,4,[['슬로우 쿠킹','내 요리의 버프 지속시간 포인트당 +5%, 최대 +20%.'],['리치 플레이버','내 요리의 버프 수치 포인트당 +5%, 최대 +20%.']]],
-[15,1,[['이리듐 셰프','내 이리듐 요리 버프 수치 배율 2배에서 2.5배.'],['풀 코스','내 요리의 포만감 지속시간 +50%.']]],
-[16,3,[['쉐어 부스트','나눔 버프 세기 포인트당 +5%, 최대 +15%.'],['와이드 쉐어','나눔 반경 포인트당 +8블록, 최대 +24블록.']]],
-[19,1,[['애프터테이스트','내 요리의 버프 지속시간 +25%.'],['딥 플레이버','내 요리의 버프 수치 +15%.']]],
-[20,1,[['시크릿 소스 코어','내가 만든 은별 이상 요리에 첫 활동 버프와 같은 종류의 다른 활동 버프가 하나 더 붙어요. 추가 버프 세기는 절반.']]]
+{key:'b',name:'정성 요리사',groups:[
+[1,4,[['스트롱 버프','정성 표식 1단계/P, 버프 세기 +7.5%/P. 길 효과 별등급 +0.225%/P.']]],
+[5,1,[['손맛','직접 시작한 요리 별등급 +3.25%. 흔들림 없는 손을 배우면 연속 요리에 절반 적용.'],['첫맛','같은 요리 연속 1~3번째 별등급 +3.5%.']]],
+[6,4,[['프리미엄 터치','모든 요리 별등급 +0.775%/P, 길 효과 별등급 +0.225%/P.']]],
+[10,1,[['흔들림 없는 손 코어','직접 시작 별등급 +1.25%, 연속 요리에도 손맛 관련 보너스 절반 적용.']]],
+[11,4,[['세이프 쿠킹','모든 요리 실패 확률 포인트당 15% 감소. 가장 큰 실패 감소 스킬 하나만 적용. 길 효과 별등급 +0.225%/P.']]],
+[15,1,[['이리듐 셰프','이리듐 요리 버프 수치 2.5배, 정성 표식 +1단계.'],['오래가는 맛','모든 요리 버프 지속시간 +20%, 포만감 제외.']]],
+[16,3,[['장인의 터치','모든 요리 별등급 +1.275%/P, 길 효과 별등급 +0.225%/P.'],['깊은 손맛','직접 시작 별등급 +1.75%/P(흔들림 없는 손이면 연속에 절반), 길 효과 +0.225%/P.'],['진한 맛','버프 세기 +5%/P, 길 효과 별등급 +0.225%/P.']]],
+[19,1,[['세심한 손길','모든 요리 별등급 +2.75%.']]],
+[20,1,[['정성의 극치 코어','모든 요리 별등급 +4.25%, 직접 시작 +6%(흔들림 없는 손이면 연속에 절반).']]]
 ]},
-{key:'c',name:'산지 직송',groups:[
-[1,4,[['프렙 마스터','채집·낚시·농사 재료 요리 시 포인트당 2.5%, 최대 10% 확률로 재료 한 종류를 쓰지 않아요.']]],
-[5,1,[['채집 스페셜','채집 재료가 주력 산지. 해당 재료 요리 별 보너스 +3%.'],['낚시 스페셜','낚시 재료가 주력 산지. 해당 재료 요리 별 보너스 +3%.'],['농사 스페셜','농사 재료가 주력 산지. 해당 재료 요리 별 보너스 +3%.']]],
-[6,4,[['믹스 플레이트','재료 종류가 3가지면 별 보너스 포인트당 +1%, 최대 +4%.'],['제철 스페셜','주력 산지 재료 요리 성공 확률 보정 포인트당 +10%, 최대 +40%.']]],
-[10,1,[['스페셜 디쉬 코어','주력 산지 재료 요리에서 해당 산지 활동 버프 지속시간 2배.']]],
-[11,4,[['롱 스페셜','내 요리의 활동 버프 지속시간 포인트당 +10%, 최대 +40%.'],['프리미엄 스페셜','주력 산지 재료 요리의 별 보너스 포인트당 +1%, 최대 +4%.']]],
-[15,1,[['그랜드 디쉬','스페셜 디쉬 버프 지속시간 배율 2배에서 2.5배.'],['풀 코스','내 요리의 포만감 지속시간 +50%.']]],
-[16,3,[['제로 웨이스트','요리 완료 시 재료 절약 확률 포인트당 +2%, 최대 +6%. 실패 요리에는 발동하지 않아요.'],['스페셜 프라이드','주력 산지 재료 요리의 별 보너스 포인트당 +1%, 최대 +3%.']]],
-[19,1,[['올라운더','농사·채집·낚시·제작 레벨 합 15마다 별 보너스 +1%, 최대 +4%.'],['올 스페셜','채집·낚시·농사 재료가 모두 주력 산지가 돼요.']]],
-[20,1,[['스타 업그레이드 코어','주력 산지 재료 요리가 2% 확률로 별 한 단계 상승. 별 없음·이리듐은 제외, 에너지 소진 중엔 금별까지.']]]
+{key:'c',name:'산지 요리사',groups:[
+[1,4,[['산지 한 상','산지 재료 칸당 한 접시 더 +0.25%/P, 산지 요리 별등급 길 효과 +0.25%/P + 산지 칸당 +0.09%/P.']]],
+[5,1,[['산지 표시','레시피에서 산지 재료 칸 수 표시.']]],
+[6,4,[['스타 업그레이드','빈별 요리를 산지 칸당 +0.25%p/P 확률로 은별 승급. 산지 별등급 길 효과도 적용.']]],
+[10,1,[['제철 한 상 코어','산지 재료 칸당 한 접시 더 +0.95%, 해당 산지 활동 버프 지속시간 칸당 +10%.']]],
+[11,4,[['산지 손질','산지 칸당 실패 확률 4.4%/P 감소. 다른 실패 감소 스킬과 합산하지 않음. 산지 별등급 길 효과도 적용.']]],
+[15,1,[['가득 찬 산지','모든 재료 칸이 산지일 때 산지 손질 실패 감소에서 산지 1칸 추가.'],['제철 보양','산지 재료 칸당 해당 활동 버프 지속시간 +25%.']]],
+[16,3,[['풍성한 산지','산지 재료 칸당 한 접시 더 +0.25%/P. 산지 별등급 길 효과도 적용.'],['빛나는 산지','빈별 요리 산지 칸당 은별 승급 +0.375%p/P. 산지 별등급 길 효과도 적용.'],['산과 바다','산지 2종 이상 한 접시 더 +1%/P, 3종이면 +1.4%/P. 산지 별등급 길 효과도 적용.']]],
+[19,1,[['올라운더','농사·채집·낚시·제작 합계 레벨 15당 별등급 +0.7%(최대 +2.8%).']]],
+[20,1,[['산지의 정점 코어','산지 포함 요리 별등급 +2.75%, 모든 칸이 산지면 +5.75%.']]]
 ]}];
 function skKey(p,g){return p.key+'-'+g[0]}
 function skState(p,g){return skillTree[skKey(p,g)]||{choice:null,points:0}}
@@ -1190,8 +1414,8 @@ const hfSkillIcons={
  '프리미엄 터치':'🌟','롱 버프':'⏳','스트롱 버프':'💪','스타 인퓨전':'💜','세이프 쿠킹':'🛡️','쉐어 테이블 코어':'🍽️','슬로우 쿠킹':'🍵','리치 플레이버':'🫕','이리듐 셰프':'💎','풀 코스':'🍱','쉐어 부스트':'🎁','와이드 쉐어':'🌐','애프터테이스트':'☕','딥 플레이버':'🍯','시크릿 소스 코어':'🧪',
  '프렙 마스터':'🌿','채집 스페셜':'🍄','낚시 스페셜':'🐟','농사 스페셜':'🌾','믹스 플레이트':'🥗','제철 스페셜':'🍎','스페셜 디쉬 코어':'🍲','롱 스페셜':'🕰️','프리미엄 스페셜':'🌠','그랜드 디쉬':'🏆','제로 웨이스트':'♻️','스페셜 프라이드':'🥬','올라운더':'🧭','올 스페셜':'🌍','스타 업그레이드 코어':'🌟'
 };
-const hfSkillSpriteOrder=["재료 세이버","콤보 쿠킹","에너지 세이버","보너스 디쉬","체인 쿠킹 코어","럭키 쿠킹","프리미엄 쿠킹","빅 팟","리커버리","재료 마스터","에너지 마스터","퍼펙트 쿠킹","럭키 실패작","마스터 리듬 코어","프리미엄 터치","롱 버프","스트롱 버프","스타 인퓨전","세이프 쿠킹","쉐어 테이블 코어","슬로우 쿠킹","리치 플레이버","이리듐 셰프","풀 코스","쉐어 부스트","와이드 쉐어","애프터테이스트","딥 플레이버","시크릿 소스 코어","프렙 마스터","채집 스페셜","낚시 스페셜","농사 스페셜","믹스 플레이트","제철 스페셜","스페셜 디쉬 코어","롱 스페셜","프리미엄 스페셜","그랜드 디쉬","풀 코스(c)","제로 웨이스트","스페셜 프라이드","올라운더","올 스페셜","스타 업그레이드 코어"];
-function hfSkillPixel(name,path){const id=hfSkillSpriteOrder.indexOf(path==='c'&&name==='풀 코스'?'풀 코스(c)':name);const span=document.createElement('span');span.setAttribute('aria-hidden','true');if(id<0){span.className='hf-skill-emoji';span.textContent='◇';return span}span.className='hf-skill-icon-pixel';span.style.backgroundPosition=(-id%8*40)+'px '+(-Math.floor(id/8)*40)+'px';return span}
+const hfSkillSpriteOrder=[];
+function hfSkillPixel(name,path){const id=hfSkillSpriteOrder.indexOf(path==='c'&&name==='풀 코스'?'풀 코스(c)':name);const span=document.createElement('span');span.setAttribute('aria-hidden','true');if(id<0){span.className='hf-skill-emoji';span.textContent=({'a':'🍳','b':'⭐','c':'🌿'}[path]||'🍲');return span}span.className='hf-skill-icon-pixel';span.style.backgroundPosition=(-id%8*40)+'px '+(-Math.floor(id/8)*40)+'px';return span}
 function hfSkillAvailable(p,g,j){
  const i=p.groups.indexOf(g),s=skState(p,g);
  return(!i||skDone(p,p.groups[i-1]))&&(s.choice===null||s.choice===j);
@@ -1226,99 +1450,20 @@ function hfSkillDetailRender(){
  }
 }
 /* Summarize unlocked skill benefits without touching any cooking calculation. */
-function hfSkillEffectText(name,description,points){
- const fixed={
-  '재료 세이버':()=> '요리 완료 시 재료 미소모 확률 +'+(points*.75).toFixed(2).replace(/\.?0+$/,'')+'% (합산 상한 35%, 실패 시 미발동)',
-  '에너지 세이버':()=> '요리 시작 시 에너지 미소모 확률 +'+(points*.75).toFixed(2).replace(/\.?0+$/,'')+'% (에너지 절약 시 경험치 없음)',
-  '보너스 디쉬':()=> '요리 완료 시 추가 요리 확률 +'+(points*.75).toFixed(2).replace(/\.?0+$/,'')+'%',
-  '럭키 쿠킹':()=> '추가 드롭 확률 +'+(points*.75).toFixed(2).replace(/\.?0+$/,'')+'%',
-  '프리미엄 쿠킹':()=> '요리 별 등급 보너스 +'+(points*.75).toFixed(2).replace(/\.?0+$/,'')+'%',
-  '재료 마스터':()=> '요리 완료 시 재료 절약 확률 +'+(points*.75).toFixed(2).replace(/\.?0+$/,'')+'%',
-  '에너지 마스터':()=> '요리 시작 시 에너지 절약 확률 +'+(points*.75).toFixed(2).replace(/\.?0+$/,'')+'%',
-  '프리미엄 터치':()=> '요리 별 등급 보너스 +'+(points*2.5).toFixed(1).replace(/\.?0+$/,'')+'%',
-  '스타 인퓨전':()=> '재료 별등급 점수당 요리 별 보너스 +'+(points*.6).toFixed(1).replace(/\.?0+$/,'')+'% (은 1·금 2·이리듐 3점)',
-  '세이프 쿠킹':()=> '요리 성공 확률 보정 +'+(points*8)+'%',
-  '슬로우 쿠킹':()=> '내 요리 버프 지속시간 +'+(points*5)+'%',
-  '리치 플레이버':()=> '내 요리 버프 수치 +'+(points*5)+'%',
-  '쉐어 부스트':()=> '나눔 버프 세기 +'+(points*5)+'%',
-  '와이드 쉐어':()=> '나눔 반경 +'+(points*8)+'블록',
-  '프렙 마스터':()=> '채집·낚시·농사 재료 조리 시 재료 한 종류 미소모 확률 +'+(points*2.5)+'%',
-  '믹스 플레이트':()=> '재료 3종류 요리 시 별 보너스 +'+points+'%',
-  '제철 스페셜':()=> '주력 산지 요리 성공 확률 보정 +'+(points*10)+'%',
-  '롱 스페셜':()=> '내 요리 활동 버프 지속시간 +'+(points*10)+'%',
-  '프리미엄 스페셜':()=> '주력 산지 요리 별 보너스 +'+points+'%',
-  '제로 웨이스트':()=> '요리 완료 시 재료 절약 확률 +'+(points*2)+'% (실패 시 미발동)',
-  '스페셜 프라이드':()=> '주력 산지 요리 별 보너스 +'+points+'%'
- };
- return fixed[name]?fixed[name]():description;
-}
+function hfSkillEffectText(name,description,points){return description+' (현재 '+points+'P)'}
 /* Compact total overview above the three detailed skill paths.
    Keep conditional probabilities separate; never suggest they can simply be added. */
 function hfRenderTotalSkillSummary(){
  const target=$('hfTotalSkillSummary');target.replaceChildren();
- const p=(key,choice=0)=>skillTree[key]?.choice===choice?Math.max(0,Number(skillTree[key].points)||0):0;
- const fmt=v=>Number(v.toFixed(2)).toLocaleString('ko-KR',{maximumFractionDigits:2})+'%';
- const total=skTotal(),count=skillPaths.reduce((sum,path)=>sum+path.groups.filter(g=>skState(path,g).points>0).length,0);
- const header=document.createElement('div');header.className='hf-total-summary-header';
- const label=document.createElement('strong');label.textContent='📊 내 스킬 최종 보너스';
- const meta=document.createElement('span');meta.textContent=total+' / 30P · '+count+'개 스킬';
- header.append(label,meta);target.append(header);
- if(!total){const empty=document.createElement('p');empty.className='hf-total-summary-empty';empty.textContent='스킬 포인트를 찍으면 전체 합산 보너스가 나타나요.';target.append(empty);return}
- const measures=[
- ['⭐','별등급 보너스',p('a-11',1)*.75+p('b-1')*2.5,'조건 없는 스킬 보너스'],
- ['🛡️','성공 확률 보정',p('b-6',1)*8,'조건 없는 스킬 보너스'],
- ['🥕','재료 절약 확률',Math.min(35,(p('a-1')+p('a-16'))*.75+p('c-16')*2),'요리 완료 시 · 상한 35%'],
- ['🍲','추가 요리 확률',p('a-11')*.75+p('a-6',1)*.75+(p('a-15')?(p('a-20')?6:4):0),'선택한 스킬로 얻는 추가 요리 확률'],
- ['⚡','에너지 절약 확률',(p('a-6')+p('a-16',1))*.75,'요리 시작 시']
- ];
- if(p('a-10'))measures.push(['🔗','체인 재료 절약',p('a-20')?6:4,'별도 발동 · 다른 절약 확률과 합산하지 않음']);
- const cards=document.createElement('div');cards.className='hf-total-metrics';
- for(const [icon,title,value,description]of measures){
-  const card=document.createElement('div');card.className='hf-total-metric';
-  const name=document.createElement('div');name.className='hf-total-metric-name';name.textContent=icon+' '+title;
-  const number=document.createElement('strong');number.className='hf-total-metric-value';number.textContent=fmt(value);
-  const note=document.createElement('div');note.className='hf-total-metric-note';note.textContent=description;
-  card.append(name,number,note);cards.append(card);
- }
- target.append(cards);
- const conditions=[];
- if(p('b-6'))conditions.push('재료 별 등급 점수당 별등급 보너스 +'+fmt(p('b-6')*.6));
- if(p('c-6'))conditions.push('재료 3종 요리 별등급 보너스 +'+fmt(p('c-6')));
- const preferred=p('c-19',1)||[0,1,2].some(i=>p('c-5',i));
- if(preferred){
-  const specialStar=3*(p('c-5',0)+p('c-5',1)+p('c-5',2))+p('c-11',1)+p('c-16',1);
-  if(specialStar)conditions.push('주력 산지 요리 별등급 보너스 +'+fmt(specialStar));
-  if(p('c-6',1))conditions.push('주력 산지 요리 성공 보정 +'+fmt(p('c-6',1)*10));
- }
- if(p('c-19'))conditions.push('활동 레벨 합 15당 별등급 보너스 +1% (최대 +4%)');
- if(p('a-5'))conditions.push('연속 조리 횟수당 성공 보정 +2% (최대 +10%)');
- if(p('a-19'))conditions.push('연속 10회째부터 실패 방지 (퍼펙트 쿠킹)');
- if(p('c-1'))conditions.push('채집·낚시·농사 재료 미소모 확률 +'+fmt(p('c-1')*2.5));
- if(p('c-20'))conditions.push('주력 산지 요리 별 한 단계 상승 확률 +2%');
- if(p('a-19',1))conditions.push('실패 시 재료 한 종류 반환 (재료 2종 이상)');
- const extras=[
- [p('b-5'),'요리 버프 지속시간 +10%'],[p('b-5',1),'요리 버프 수치 +10%'],
- [p('b-11'),'요리 버프 지속시간 +'+p('b-11')*5+'%'],
- [p('b-11',1),'요리 버프 수치 +'+p('b-11',1)*5+'%'],
- [p('c-11'),'활동 버프 지속시간 +'+p('c-11')*10+'%'],
- [p('b-15'),'이리듐 요리 버프 배율 2.5배'],
- [p('c-15'),'스페셜 디쉬 버프 지속시간 배율 2.5배'],
- [p('b-16'),'나눔 버프 세기 +'+p('b-16')*5+'%'],
- [p('b-16',1),'나눔 반경 +'+p('b-16',1)*8+'블록'],
- [p('b-19'),'요리 버프 지속시간 +25%'],
- [p('b-19',1),'요리 버프 수치 +15%']
- ];
- for(const [active,description]of extras)if(active)conditions.push(description);
- if(conditions.length){
-  const group=document.createElement('div');group.className='hf-total-conditional';
-  const heading=document.createElement('strong');heading.textContent='✨ 조건부·기타 보너스';
-  const list=document.createElement('ul');
-  for(const benefit of conditions){const item=document.createElement('li');item.textContent=benefit;list.append(item)}
-  group.append(heading,list);target.append(group);
- }
- const note=document.createElement('p');note.className='hf-total-summary-note';
- note.textContent='※ 스킬 포인트 보너스만 표시합니다. 펫·도감·등대 버프는 제외했고, 조건부 효과·별도 발동 확률은 기본 보너스에 합산하지 않았어요. 실제 계산값은 레시피와 재료 조건에 따라 달라집니다.';
- target.append(note);
+ const used=skTotal(),header=document.createElement('div');header.className='hf-total-summary-header';
+ header.innerHTML='<strong>📊 적용 중인 최신 요리 스킬</strong><span>'+used+' / 30P</span>';target.append(header);
+ const list=document.createElement('div');list.className='hf-total-conditional';const ul=document.createElement('ul');
+ for(const path of skillPaths)for(const group of path.groups){const state=skState(path,group);if(state.points>0&&group[2][state.choice]){
+ const li=document.createElement('li');li.textContent=path.name+' · '+group[2][state.choice][0]+' ('+state.points+'P)';ul.append(li);
+ }}
+ if(!ul.children.length){const p=document.createElement('p');p.textContent='최신 스킬트리에서 스킬을 선택하면 적용 효과가 표시됩니다.';target.append(p)}
+ else{list.append(ul);target.append(list)}
+ const note=document.createElement('p');note.className='small muted';note.textContent='2026.12.23 신규 트리 기준 · 기존 스킬 선택은 유지 저장하되 새 계산에는 적용하지 않습니다.';target.append(note);
 }
 function hfRenderSkillEffects(){
  hfRenderTotalSkillSummary();
@@ -1384,7 +1529,7 @@ function renderSkillTree(){
  map.append(track);hfSkillDetailRender();
  hfRenderSkillEffects();
 }
-function saveSkillTree(){localStorage.setItem('hf-skill-tree',JSON.stringify(skillTree));renderSkillTree();refreshSkillContext()}
+function saveSkillTree(){localStorage.setItem('hf-skill-tree-20261223-reset-v2',JSON.stringify(skillTree));renderSkillTree();refreshSkillContext()}
 $('hfSkillDetail').addEventListener('click',e=>{
  const el=e.target.closest('[data-skadd],[data-sksub]');if(!el)return;
  const add=el.hasAttribute('data-skadd'),key=add?el.dataset.skadd:el.dataset.sksub,j=Number(el.dataset.choice);
@@ -1400,18 +1545,18 @@ $('themeBtn').onclick=()=>{let dark=document.documentElement.dataset.theme!=='da
 if(localStorage.getItem('hf-theme')==='dark'){$('themeBtn').click()}
 render();
 let confirmedSkillRecipe=null;
-function ingredientOrigin(n){if(['갈치','고등어','꽁치','대구','블루길','쏘가리','정어리','멸치','붕어','잉어','철갑상어','미꾸라지','틸라피아','달빛 해파리','다금바리','만새기','쏠배감펭','은어','참돔','농어','황금송어','금태','피라미','메기','빙어','숭어','전갱이','큰입배스'].includes(n))return 'fish';if(vanillaCropNames.has(n)||['대나무','켈프'].includes(n))return 'farm';if(['태양초','코코넛','민트잎','벌꿀','체리','도토리','레드베리','블랙베리','산딸기','새알','솔방울','온천 대나무','표고버섯','마른 소금 결정','라벤더 꽃잎','만년 얼음','산삼','붉은 선인장 열매','팽이버섯','발광 버섯','송로버섯','송이버섯','아가베 줄기','마른 해초','선인장의 심장'].includes(n))return 'gather';return null}
+function ingredientOrigin(n){if(['갈치','고등어','꽁치','대구','블루길','쏘가리','정어리','멸치','붕어','잉어','철갑상어','미꾸라지','틸라피아','달빛 해파리','다금바리','만새기','쏠배감펭','은어','참돔','농어','황금송어','금태','피라미','메기','빙어','숭어','전갱이','큰입배스','송사리','무지개송어','참치'].includes(n))return 'fish';if(vanillaCropNames.has(n)||['대나무','켈프'].includes(n))return 'farm';if(['태양초','코코넛','민트잎','벌꿀','체리','도토리','레드베리','블랙베리','산딸기','새알','솔방울','온천 대나무','표고버섯','마른 소금 결정','라벤더 꽃잎','만년 얼음','산삼','붉은 선인장 열매','팽이버섯','발광 버섯','송로버섯','송이버섯','아가베 줄기','마른 해초','선인장의 심장'].includes(n))return 'gather';return null}
 function recipeOrigins(r){return [...new Set((r?.items||[]).map(x=>ingredientOrigin(x.name)).filter(Boolean))]}
 const skillContext=document.createElement('div');skillContext.style.cssText='margin:10px 0;display:none';skillContext.innerHTML='<div id="cookStreakRow"><label>연속 조리 횟수 (이번 포함)</label><input id="cookStreak" type="number" min="1" value="1"><div class="small muted" style="margin-top:4px">※ 연속 조리 횟수에 따른 스킬 효과에는 상한이 있습니다. 최대 효과에 도달하면 횟수를 늘려도 계산 결과가 달라지지 않습니다.</div></div><div id="cookLevelsRow"><label>농사·채집·낚시·제작 레벨 합</label><input id="cookLevels" type="number" min="0" value="0"><label style="display:flex;align-items:center;gap:8px"><input id="cookLevelsPin" type="checkbox" style="width:18px;height:18px;margin:0;accent-color:var(--accent)">레벨 합 고정</label></div><div id="cookOriginNote" class="small muted"></div>';bulkInput.before(skillContext);skillContext.before($('cookStreakRow'));$('cookStreakRow').after(bulkInput);
 function refreshSkillContext(){
  const r=findRecipeByName(),ready=!!r&&r.name===confirmedSkillRecipe;
  const p=(k,c=0)=>skillTree[k]?.choice===c&&skillTree[k].points>0;
- const streak=ready&&(p('a-5')||p('a-19')),levels=ready&&p('c-19');
+ const streak=ready&&(p('a-6')||p('a-11')||p('a-20')||p('b-5',1)),levels=ready&&p('c-19');
  $('cookStreakRow').style.display=streak?'':'none';$('cookLevelsRow').style.display=levels?'':'none';$('cookOriginNote').style.display='none';
  $('cookOriginNote').textContent='자동 산지 추정: '+(recipeOrigins(r).map(x=>({gather:'채집',fish:'낚시',farm:'농사'}[x])).join(' · ')||'확인되지 않음');
  skillContext.style.display=streak||levels?'':'none';
 }
-const extraContext=document.createElement('div');extraContext.innerHTML='<label><input id="cookNoEnergy" type="checkbox" style="width:auto"> 에너지 소진 상태</label><label style="display:flex;align-items:center;gap:8px;margin:10px 0 5px"><input id="cookEnergyAuto" type="checkbox" style="width:18px;height:18px;min-width:18px;accent-color:var(--accent)"> 남은 에너지로 자동 계산</label><div id="cookEnergyAutoFields" hidden><label for="cookEnergyRemaining">현재 남은 에너지</label><input id="cookEnergyRemaining" type="number" min="0" step="any" value="0" style="width:100%;max-width:190px;display:block"><div class="small muted">총 조리 횟수에서 일반 조리와 소진 조리를 자동 분리합니다. 한 번에 에너지 1 사용(에너지 절약 스킬 발동은 분할 예측에 미반영).</div></div><label>외부 요리 실패 확률 보정 (%)</label><input id="cookFailBuff" type="number" min="0" max="100" value="0" style="width:100%;max-width:190px;display:block;margin-bottom:8px">';const buffs=document.createElement('details');buffs.style.margin='8px 0';buffs.innerHTML='<summary>펫 / 도감 / 등대 버프 설정</summary><div class="small muted">게임에 표시된 요리 관련 보너스 수치(%)만 입력하세요. 기존 외부 실패 확률 보정과 중복 입력하지 마세요.</div>'+[['Pet','펫 보너스'],['Collection','도감 버프']].map(([key,label])=>'<div style="margin:10px 0"><b>'+label+'</b><div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px">'+[['Star','별 등급 보너스'],['Extra','추가 요리 확률'],['Fail','실패 확률 보정']].map(([kind,name])=>'<label style="font-size:12px">'+name+' (%)<input type="number" min="0" step="any" value="0" id="cook'+key+kind+'" style="width:100%;min-width:0"></label>').join('')+'</div></div>').join('');const lighthouse=document.createElement('div');lighthouse.style.margin='10px 0';lighthouse.innerHTML='<label style="display:flex;align-items:center;gap:8px"><input type="checkbox" id="cookLighthouseActive" style="width:auto"> 등대의 축복 적용</label><div class="small muted">서버 공통 이벤트에서 획득하는 30분 버프입니다. 현재 버프가 적용 중인 경우에만 체크하세요. 추가 드롭 확률 +5%, 별 등급 확률 +5%가 자동 반영됩니다.</div>';buffs.append(lighthouse);extraContext.append(buffs);
+const extraContext=document.createElement('div');extraContext.innerHTML='<label style="display:flex;align-items:center;gap:8px;margin:9px 0"><input id="cookTodayMenuApply" type="checkbox" style="width:18px;height:18px;accent-color:var(--accent)"> 오늘의 메뉴 +75% 적용 (등록한 요리만)</label><div class="small muted" id="hfTodayBonusStatus">오늘의 메뉴 탭에서 요리를 등록한 뒤 이 옵션을 켜 주세요. 에너지 소진 중에는 적용되지 않습니다.</div><label for="cookParallelStations">함께 조리 중인 다른 조리대 수 (0~3)</label><input id="cookParallelStations" type="number" min="0" max="3" step="1" value="0" style="width:100%;max-width:120px;display:block"><label style="display:flex;align-items:center;gap:8px;margin:8px 0"><input id="cookManualStart" type="checkbox" style="width:18px;height:18px;min-width:18px;accent-color:var(--accent)"> 직접 시작한 조리 (+12% 별등급)</label><div class="small muted">에너지를 사용해 직접 시작한 경우에만 체크하세요. 연속 조리나 에너지 소진 조리에는 적용되지 않습니다. 대량 조리는 전부 직접 시작했다고 가정합니다.</div><label><input id="cookNoEnergy" type="checkbox" style="width:auto"> 에너지 소진 상태</label><label style="display:flex;align-items:center;gap:8px;margin:10px 0 5px"><input id="cookEnergyAuto" type="checkbox" style="width:18px;height:18px;min-width:18px;accent-color:var(--accent)"> 남은 에너지로 자동 계산</label><div id="cookEnergyAutoFields" hidden><label for="cookEnergyRemaining">현재 남은 에너지</label><input id="cookEnergyRemaining" type="number" min="0" step="any" value="0" style="width:100%;max-width:190px;display:block"><div class="small muted">총 조리 횟수에서 일반 조리와 소진 조리를 자동 분리합니다. 한 번에 에너지 1 사용(에너지 절약 스킬 발동은 분할 예측에 미반영).</div></div><label>외부 요리 실패 확률 보정 (%)</label><input id="cookFailBuff" type="number" min="0" max="100" value="0" style="width:100%;max-width:190px;display:block;margin-bottom:8px">';const buffs=document.createElement('details');buffs.style.margin='8px 0';buffs.innerHTML='<summary>펫 / 도감 / 등대 버프 설정</summary><div class="small muted">게임에 표시된 요리 관련 보너스 수치(%)만 입력하세요. 기존 외부 실패 확률 보정과 중복 입력하지 마세요.</div>'+[['Pet','펫 보너스'],['Collection','도감 버프']].map(([key,label])=>'<div style="margin:10px 0"><b>'+label+'</b><div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px">'+[['Star','별 등급 보너스'],['Extra','추가 요리 확률'],['Fail','실패 확률 보정']].map(([kind,name])=>'<label style="font-size:12px">'+name+' (%)<input type="number" min="0" step="any" value="0" id="cook'+key+kind+'" style="width:100%;min-width:0"></label>').join('')+'</div></div>').join('');const lighthouse=document.createElement('div');lighthouse.style.margin='10px 0';lighthouse.innerHTML='<label style="display:flex;align-items:center;gap:8px"><input type="checkbox" id="cookLighthouseActive" style="width:auto"> 등대의 축복 적용</label><div class="small muted">서버 공통 이벤트에서 획득하는 30분 버프입니다. 현재 버프가 적용 중인 경우에만 체크하세요. 추가 드롭 확률 +5%, 별 등급 확률 +5%가 자동 반영됩니다.</div>';buffs.append(lighthouse);extraContext.append(buffs);
 const advancedSettings=document.createElement('details');
 advancedSettings.className='advanced-settings';
 advancedSettings.innerHTML='<summary><span class="advanced-settings-icon" aria-hidden="true">⚙️</span><span class="advanced-settings-label"><strong>고급 설정</strong><small>에너지 소진 · 실패 확률 · 펫 / 도감 / 등대 버프</small></span><span class="advanced-settings-state" aria-hidden="true">설정 보기 <span class="advanced-settings-chevron">⌄</span></span></summary>';
@@ -1419,7 +1564,7 @@ advancedSettings.append(extraContext);
 $('calculate').before(advancedSettings);
 const energyAuto=$('cookEnergyAuto'),energyRemaining=$('cookEnergyRemaining'),energyFields=$('cookEnergyAutoFields');
 function syncCookingEnergyMode(){energyFields.hidden=!energyAuto.checked;$('cookNoEnergy').disabled=energyAuto.checked;if(energyAuto.checked)$('cookNoEnergy').checked=false;$('bulkResult').hidden=true}
-energyAuto.addEventListener('change',syncCookingEnergyMode);energyRemaining.addEventListener('input',()=>{$('bulkResult').hidden=true});syncCookingEnergyMode();
+energyAuto.addEventListener('change',syncCookingEnergyMode);energyRemaining.addEventListener('input',()=>{$('bulkResult').hidden=true});$('cookManualStart').addEventListener('change',()=>{$('bulkResult').hidden=true});$('cookTodayMenuApply').addEventListener('change',()=>{$('bulkResult').hidden=true;hfTodayStatus(findRecipeByName())});$('cookParallelStations').addEventListener('input',()=>{$('bulkResult').hidden=true});syncCookingEnergyMode();
 for(const [source,label] of [['Pet','펫 보너스'],['Collection','도감 버프']]){
  const fields=['Star','Extra','Fail'].map(kind=>$('cook'+source+kind));
  const key='hf-cook-buff-pin-'+source;
@@ -1470,4 +1615,73 @@ const notify=()=>{if(notified)return;notified=true;const bar=document.createElem
 const check=async()=>{if(busy||notified)return;busy=true;try{const response=await fetch(location.pathname+'?hf_update_check='+Date.now(),{cache:'no-store'});if(!response.ok)throw Error('update check');const doc=new DOMParser().parseFromString(await response.text(),'text/html');if(signature(doc)!==baseline){notify();return}const match=Array.from(doc.querySelectorAll('script')).map(s=>s.textContent.match(pattern)).find(Boolean);if(match){const next=JSON.parse(match[1]);if(Array.isArray(next)&&next.every(n=>n&&['id','date','title','body'].every(k=>typeof n[k]==='string'))&&JSON.stringify(next)!==JSON.stringify(notices)){notices=next;render()}}}catch{}finally{busy=false}};
 render();check();setInterval(check,15000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});
 })();
+
+/* Independent daily menu register (browser-local, reset on Korean calendar date). */
+(function(){
+ const key='hf-today-menu-v1';
+ const getDate=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+ const el=id=>document.getElementById(id);
+ const validNames=()=>new Set(officialRecipes.map(r=>r.name));
+ let state;
+ const restore=()=>{
+  let saved=null;try{saved=JSON.parse(localStorage.getItem(key)||'null')}catch{}
+  const date=getDate();
+  if(!saved||saved.date!==date||!Array.isArray(saved.entries)){state={date,entries:[]};localStorage.setItem(key,JSON.stringify(state));}
+  else{const names=validNames();state={date,entries:saved.entries.filter(x=>names.has(x.name)&&typeof x.name==='string').slice(0,3).map(x=>({name:x.name,successes:Math.max(0,Math.min(6,Math.floor(Number(x.successes)||0)))}))};}
+ };
+ const persist=()=>localStorage.setItem(key,JSON.stringify(state));
+ const announce=message=>{el('hfTodayMenuHint').textContent=message};
+ function render(){
+  if(state.date!==getDate())restore();
+  const names=validNames();
+  state.entries=state.entries.filter(e=>names.has(e.name)).slice(0,3);
+  el('hfTodayDate').textContent=state.date+' · 한국 시간 기준';
+  el('hfTodaySelectedCount').textContent='선택 '+state.entries.length+' / 3가지';
+  const picker=el('hfTodayMenuPick');picker.replaceChildren();
+  const blank=document.createElement('option');blank.value='';blank.textContent='요리를 선택하세요';picker.append(blank);
+  for(const recipe of officialRecipes){
+   if(state.entries.some(x=>x.name===recipe.name))continue;
+   const opt=document.createElement('option');opt.value=recipe.name;opt.textContent=recipe.name;picker.append(opt);
+  }
+  picker.disabled=state.entries.length>=3;el('hfTodayMenuAdd').disabled=picker.disabled;
+  const list=el('hfTodayMenuList');list.replaceChildren();
+  if(!state.entries.length){const p=document.createElement('p');p.className='muted';p.textContent='오늘 선택한 메뉴를 추가해 주세요.';list.append(p)}
+  state.entries.forEach((entry,index)=>{
+   const card=document.createElement('div');card.className='card';card.style.margin='0';
+   const heading=document.createElement('strong');heading.textContent=(index+1)+'. '+entry.name;
+   const counter=document.createElement('div');counter.className='row';counter.style.cssText='gap:8px;align-items:center;margin:8px 0;flex-wrap:wrap';
+   const minus=document.createElement('button');minus.type='button';minus.textContent='−';minus.disabled=entry.successes===0;
+   const number=document.createElement('strong');number.textContent=entry.successes+' / 6접시 성공';
+   const plus=document.createElement('button');plus.type='button';plus.textContent='+';plus.disabled=entry.successes===6;
+   const remaining=document.createElement('div');remaining.className='small muted';remaining.textContent='남은 보너스 접시 '+(6-entry.successes)+'개 · 성공한 접시만 기록';
+   const actions=document.createElement('div');actions.className='row';actions.style.cssText='gap:8px;flex-wrap:wrap;margin-top:12px';
+   const open=document.createElement('button');open.className='primary';open.type='button';open.textContent='일반 수익 계산으로 이동';
+   const remove=document.createElement('button');remove.type='button';remove.textContent='메뉴 삭제';
+   function change(n){entry.successes=Math.max(0,Math.min(6,n));persist();render();}
+   minus.onclick=()=>change(entry.successes-1);plus.onclick=()=>change(entry.successes+1);
+   open.onclick=()=>{
+    const t=document.querySelector('.tab[data-tab="calc"]');if(t)t.click();
+    el('recipeNameInput').value=entry.name;
+    el('recipeNameInput').dispatchEvent(new Event('input',{bubbles:true}));
+    el('confirmRecipe').click();
+    el('cookTodayMenuApply').checked=true;hfTodayStatus(findRecipeByName());
+    el('calculate').scrollIntoView({behavior:'smooth',block:'center'});
+   };
+   remove.onclick=()=>{state.entries=state.entries.filter(x=>x.name!==entry.name);persist();render()};
+   counter.append(minus,number,plus);actions.append(open,remove);card.append(heading,counter,remaining,actions);list.append(card);
+  });
+ }
+ el('hfTodayMenuAdd').onclick=()=>{
+  if(state.date!==getDate())restore();
+  const name=el('hfTodayMenuPick').value;
+  if(!name||!validNames().has(name)){announce('공식 레시피에서 메뉴를 선택해 주세요.');return;}
+  if(state.entries.length>=3){announce('하루에 3가지만 등록할 수 있어요.');return;}
+  if(state.entries.some(e=>e.name===name)){announce('이미 등록한 메뉴예요.');return;}
+  state.entries.push({name,successes:0});persist();announce('오늘의 메뉴에 등록했어요.');render();
+ };
+ restore();render();
+ document.querySelector('.tab[data-tab="todayMenu"]').addEventListener('click',render);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&state.date!==getDate()){restore();render()}});
+})();
+
 </script></body></html>
